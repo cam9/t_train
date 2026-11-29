@@ -1,6 +1,6 @@
-# 05 — Step-by-Step Assembly & Testing Guide (Pininfarina MBTA Type 8)
+# 05 — Step-by-Step Assembly & Testing Guide (MBTA Type 7 `#3656`)
 
-Estimated build time once parts & prints are in hand: **~2.5 to 3 hours**.
+Estimated build time once parts & prints are in hand: **~2 to 2.5 hours**.
 
 ![Mechanical Cutaway View](../renders/05_train_mechanical_cutaway.png)
 
@@ -14,7 +14,7 @@ Estimated build time once parts & prints are in hand: **~2.5 to 3 hours**.
 
 ## Step 2: Assemble the 3 Bogies (30 min)
 
-### 2A. Center Bogie & Rear Trailing Bogie (`bogie_trailing_x2.stl` × 2)
+### 2A. Center Jacobs Bogie & Rear Trailing Bogie (`bogie_trailing_x2.stl` × 2)
 1. Press **4× `683ZZ` bearings** (`3×7×3 mm`) into the side pockets of each trailing bogie (8 bearings total; or use `bearing_spacer_683_optional.stl` temporarily).
 2. Slide a **`Ø3 × 32 mm` steel axle** through each pair of bearings.
 3. Press **1× `idler_wheel_x10.stl`** onto each end of the steel axle (flange facing **inward** toward the bogie spine!), setting back-to-back inner flange spacing to **`19.8 – 20.0 mm`** (drop onto straight track to verify ~`0.5 mm` side play).
@@ -33,63 +33,63 @@ Estimated build time once parts & prints are in hand: **~2.5 to 3 hours**.
 
 ---
 
-## Step 3: Mate the 3-Section (`A – C – B`) Articulated Chassis (20 min)
+## Step 3: Mate the 2-Section Articulated Chassis (`A – B` over Jacobs Center Bogie) (15 min)
 
-1. **Mount Center Bogie Rigidly to `chassis_center_c.stl` (`X = 0`):**
-   - Align the Center Bogie spine snugly between the anti-rotation alignment tabs under `chassis_center_c` and tighten **1× `M3 × 12 mm` bolt** firmly into the bogie's hex nut! *(Just like the real Pininfarina Type 8, Center Section C rides solidly on the center truck so the 3-body linkage never wobbles or jackknifes!)*
-2. **Mount Front Powered Bogie to `chassis_car_a.stl` (`X = +116 mm`):**
+1. **Mount Front Powered Bogie to `chassis_car_a.stl` (`X = +110 mm`):**
    - Insert the powered bogie from underneath through Car A's floor opening so its Pivot Tower meets the underside of the Overhead Pivot Arch.
    - Drop **1× `M3 × 12 mm` bolt + flat washer** down through the Pivot Arch into the Pivot Tower nut trap. Snug, then back off **1/4 turn** for effortless ±15° swivel!
-3. **Mount Rear Trailing Bogie to `chassis_car_b.stl` (`X = -116 mm`):**
+2. **Mount Rear Trailing Bogie to `chassis_car_b.stl` (`X = -110 mm`):**
    - Secure with **1× `M3 × 12 mm` bolt + washer**, backed off **1/4 turn** for free swivel.
-4. **Join the Dual Articulation Hinges (`Joint A` at `X = +31`, `Joint B` at `X = -31`):**
-   - At each joint, stack bottom-to-top:
-     1. `chassis_center_c` Lower Tongue (bottom)
-     2. `chassis_car_a` (or `chassis_car_b`) Upper Tongue (middle)
-     3. `articulation_bellows_x2.stl` anchor bar (top)
-   - Secure each joint with **1× `M3 × 12 mm` bolt + nyloc nut + washer**, leaving 1/4 turn play so both hinges flex smoothly ±18°!
-5. **Push-Test on Full Track Oval:** Roll the bare 3-section articulated chassis around the entire loop by hand — verify silky smooth cornering with zero binding!
+3. **Join the Single Jacobs Articulation Kingpin (`X = 0`):**
+   - Stack bottom-to-top over the Center Jacobs Bogie (`bogie_trailing_x2`):
+     1. Center Jacobs Bogie (bottom, with M3 nut in bottom hex pocket)
+     2. `chassis_car_b` Lower Articulation Tongue
+     3. `chassis_car_a` Upper Articulation Tongue
+     4. `articulation_bellows.stl` anchor bar (top)
+   - Drop **1× `M3 × 16 mm` (or `M3 × 20 mm`) bolt + flat washer** down through all four layers into the Center Jacobs Bogie nut! Snug lightly, then back off **1/4 turn** so both cars and the center truck swivel effortlessly (`±22°`)!
+4. **Push-Test on Full Track Oval:** Roll the bare 2-section articulated chassis around the entire loop by hand — verify silky smooth cornering with zero binding!
 
 ---
 
-## Step 4: Wire & Bench-Test Electronics (45 min)
+## Step 4: Wire & Bench-Test Electronics (40 min)
 
 Follow [`docs/03_POWER_AND_ELECTRONICS.md`](03_POWER_AND_ELECTRONICS.md) and `renders/07_wiring_schematic.png`:
 
 1. **Prep `Adafruit #4410` USB-C Charger:** Solder the `500mA` jumper pad on the back of the board; solder `~60 mm` Red (`BAT+`) and Black (`GND`) 26 AWG silicone leads to the breakout pads.
 2. **Mount LiPo & Charger in Car B:**
-   - Lay `Adafruit #258` 1200 mAh LiPo flat in Car B's battery bay (`X = -39..-103 mm`, gentle Velcro loop through floor slots).
-   - Seat `Adafruit #4410` in the rear cradle (`X = -128..-153 mm`) with the USB-C port facing straight out the rear end.
+   - Lay `Adafruit #258` 1200 mAh LiPo flat in Car B's battery bay (`X = -20..-84 mm`, gentle Velcro loop through floor slots).
+   - Seat `Adafruit #4410` in the rear cradle (`X = -126..-151 mm`) with the USB-C port facing straight out the rear bumper slot.
 3. **Mount `1803BK` PWM Controller:**
-   - Pull off the stock knob, drop `1803BK` into `pwm_shelf_car_b.stl`, snap onto Car B's pillars (`X = -72 mm`), and wire `BAT+ / GND` to `Power+ / Power-`.
-4. **Route Flexible 26 AWG Silicone Leads (`B → C → A`):**
-   - Pass the TT motor leads (and LED leads) neatly through Bellows B → across the hollow low floor of Center Section C → through Bellows A → into Car A's TT motor! Leave a tiny relaxed S-slack inside each bellows so curves never tug on the wires.
+   - Pull off the stock knob, drop `1803BK` into `pwm_shelf_car_b.stl`, snap onto Car B's pillars (`X = -52 mm`), and wire `BAT+ / GND` to `Power+ / Power-`.
+4. **Route Flexible 26 AWG Silicone Leads (`B → A`):**
+   - Pass the TT motor leads (and LED leads) cleanly through the hollow center `articulation_bellows.stl` into Car A's TT motor! Leave a tiny relaxed S-curve of slack inside the bellows so curves never tug on the wires.
 5. **Run Motorized Chassis Track Test (10 min!):**
-   - Verify forward direction (swap Motor+/Motor- in `1803BK` if running backward!) and run a 10-minute lap test before installing the Pininfarina body shells!
+   - Verify forward direction (swap Motor+/Motor- in `1803BK` if running backward!) and run a 10-minute lap test before installing the `#3656` body shells!
 
 ---
 
-## Step 5: Assemble Click-Together Pininfarina Multi-Color Body & LEDs (45 min)
+## Step 5: Assemble Click-Together `#3656` Multi-Color Body & LEDs (45 min)
 
 1. **Dry-Fit Each Section First:**
-   - **End Sections A & B:** Click `skirt_green_end` (bottom) + `body_silver_end` (middle).
-   - **Pininfarina Cab Face & Green Prow:** Snap `nose_prow_green_car_a` into `cab_face_dark_gray_car_a` (and `car_b` into `car_b`), then slide each assembled Dark Charcoal Cab Face Mask straight into the open front end of its Silver/Green body shell!
-   - **Center Section C:** Click `skirt_green_center` (bottom) + `body_silver_center` (top).
-   - **Silver Roof Cowls & Dark Grilles:** Click `roof_grille_dark_gray_x2` into the trapezoidal front intake of `roof_silver_car_a` and `roof_silver_car_b`!
+   - **Car A (`+X` Front):** Click `body_green_car_a.stl` (bottom) + `body_white_upper_x2.stl` (middle, 7° raked windshield nose matching the green nose!) + `roof_silver_car_a.stl` (top).
+   - **Car B (`-X` Rear):** Click `body_green_car_b.stl` (bottom) + second `body_white_upper_x2.stl` (middle — automatically rotated 180° in world space so BOTH sides reproduce `#3656`'s photo-exact asymmetric doors and windows!) + `roof_silver_car_b.stl` (top).
+   - **Snap-In Dark Charcoal Trim:**
+     - Press `sign_bezel_dark_gray_x2.stl` into the curved forehead socket on each silver roof (`×2`).
+     - Press `bumper_dark_gray_x2.stl` (ribbed anti-climber + Tomlinson coupler) into the lower front recess of each green nose (`×2`).
+     - Press `roof_panel_dark_gray_x2.stl` into the slanted rooftop slot on Car A and Car B (`×2`, angled outward toward each nose!).
 2. **Bond Permanent Seams Only:**
-   - Use tiny dots of **CA glue gel** along the *internal* registration grooves to bond Skirt + Silver Body + Cab Mask + Nose Prow + Roof Grille.
-   - **DO NOT GLUE ANY OF THE 3 SILVER ROOF COWLS!** All 3 roofs snap on and pop off cleanly by hand for battery/LED/wiring access!
+   - Use tiny dots of **CA glue gel** along the *internal* registration grooves to permanently join `body_green` + `body_white_upper`, plus the snap-in bumpers, destination sign bezels, and slanted roof louver panels.
+   - **DO NOT GLUE EITHER SILVER ROOF (`roof_silver_car_a` / `roof_silver_car_b`)!** Both arched silver roofs snap on and pop off cleanly by hand for battery/LED/wiring access!
 3. **Install Diffusers, Backlit Destination Signs & 3mm LEDs:**
-   - Tack `window_diffuser_end_x4` and `window_diffuser_center_x2` onto the internal window ledges.
-   - Slide your cut paper signs (`E HEATH ST`, `B BOSTON COLL`, `NORTH POLE EXP`) behind the curved destination brow of `cab_face_dark_gray`.
-   - Press **2× Warm White 3mm LEDs (`100 Ω` each)** into Car A's upper outer headlight pods, **2× Red 3mm LEDs (`220 Ω` each)** into Car B's upper outer taillight pods, and **4× Warm White 3mm LEDs (`150 Ω` each)** into the roof underside ceiling clips!
-   - *(Optional Pro Touch: Paint a 1 mm stripe of yellow craft paint or stick a 1 mm strip of yellow tape across the windshield lower safety bar on `cab_face_dark_gray` — just like real #3840!)*
+   - Tack **4× `window_diffuser_strip_x4.stl`** onto the internal white window ledges (2 per car) for a cozy, warm Christmas interior glow that hides the TT motor and wiring!
+   - Slide your cut paper signs (`D RIVERSIDE`, `E HEATH ST`, `NORTH POLE EXP`) into the internal retainer guides behind each dark destination sign pod.
+   - Press **2× Warm White 3mm LEDs (`100 Ω` each)** into Car A's lower round headlight bores, **2× Red 3mm LEDs (`220 Ω` each)** into Car B's upper round taillight bores (or wire Car A's upper pods red/marker and lower pods warm-white!), and **4× Warm White 3mm LEDs (`150 Ω` each)** into the roof underside ceiling clips!
 4. **Bolt Shells to Chassis & Snap On Roof Details:**
-   - Lower the 3 assembled body shells onto `chassis_car_a`, `chassis_center_c`, and `chassis_car_b`, and secure from underneath with **M3 × 8 mm screws** (4 per section).
-   - **Car A Roof:** Glue `pantograph_z_arm.stl` into the roof socket (knee pointing rearward!) and click `pantograph_shoe.stl` on top; snap roof onto Car A!
-   - **Car B Roof:** Snap roof onto Car B so the `1803BK` shaft pokes cleanly through the HVAC shroud, then press `hvac_speed_knob.stl` onto the shaft!
-   - **Holiday Wreath:** Glue `christmas_wreath_bow_red` to `christmas_wreath_green`, and stick onto Car A's front green prow with a tiny pea of removable Museum Putty!
-5. **Apply Decals (`3840` / `3882`, `"T"` Roundels, & `pininfarina` Badges):** See [`docs/06_DECALS_AND_FINISH.md`](06_DECALS_AND_FINISH.md).
+   - Lower the assembled Car A and Car B shells onto `chassis_car_a` and `chassis_car_b`, and secure from underneath with **M3 × 8 mm screws** (4 per car).
+   - **Car A Roof:** Glue `pantograph_z_arm.stl` into the roof socket (knee pointing rearward toward bellows!) and click `pantograph_shoe.stl` on top; snap roof onto Car A!
+   - **Car B Roof:** Snap roof onto Car B so the `1803BK` shaft pokes cleanly through the circular HVAC well, then press `hvac_speed_knob.stl` onto the shaft!
+   - **Holiday Wreath:** Glue `christmas_wreath_bow_red` to `christmas_wreath_green`, and stick onto Car A's green nose right between the twin stacked headlight pods with a tiny pea of removable Museum Putty!
+5. **Apply `#3656` Decals (`3656`, `"T"` Roundels, Blue Accessibility Icons):** See [`docs/06_DECALS_AND_FINISH.md`](06_DECALS_AND_FINISH.md).
 
 ---
 
@@ -99,5 +99,5 @@ Follow [`docs/03_POWER_AND_ELECTRONICS.md`](03_POWER_AND_ELECTRONICS.md) and `re
 |---|---|---|
 | **Drive wheels spin on curves** | O-ring missing or Car A nose light | Verify `12×1.5 mm` O-rings are seated; wipe rails with isopropyl alcohol; tape 2–3 US nickels (`15 g`) inside Car A's floor ahead of the powered bogie for extra traction! |
 | **Derails at one track joint** | First-layer elephant's foot on rail end | Lightly sand the railhead joint flush with 220-grit paper. |
-| **Articulation resists tight curves** | Stiff wire or over-tightened joint bolt | Loosen Joint A / Joint B `M3 × 12 mm` bolt by 1/4 turn; confirm soft 26 AWG silicone wire has gentle slack inside both bellows. |
+| **Articulation resists tight curves** | Stiff wire or over-tightened Jacobs kingpin | Loosen Center Jacobs `M3 × 16 mm` bolt by 1/4 turn; confirm soft 26 AWG silicone wire has gentle slack inside `articulation_bellows.stl`. |
 | **USB-C charger LED stays off** | USB-C-to-C PD brick without 5V fallback | Use a standard USB-A-to-USB-C cable and verify `#4410` aligns with Car B's rear slot. |

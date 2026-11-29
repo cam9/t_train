@@ -1,14 +1,14 @@
 // =============================================================================
-// MBTA Green Line AnsaldoBreda Type 8 (Pininfarina) — 1:64 Hot Wheels / S-Scale
-// Master Parametric Dimensions — Single Source of Truth (v2.0)
+// MBTA Green Line Kinki Sharyo Type 7 (#3656) — 1:64 Hot Wheels / S-Scale
+// Master Parametric Dimensions — Single Source of Truth (v3.0 Photorealistic)
 // Target Printer: Prusa MINI+ (180 x 180 x 180 mm, 0.4 mm nozzle, single color)
 // =============================================================================
 
-$fn = 48; // Smooth curves & rounded Pininfarina styling
+$fn = 48; // Smooth fillets, curved roof arch, and rounded cab corners
 
 // --- Print Tolerances (Prusa MINI+ PLA, 0.15-0.20mm layers) ---
 tol_press = 0.15;   // Press-fit (wheels on axles / TT shaft)
-tol_snap  = 0.25;   // Color layer registration lips, track dovetails, snap-in cab mask/prow
+tol_snap  = 0.25;   // Interlocking color bands, track dovetails, roof tabs, snap-in bezels
 tol_loose = 0.40;   // Rotating kingpins, clearance holes
 
 // --- Track System (True 1:64 S-Gauge: 1435mm / 64 = 22.42mm) ---
@@ -64,55 +64,54 @@ tt_mount_dz      = 17.5;   // Center-to-center spacing between upper/lower M3 ho
 tt_tilt_deg      = 26.0;   // Upward tilt angle into Car A (verified roof + trailing axle clearance)
 
 // =============================================================================
-// PININFARINA MBTA ANSALDOBREDA TYPE 8 (3-SECTION Mc-T-Mc ARCHITECTURE)
-// Real Type 8: 74ft (22,555mm) long, 8ft 8in (2,642mm) wide, 11ft 9.6in (3,596mm) tall
+// MBTA KINKI SHARYO TYPE 7 (#3656) — 2-SECTION ARTICULATED ARCHITECTURE
+// Real Type 7: 74ft (22,555mm) long, 8ft 8in (2,642mm) wide, 11ft 10in (3,607mm) tall
 // World Coordinate Convention:
 //   Z = 0 at Railhead top
-//   X = 0 at Center Bogie / Center Section C centerline
+//   X = 0 at Center Jacobs Articulation Kingpin (under central bellows!)
 //   +X forward into Car A (Motorized), -X backward into Car B (Battery/Controls)
 // =============================================================================
-car_w            = 42.0;   // Outer lower-body width (real 2642/64 = 41.3mm)
-car_w_top        = 39.2;   // Subtle Pininfarina tumblehome taper at roofline (1.4mm/side!)
+car_w            = 42.0;   // Outer body width (real 2642/64 = 41.3mm)
+car_w_roof       = 40.6;   // Subtle sleek taper at upper cantrail
 wall_t           = 2.0;    // Shell wall thickness
 car_inner_w      = car_w - 2 * wall_t; // 38.0 mm
 
-// 3-Section Longitudinal Layout (Total = 316 mm / 12.4 inches!)
-center_len       = 52.0;   // Center Section C: X = -26.0 .. +26.0 mm (rides on Center Bogie!)
-artic_gap        = 10.0;   // Gap between Section C and each End Section (filled by bellows)
-joint_x          = center_len/2 + artic_gap/2; // ±31.0 mm (Articulation kingpin pivot X!)
-end_x_start      = center_len/2 + artic_gap;   // ±36.0 mm (Inner bulkhead of Car A & Car B)
-end_len          = 122.0;  // Length of each End Section (including dark cab mask!)
-cab_mask_depth   = 4.5;    // Thickness of snap-in Dark Charcoal Pininfarina Cab Face Mask
-body_end_len     = end_len - cab_mask_depth; // 117.5 mm metallic silver shell length
-end_x_end        = end_x_start + end_len;    // ±158.0 mm (Cab face front plane!)
+sec_len          = 150.0;  // Length of each articulated section (fits 180mm Prusa MINI bed!)
+artic_gap        = 14.0;   // Central articulation gap filled by ribbed accordion bellows
+sec_x_start      = artic_gap / 2;       // ±7.0 mm from Center Jacobs Kingpin
+sec_x_end        = sec_x_start + sec_len; // ±157.0 mm (front/rear cab noses!)
 
-// Bogie Pivot Positions (Determinate 3-body articulation — zero wobble!)
-bogie_pivot_x    = 116.0;  // Car A front pivot at +116mm, Car B rear pivot at -116mm (85mm from Joint!)
-bogie_wb_trail   = 28.0;   // Center & Rear bogie wheelbase
-bogie_wb_drive   = 34.0;   // Front powered bogie wheelbase (driven axle +138, trail +104)
-drive_axle_dx    = 22.0;   // Driven axle is +22mm ahead of Front Bogie pivot (+138mm, 20mm behind nose!)
-trail_axle_dx    = -12.0;  // Trailing axle is -12mm behind Front Bogie pivot (+104mm)
+nose_corner_r    = 4.2;    // Iconic Type 7 rounded wrap-around cab corners!
+nose_rake_x      = 2.6;    // Authentic ~7 deg aerodynamic windshield rake from beltline to brow!
 
-// --- Vertical Color-Layer Z-Levels (Authentic Pininfarina Type 8 Livery!) ---
-// Type 8 Livery: MBTA GREEN lower skirt -> METALLIC SILVER upper body -> Sculpted SILVER Roof Cowl!
-z_skirt_bot      = 10.2;   // Low-floor bottom edge of MBTA Green Skirt
+// Bogie Pivot Positions (symmetric 3-truck Jacobs layout!)
+bogie_pivot_x    = 110.0;  // Car A front pivot at +110mm, Car B rear pivot at -110mm
+bogie_wb_trail   = 28.0;   // Center Jacobs & Rear bogie wheelbase
+bogie_wb_drive   = 34.0;   // Front powered bogie wheelbase (driven axle +132, trail +98)
+drive_axle_dx    = 22.0;   // Driven axle is +22mm ahead of Front Bogie pivot (+132mm)
+trail_axle_dx    = -12.0;  // Trailing axle is -12mm behind Front Bogie pivot (+98mm)
+
+// --- Vertical Color-Layer Z-Levels (Photo-Exact #3656 Livery!) ---
+// 1. MBTA GREEN (#00843D)   : Full Lower Body & Cab Nose (Z = 10.2 .. 28.0 mm)
+// 2. CRISP WHITE            : Upper Window Band & Split Windshield (Z = 28.0 .. 43.2 mm)
+// 3. SILVER / LIGHT GRAY    : Smoothly Arched/Curved Streamlined Roof & HVAC (Z = 43.2 .. 51.2 mm)
+z_skirt_bot      = 10.2;   // Bottom edge of MBTA Green lower body
 z_deck_top       = 12.5;   // Top of 2.2mm chassis floor deck
-z_green_top      = 20.5;   // Top of MBTA Green Lower Skirt (10.3mm tall!)
-z_silver_top     = 47.5;   // Top of Sculpted Metallic Silver Body (27.0mm tall!)
-z_roof_base      = 47.5;   // Seam where removable sculpted Pininfarina Roof Cowl snaps on
-z_roof_top       = 51.0;   // Main roof deck height (sculpted HVAC fairing rises to Z = 58.5mm!)
-lip_h            = 1.6;    // Interlocking registration lip height between Green Skirt & Silver Body
+z_green_top      = 28.0;   // Beltline seam: Green lower body -> White window band (17.8mm tall!)
+z_white_top      = 43.2;   // Cantrail seam: White window band -> Curved Silver Roof (15.2mm tall!)
+z_roof_top       = 51.2;   // Crown of smoothly arched Silver-Gray roof (8.0mm graceful arch!)
+lip_h            = 1.6;    // Interlocking registration lip height between color bands
 
-// --- Electronics Dimensions (Car B: X = -36 .. -158) ---
+// --- Electronics Dimensions (Car B: X = -7 .. -157) ---
 // Adafruit #258 1200mAh 3.7V LiPo (62 x 34 x 6.2 mm)
-lipo_len         = 64.0;   // Bay X = -39 .. -103 mm
+lipo_len         = 66.0;   // Bay X = -18 .. -84 mm
 lipo_w           = 35.5;
 lipo_h           = 7.5;
 
 // 1803BK Low-Voltage PWM Speed Controller (32 x 32 x 14 mm)
 pwm_len          = 33.5;
 pwm_w            = 33.5;
-pwm_knob_x       = -72.0;  // Centered above LiPo bay, exits through Car B roof HVAC cowl!
+pwm_knob_x       = -52.0;  // Centered above LiPo bay; exits through Car B's circular HVAC fan shroud!
 pwm_shaft_d      = 7.5;
 
 // Adafruit #4410 USB-C Micro-Lipo Charger (24 x 19 x 7.2 mm)

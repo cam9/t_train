@@ -1,19 +1,20 @@
 // =============================================================================
-// Pininfarina MBTA AnsaldoBreda Type 8 (1:64 Scale) — Full Assembly Preview
-// Renders Assembled 3/4 Hero, Side Elevation, Front Nose, Exploded & Cutaway!
+// Photorealistic MBTA Kinki Sharyo Type 7 (#3656) — Full Assembly Preview (v3.0)
+// Matched directly to /home/antigravity/image.jpeg (#3656)!
 // =============================================================================
 include <params.scad>;
 use <track.scad>;
 use <chassis_and_bogies.scad>;
 use <train_body.scad>;
 
-// Official Pininfarina MBTA Type 8 Palette (matched directly to real Boston #3840/#3882!)
-col_green     = [0.00, 0.52, 0.28]; // #00843D MBTA Green lower skirt & sculpted nose prow
-col_silver    = [0.76, 0.78, 0.80]; // Metallic Silver-Gray Pininfarina body & wedge roof cowls
-col_charcoal  = [0.19, 0.21, 0.23]; // Dark Charcoal cab face mask, roof grilles, bellows, Z-pantograph
+// Photo-Exact #3656 Palette
+col_green     = [0.04, 0.49, 0.25]; // Rich MBTA #3656 Green lower body
+col_white     = [0.95, 0.96, 0.97]; // Crisp White upper window band
+col_silver    = [0.64, 0.69, 0.74]; // Iconic Type 7 light metallic blue-silver curved roof!
+col_charcoal  = [0.20, 0.22, 0.24]; // Dark Charcoal sign pod, bumper, coupler, Z-pantograph, bellows
+col_bellows   = [0.34, 0.36, 0.39]; // Medium-dark ribbed bellows
 col_track     = [0.28, 0.29, 0.31]; // Track
-col_yellowbar = [0.92, 0.84, 0.08]; // Windshield yellow safety accent bar
-col_red       = [0.82, 0.12, 0.14]; // Holiday Bow & Marker lights
+col_red       = [0.85, 0.12, 0.14]; // Red marker lights & holiday bow
 col_headlight = [1.00, 0.96, 0.80]; // Warm-white LED headlights
 col_yellow    = [0.95, 0.78, 0.10]; // Adafruit #3777 TT Motor
 col_lipo      = [0.78, 0.80, 0.85]; // LiPo pouch
@@ -25,8 +26,7 @@ module wheelset_idler(ax_x) {
     for (sy = [-1, 1]) {
         color(col_charcoal)
             translate([ax_x, sy * (wheel_y_flange + wheel_flange_w + wheel_tread_w), axle_z])
-                rotate([sy > 0 ? 90 : -90, 0, 0])
-                    idler_wheel();
+                rotate([sy > 0 ? 90 : -90, 0, 0]) idler_wheel();
     }
     color([0.85, 0.85, 0.88])
         translate([ax_x, 0, axle_z]) rotate([90, 0, 0]) cylinder(d=axle_d, h=axle_len, center=true);
@@ -36,8 +36,7 @@ module wheelset_drive(ax_x) {
     for (sy = [-1, 1]) {
         color(col_charcoal)
             translate([ax_x, sy * 17.5, axle_z])
-                rotate([sy > 0 ? 90 : -90, 0, 0])
-                    drive_wheel();
+                rotate([sy > 0 ? 90 : -90, 0, 0]) drive_wheel();
         color([0.08, 0.08, 0.08])
             translate([ax_x, sy * rail_center_half, axle_z])
                 rotate([90, 0, 0]) rotate_extrude()
@@ -45,83 +44,82 @@ module wheelset_drive(ax_x) {
     }
 }
 
-module end_section_body(is_car_b=false, explode=0) {
-    // 1. MBTA Green Lower Skirt
+module car_section_body(is_car_b=false, explode=0) {
+    l_base = sec_len - nose_rake_x;
+
+    // 1. MBTA Green Full Lower Body (Z = 10.2 .. 28.0)
     color(col_green)
-        translate([0, 0, explode * 0.3])
-            skirt_green_end();
+        translate([0, 0, explode * 0.4])
+            body_green_lower(is_car_b=is_car_b);
 
-    // 2. Sculpted Metallic Silver Tumblehome Upper Body
-    color(col_silver)
-        translate([0, 0, explode * 1.1])
-            body_silver_end();
-
-    // 3. Pininfarina Dark Charcoal Cab Face Mask
-    color(col_charcoal)
-        translate([explode * 1.4, 0, explode * 1.1])
-            cab_face_dark_gray(is_car_b=is_car_b);
-
-    // 4. Illuminated Headlight / Taillight LED Lenses inside upper outer pods!
+    // 2. Vertically Stacked Twin Round Light Lenses (Upper Red Marker + Lower Headlight!)
     for (sy = [-1, 1]) {
+        color(col_red)
+            translate([sec_len + 0.6, sy * 14.8, 22.8 + explode * 0.4])
+                rotate([0, 90, 0]) cylinder(d=2.8, h=0.6);
         color(is_car_b ? col_red : col_headlight)
-            translate([end_len + 0.2 + explode * 1.4, sy * 15.2, 21.6 + explode * 1.1])
-                rotate([0, 90, 0]) cylinder(d=3.0, h=0.8);
-        // Upper corner green/red marker lens glow
-        color(is_car_b ? col_red : [0.05, 0.82, 0.35])
-            translate([end_len + 0.2 + explode * 1.4, sy * 13.8, 43.9 + explode * 1.1])
-                rotate([0, 90, 0]) cylinder(d=1.8, h=0.6);
+            translate([sec_len + 0.6, sy * 14.8, 18.0 + explode * 0.4])
+                rotate([0, 90, 0]) cylinder(d=3.1, h=0.6);
     }
 
-    // 5. Iconic Sculpted MBTA Green Trapezoid Nose Prow!
-    color(col_green)
-        translate([explode * 2.5, 0, explode * 1.1])
-            nose_prow_green(is_car_b=is_car_b);
-
-    // 6. Sculpted Silver Pininfarina Wedge Roof Fairing / HVAC Cowl!
-    color(col_silver)
-        translate([0, 0, explode * 2.2])
-            roof_silver_end(is_car_b=is_car_b);
-
-    // 7. Dark Charcoal Louvered Roof Cowl Front Grille!
+    // 3. Snap-In Dark Charcoal Ribbed Anti-Climber Bumper + Tomlinson Coupler!
     color(col_charcoal)
-        translate([111.4 + explode * 1.2, 0, z_roof_top + 0.9 + explode * 2.2])
+        translate([sec_len - 2.2 + explode * 1.4, 0, z_skirt_bot + 1.8 + explode * 0.4])
             rotate([90, 0, 90])
-                roof_grille_dark_gray();
+                bumper_dark_gray();
+
+    // 4. Crisp White Raked Upper Window Band (Z = 28.0 .. 43.2)
+    color(col_white)
+        translate([0, 0, explode * 1.3])
+            body_white_upper();
+
+    // 5. Smoothly Arched Silver-Gray Streamlined Roof & HVAC Pods (Z = 43.2 .. 51.2+)
+    color(col_silver)
+        translate([0, 0, explode * 2.4])
+            roof_silver_type7(is_car_b=is_car_b);
+
+    // 6. Snap-In Dark Charcoal Curved Destination Sign Pod (Front Forehead Brow!)
+    color(col_charcoal)
+        translate([l_base - 3.6 + explode * 1.4, 0, z_white_top + 2.7 + explode * 2.4])
+            rotate([90, 0, 90])
+                sign_bezel_dark_gray();
+    // Subtle corner marker dots on destination sign pod
+    for (sy = [-1, 1]) {
+        color(col_red)
+            translate([l_base + 0.1 + explode * 1.4, sy * 10.6, z_white_top + 3.85 + explode * 2.4])
+                rotate([0, 90, 0]) cylinder(d=1.0, h=0.4);
+        color([0.05, 0.85, 0.35])
+            translate([l_base + 0.1 + explode * 1.4, sy * 10.6, z_white_top + 1.55 + explode * 2.4])
+                rotate([0, 90, 0]) cylinder(d=1.0, h=0.4);
+    }
+
+    // 7. Signature Slanted Dark-Gray Roof Louver Panel!
+    color([0.22, 0.27, 0.36])
+        translate([is_car_b ? 74.0 : 79.0, 0, z_roof_top - 0.2 + explode * 3.1])
+            roof_panel_dark_gray();
 
     if (!is_car_b) {
-        // Authentic Single-Arm European Z-Pantograph on Car A roof!
+        // Authentic #3656 Single-Arm Z-Pantograph on Car A roof!
         color(col_charcoal)
-            translate([26.0, 0, z_roof_top + 1.5 + explode * 3.1]) {
+            translate([60.0, 0, z_roof_top + 1.0 + explode * 3.3]) {
                 translate([0, 5.3, 0])
                     rotate([90, 0, 0])
                         pantograph_z_arm();
-                translate([2.0, 0, 17.5 + explode * 0.5])
+                translate([2.5, 0, 18.5 + explode * 0.5])
                     pantograph_shoe();
             }
-        // Optional Snap-On Christmas Wreath on Front Green Prow!
-        translate([end_len + 4.3 + explode * 3.4, 0, 19.2 + explode * 1.1])
-            rotate([0, 76, 0]) {
-                color([0.04, 0.40, 0.16]) christmas_wreath_green();
+        // Optional Snap-On Christmas Wreath on Front Green Nose (between stacked headlights!)
+        translate([sec_len + 2.0 + explode * 2.0, 0, 20.5 + explode * 0.4])
+            rotate([0, 90, 0]) {
+                color([0.03, 0.38, 0.14]) christmas_wreath_green();
                 color(col_red) translate([4.2, 0, 2.0]) rotate([0, 0, 90]) christmas_wreath_bow_red();
             }
     } else {
-        // Disguised Dark Charcoal HVAC Fan PWM Speed Knob on Car B roof!
+        // Disguised Rooftop Circular HVAC Fan PWM Speed Knob on Car B!
         color(col_charcoal)
-            translate([-pwm_knob_x - end_x_start, 0, z_roof_top + 2.2 + explode * 3.1])
+            translate([-pwm_knob_x - sec_x_start, 0, z_roof_top + 1.8 + explode * 3.3])
                 hvac_speed_knob();
     }
-}
-
-module center_section_body(explode=0) {
-    color(col_green)
-        translate([0, 0, explode * 0.3])
-            skirt_green_center();
-    color(col_silver)
-        translate([0, 0, explode * 1.1])
-            body_silver_center();
-    color(col_silver)
-        translate([0, 0, explode * 2.2])
-            roof_silver_center();
 }
 
 module full_train(explode=0, cutaway=false) {
@@ -134,7 +132,6 @@ module full_train(explode=0, cutaway=false) {
         }
 
     // --- 3 BOGIES ---
-    // 1. Front Powered Bogie (at X = +bogie_pivot_x = +116)
     translate([bogie_pivot_x, 0, 0]) {
         color(col_charcoal) bogie_powered_half(side=-1);
         color(col_charcoal) bogie_powered_half(side=1);
@@ -142,59 +139,48 @@ module full_train(explode=0, cutaway=false) {
         wheelset_idler(trail_axle_dx);
         color(col_yellow) tt_motor_envelope(clearance=0);
     }
-    // 2. Center Bogie (rigidly mounted under Center Section C at X = 0!)
     translate([0, 0, 0]) {
         color(col_charcoal) bogie_trailing();
         wheelset_idler(-bogie_wb_trail/2);
         wheelset_idler( bogie_wb_trail/2);
     }
-    // 3. Rear Trailing Bogie (at X = -116)
     translate([-bogie_pivot_x, 0, 0]) {
         color(col_charcoal) bogie_trailing();
         wheelset_idler(-bogie_wb_trail/2);
         wheelset_idler( bogie_wb_trail/2);
     }
 
-    // --- 3 CHASSIS DECKS & INTERNAL ELECTRONICS ---
+    // --- CHASSIS DECKS & INTERNAL ELECTRONICS ---
     color([0.36, 0.38, 0.40]) chassis_car_a();
-    color([0.36, 0.38, 0.40]) chassis_center_c();
     color([0.36, 0.38, 0.40]) chassis_car_b();
-    color([0.36, 0.38, 0.40]) translate([0, 0, explode * 0.5]) pwm_shelf_car_b();
+    color([0.36, 0.38, 0.40]) translate([0, 0, explode * 0.6]) pwm_shelf_car_b();
 
-    // Electronics Mockups in Car B (Verify zero interference!)
     color(col_lipo)
-        translate([-102.0, -17.0, z_deck_top + 0.3]) cube([62.0, 34.0, 6.2]);
+        translate([-83.0, -17.0, z_deck_top + 0.3]) cube([62.0, 34.0, 6.2]);
     color(col_pcb)
-        translate([pwm_knob_x - 16.0, -16.0, 24.2 + explode * 0.5]) cube([32.0, 32.0, 14.0]);
+        translate([pwm_knob_x - 16.0, -16.0, 24.2 + explode * 0.6]) cube([32.0, 32.0, 14.0]);
     color([0.85, 0.85, 0.88])
-        translate([pwm_knob_x, 0, 38.0 + explode * 0.5]) cylinder(d=6.0, h=17.0);
+        translate([pwm_knob_x, 0, 38.0 + explode * 0.6]) cylinder(d=6.0, h=16.5);
     color(col_pcb)
-        translate([-152.5, -9.5, z_deck_top + 3.2]) cube([24.0, 19.0, 7.2]);
+        translate([-153.5, -9.5, z_deck_top + 3.2]) cube([24.0, 19.0, 7.2]);
 
-    // --- DUAL ARTICULATION BELLOWS (at X = ±31.0 mm!) ---
-    for (sx = [-1, 1]) {
-        color(col_charcoal)
-            translate([sx * joint_x, 0, explode * 0.5])
-                articulation_bellows();
-    }
+    // --- CENTER ARCHED ACCORDION BELLOWS ---
+    color(col_bellows)
+        translate([0, 0, explode * 0.5])
+            articulation_bellows();
 
-    // --- 3-SECTION PININFARINA TYPE 8 BODY SHELLS ---
+    // --- 2-SECTION ARTICULATED #3656 TYPE 7 BODIES ---
     if (!cutaway) {
-        // Section A (+X)
-        translate([end_x_start, 0, 0])
-            end_section_body(is_car_b=false, explode=explode);
-        // Center Section C (X = -26..+26)
-        center_section_body(explode=explode);
-        // Section B (-X, mirrored 180 deg around Z!)
-        translate([-end_x_start, 0, 0])
+        translate([sec_x_start, 0, 0])
+            car_section_body(is_car_b=false, explode=explode);
+        translate([-sec_x_start, 0, 0])
             rotate([0, 0, 180])
-                end_section_body(is_car_b=true, explode=explode);
+                car_section_body(is_car_b=true, explode=explode);
     } else {
         difference() {
             union() {
-                translate([end_x_start, 0, 0]) end_section_body(is_car_b=false, explode=0);
-                center_section_body(explode=0);
-                translate([-end_x_start, 0, 0]) rotate([0, 0, 180]) end_section_body(is_car_b=true, explode=0);
+                translate([sec_x_start, 0, 0]) car_section_body(is_car_b=false, explode=0);
+                translate([-sec_x_start, 0, 0]) rotate([0, 0, 180]) car_section_body(is_car_b=true, explode=0);
             }
             translate([-200, -40, 0]) cube([400, 40.5, 90]);
         }

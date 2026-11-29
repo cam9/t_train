@@ -1,4 +1,4 @@
-# 01 — Project Plan: MBTA Green Line Type 8 (Pininfarina) Christmas Train (1:64 Scale)
+# 01 — Project Plan: MBTA Green Line Type 7 (#3656) Christmas Train (1:64 Scale)
 
 **Project Owner:** Antigravity (Technical PM & CAD/EE Lead)  
 **Meat Proxy / Build Lead:** You (`cam9`)  
@@ -10,19 +10,19 @@
 
 ## 1. Executive Summary & Design Goals
 
-We are building a **motorized, illuminated, 1:64 Hot Wheels / S-scale MBTA AnsaldoBreda Type 8 (Pininfarina-designed, cars #3800–3894) 3-section articulated light rail Christmas train** with **6 to 7+ feet of modular snap-together 3D-printed track**, engineered specifically to be printed on a **single-extruder Prusa MINI+ (`180 × 180 × 180 mm`)**.
+We are building a **motorized, illuminated, 1:64 Hot Wheels / S-scale MBTA Kinki Sharyo Type 7 (`#3656`, 2-section articulated) Christmas train** with **6 to 7+ feet of modular snap-together 3D-printed track**, engineered specifically for a **single-extruder Prusa MINI+ (`180 × 180 × 180 mm`)**.
 
-### Core Engineering Decisions (Locked for v2.0 — Pininfarina Type 8 Edition)
+### Core Engineering Decisions (Locked for v3.0 — Photorealistic `#3656` Type 7 Edition)
 | Subsystem | Decision | Why This Wins |
 |---|---|---|
-| **Prototype & Scale** | **Pininfarina MBTA AnsaldoBreda Type 8 (`Mc-T-Mc`)** at **1:64 scale (S-gauge)** | True 1:64 track gauge (`22.4 mm`), sculpted tumblehome body (`42.0 → 39.2 mm`), stepped Italian shoulder crease, dark charcoal 6-pod cab masks, sculpted MBTA green trapezoid nose prows, trapezoidal wedge silver roof HVAC fairings with dark louvered grilles, and single-arm Z-pantograph! Authentic **3-section articulated** (`122 + 52 + 122 mm`, `316 mm` / `12.4"` total) glides even smoother around tight curves with dual bellows! |
-| **Multi-Color on Single-Color Printer** | **Click-Together Sculptural Multi-Color Kit** (MBTA Green skirts & nose prows + Metallic Silver tumblehome bodies & wedge roofs + Dark Charcoal cab masks, roof grilles, bellows & Z-pantograph) | **Zero painting or masking required** for museum-grade Pininfarina livery! Every piece prints flat on a `180 × 180 mm` Prusa MINI+ bed by swapping spools between plates. |
-| **Drivetrain** | **Direct-Drive Adafruit `#3777` Quiet Plastic TT Motor** (1:48) on Front Swiveling Bogie at `26°` tilt + O-ring traction tires | **Zero 3D-printed gears** to strip, chatter, or jam. Quiet plastic gearbox (`$2.95` on Adafruit). Authentic determinate 3-body articulation: Front Swiveling Powered Bogie + Rigid Center Section C Bogie + Rear Swiveling Bogie on `683ZZ` ball bearings! |
-| **Power & Control** | **Tier 1 (Christmas Ready, Zero Code):** Adafruit `#258` 1200 mAh 3.7V LiPo + `#4410` USB-C Charger + `1803BK` Low-Voltage PWM Speed Knob disguised as a roof HVAC fan | **~5 hours runtime per charge**, plug any USB-C phone cable into the rear skirt to recharge, twist the rooftop "HVAC fan" to turn ON and dial cozy cruise speed. Built-in LiPo protection + 2A resettable fuse. |
-| **Lighting & Holiday Flair** | **Warm-White Headlights + Red Taillights + Glowing Cabin Windows + Backlit Destination Sign + Snap-On Front Christmas Wreath** | Warm-white 3mm LEDs shine through the Pininfarina outer headlight pods, thin translucent white PLA diffusers, and backlit paper `"E HEATH ST"` / `"B BOSTON COLL"` / `"NORTH POLE EXP"` signs! |
+| **Prototype & Scale** | **MBTA Kinki Sharyo Type 7 (`#3656`, 2-Section Articulated)** at **1:64 scale (S-gauge)** | Matched directly to your `#3656` reference photo! True 1:64 track gauge (`22.4 mm`), rounded wrap-around cab corners (`R = 4.2 mm`), `7°` raked split windshields with top-mounted twin wipers, stacked twin red+white round headlights, photo-exact asymmetric doors & windows, smoothly arched silver-gray streamlined roof, curved dark destination sign pod, slanted roof louver panels, and single-arm Z-pantograph! Two `150 mm` sections (`316 mm` / `12.4"` total) over 3 bogies (Front Powered + Center Jacobs + Rear Trailing). |
+| **Multi-Color on Single-Color Printer** | **Click-Together 3-Color + Dark Trim Kit** (Full MBTA Green lower body + Crisp White raked window band + Smoothly Arched Silver-Gray roof + Dark Charcoal sign pods, ribbed bumpers/couplers, Z-pantograph & arched bellows) | **Zero painting or masking required** for museum-grade `#3656` livery! Swap spools between plates on your single-color work printer. |
+| **Drivetrain** | **Direct-Drive Adafruit `#3777` Quiet Plastic TT Motor** (1:48) on Front Swiveling Bogie at `26°` tilt + O-ring traction tires | **Zero 3D-printed gears** to strip, chatter, or jam. Quiet plastic gearbox (`$2.95` on Adafruit). Real 3-bogie Jacobs articulation on `683ZZ` ball bearings! |
+| **Power & Control** | **Tier 1 (Christmas Ready, Zero Code):** Adafruit `#258` 1200 mAh 3.7V LiPo + `#4410` USB-C Charger + `1803BK` Low-Voltage PWM Speed Knob disguised as Car B's circular rooftop HVAC fan | **~5 hours runtime per charge**, plug any USB-C phone cable into the rear skirt to recharge, twist the rooftop circular HVAC fan to turn ON and dial cozy cruise speed. Built-in LiPo protection + 2A resettable fuse. |
+| **Lighting & Holiday Flair** | **Warm-White Headlights + Red Taillights + Glowing Cabin Windows + Backlit `"D RIVERSIDE"` / `"NORTH POLE EXP"` Sign + Snap-On Front Christmas Wreath** | Warm-white 3mm LEDs shine through the lower headlight pods, thin translucent white PLA diffusers, and backlit paper signs! |
 | **Modular Track** | **6.1 ft Starter Oval** (12× `R250` 30° curves + 2× `140 mm` straights) — expandable to **7.0 ft Oval** (+2 straights) or **7.4 ft Full-Tree Ring** (16× `R360` 22.5° curves) | Snap-fit dovetails require zero glue, sit flat on carpet or hardwood, and pack flat into a shoebox in January. |
 
-![Assembled Pininfarina MBTA Green Line Type 8](../renders/01_train_assembled_iso.png)
+![Assembled MBTA Type 7 #3656 Christmas Train](../renders/01_train_assembled_iso.png)
 
 ---
 
@@ -30,12 +30,12 @@ We are building a **motorized, illuminated, 1:64 Hot Wheels / S-scale MBTA Ansal
 
 | Phase | Target Dates | Owner | Key Deliverables | Exit Gate |
 |---|---|---|---|---|
-| **Phase 0: Architecture & CAD** | **Nov 29** (DONE!) | AI Project Owner | Parametric OpenSCAD models, 28 QA-verified STLs, BOM, Power Plan, Print Plan, 300-DPI Decal Sheet | All 28 STLs watertight & fit `180×180×180 mm` (**PASSED**) |
+| **Phase 0: Architecture & CAD** | **Nov 29** (DONE!) | AI Project Owner | Photorealistic `#3656` OpenSCAD models, 28 QA-verified STLs, BOM, Power Plan, Print Plan, 300-DPI Decal Sheet | All 28 STLs watertight & fit `180×180×180 mm` (**PASSED**) |
 | **Phase 1: Procurement & Fit Test** | **Nov 30 – Dec 3** | You (Meat Proxy) | Place Adafruit + Amazon + filament orders; print **Calibration Test Plate** (1 curve, 1 straight, 1 drive wheel, 1 idler wheel) | Track dovetail snaps smoothly; wheels fit cleanly once parts arrive |
-| **Phase 2: Track & Drivetrain Print** | **Dec 4 – Dec 10** | You (Work Printer) | Print 12× curves + 2–4× straights + chassis + bogies + wheels (8–9 easy Prusa MINI plates) | Complete 6.1–7.0 ft track loop snapped together on living room floor |
-| **Phase 3: Multi-Color Body Prints** | **Dec 11 – Dec 14** | You (Work Printer) | Print Silver skirts, MBTA Green bands, White window shells, Dark Gray roofs/pantograph/bellows, Holiday wreath | Dry-fit click-together body looks crisp with tight seams |
+| **Phase 2: Track & Drivetrain Print** | **Dec 4 – Dec 10** | You (Work Printer) | Print 12× curves + 2–4× straights + chassis + bogies + wheels | Complete 6.1–7.0 ft track loop snapped together on living room floor |
+| **Phase 3: Multi-Color Body Prints** | **Dec 11 – Dec 14** | You (Work Printer) | Print MBTA Green lower bodies, Crisp White raked window shells, Arched Silver-Gray roofs, Dark Charcoal trim & Holiday wreath | Dry-fit click-together `#3656` looks crisp with tight seams |
 | **Phase 4: Bench Electronics & Drive Test** | **Dec 15 – Dec 17** | You + AI Debug Support | Wire LiPo + USB-C charger + PWM knob + TT motor + LEDs; run 30-minute continuous lap burn-in test | Train runs 30 min nonstop without derailing, binding, or overheating |
-| **Phase 5: Final Assembly & Decals** | **Dec 18 – Dec 20** | You | Apply backlit destination sign, `"T"` roundels, fleet numbers, snap on front wreath, final tree placement | **GREEN LINE IN REVENUE SERVICE AROUND THE TREE!** |
+| **Phase 5: Final Assembly & Decals** | **Dec 18 – Dec 20** | You | Apply backlit `"D RIVERSIDE"` / `"NORTH POLE EXP"` sign, `#3656` numbers, `"T"` roundels, snap on front wreath, final tree placement | **GREEN LINE #3656 IN REVENUE SERVICE AROUND THE TREE!** |
 | **Phase 6: Buffer / Optional Upgrades** | **Dec 21 – Dec 24** | Both | Any tolerance tweaks, extra straight track, or optional Tier 2 ESP32 Wi-Fi upgrade | Ready for Christmas morning |
 
 ---
@@ -50,11 +50,11 @@ Open [`docs/02_HARDWARE_BOM.md`](02_HARDWARE_BOM.md) and place two quick carts:
 2. **Amazon Cart (~$35 Prime):** `1803BK` PWM 1.8–12V 2A Speed Controller, `683ZZ` (3×7×3 mm) bearings, `3×32 mm` (or `3×35 mm` cut down) stainless dowel pins, `12 mm ID × 1.5 mm CS` O-rings, `M3` screw/nyloc kit, `26 AWG` silicone wire + resistors (if you don't already have resistors/solder).
 
 ### Homework 2 — Check What Filament Colors Your Work Printer Already Has!
-Before buying filament, peek at the work printer's spool shelf! Our click-together Pininfarina Type 8 uses **3 primary colors** (+ tiny white/red scraps, **~374 g total** for train + 6.1 ft track!):
-- **Dark Charcoal / Black PLA** (~275 g — track + cab face masks + roof grilles + bellows + Z-pantograph + bogies/chassis/wheels)
-- **Metallic Silver / Light Gray PLA** (~72 g — sculpted tumblehome side bodies + trapezoidal wedge roof cowls!)
-- **MBTA Green PLA (`#00843D`)** (~22 g — lower skirts + sculpted trapezoid nose prows + holiday wreath!)
-- **White PLA** (~4 g — thin `0.6 mm` translucent window diffusers) + tiny Red scrap (`< 1 g`) for wreath bow!
+Before buying filament, peek at the work printer's spool shelf! Our click-together `#3656` uses **4 colors** (**~370 g total** for train + 6.1 ft track!):
+- **Dark Charcoal / Black PLA** (~265 g — track + chassis + bogies + wheels + sign pods + bumpers + Z-pantograph + arched bellows)
+- **Silver / Light Blue-Gray PLA** (~55 g — smoothly arched streamlined Type 7 roofs & HVAC shrouds!)
+- **MBTA Green PLA (`#00843D`)** (~28 g — full lower bodies + holiday wreath!)
+- **White PLA** (~22 g — raked upper window shells + translucent `0.6 mm` diffusers) + tiny Red scrap (`< 1 g`) for wreath bow!
 
 ### Homework 3 — Measure Your Christmas Tree Base Diameter!
 Tell me tomorrow:

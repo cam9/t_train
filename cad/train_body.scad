@@ -1,650 +1,517 @@
 // =============================================================================
-// MBTA Green Line AnsaldoBreda Type 8 (Pininfarina) — 1:64 Sculptural Body CAD
-// Single-Extruder Click-Together Multi-Color System for Prusa MINI+ (v2.0)
+// MBTA Green Line Kinki Sharyo Type 7 (#3656) — 1:64 Photorealistic Body CAD
+// Matched directly to real Boston car #3656 (v3.0 — Curved Streamlined Edition!)
+// Single-Extruder Click-Together Multi-Color System for Prusa MINI+
 //
-// Authentic Pininfarina Type 8 Livery & Multi-Color Print Breakdown:
-//   1. MBTA GREEN (#00843D)   : Lower Skirts (End x2 + Center) + Sculpted Trapezoid Nose Prows (x2) + Wreath
-//   2. METALLIC SILVER / GRAY : Sculpted Tumblehome Side Bodies (End x2 + Center) + Wedge Roof HVAC Cowls
-//   3. DARK CHARCOAL / BLACK  : Pininfarina Cab Face Masks (6-pod lights, wiper, coupler) + Roof Grilles
-//                               + Single-Arm Z-Pantograph + 2x Bellows + HVAC Speed Knob + Bogies/Chassis
-//   4. WHITE (Translucent)    : 0.6mm Window Diffusers + Optional Windshield Safety Bar
+// Photo-Exact #3656 Color Stack (Zero Painting Needed!):
+//   1. MBTA GREEN (#00843D)   : Full Lower Body & Rounded Cab Nose (Z = 10.2 .. 28.0) + Wreath
+//   2. CRISP WHITE            : Raked Window Band, Asymmetric Doors & Split Windshield (Z = 28.0 .. 43.2) + Diffusers
+//   3. SILVER / LIGHT GRAY    : Smoothly Arched Streamlined Roof, Forehead Brow & HVAC Pods (Z = 43.2 .. 51.2+)
+//   4. DARK CHARCOAL / BLACK  : Snap-in Destination Sign Pods (x2), Ribbed Anti-Climber Bumpers & Couplers (x2),
+//                               Slanted Roof Louver Panels (x2), Single-Arm Z-Pantograph, Arched Bellows,
+//                               HVAC Speed Knob, Bogies, Chassis, Wheels & Track!
 //   5. RED (Optional <1g)     : Holiday Wreath Bow
 // =============================================================================
 include <params.scad>;
 
 // =============================================================================
-// SHARED PININFARINA SCULPTURAL PROFILE HELPERS
+// SHARED SCULPTURAL GEOMETRY HELPERS (Rounded Wrap-Around Corners + Arched Roof)
 // =============================================================================
 
-// Y-Z cross-section of the lower green skirt (Z = z_skirt_bot .. z_green_top)
-// Note: slight inward aerodynamic lower chin bevel at bottom!
-module profile_skirt_yz(inset=0) {
-    hw = car_w / 2 - inset;
-    polygon([
-        [-(hw - 1.1), z_skirt_bot],
-        [ (hw - 1.1), z_skirt_bot],
-        [ hw,         z_skirt_bot + 1.8],
-        [ hw,         z_green_top],
-        [-hw,         z_green_top],
-        [-hw,         z_skirt_bot + 1.8]
-    ]);
+// 2D Horizontal Plan Footprint at a given length L, width W, and front corner radius R
+// X = 0 is the articulated (inner) end; X = L is the rounded cab nose!
+module section_plan_2d(l=sec_len, w=car_w, r=nose_corner_r) {
+    hw = w / 2;
+    rr = min(r, hw - 0.5);
+    hull() {
+        translate([0, -hw]) square([l - rr, w]);
+        translate([l - rr, -(hw - rr)]) circle(r=rr);
+        translate([l - rr,  (hw - rr)]) circle(r=rr);
+    }
 }
 
-// Y-Z cross-section of the sculpted silver tumblehome upper body (Z = z_green_top .. z_silver_top)
-// Vertical up to beltline Z=27.5, then graceful Pininfarina tumblehome taper inward to roofline!
-module profile_silver_yz(inset=0) {
-    hw_b = car_w / 2 - inset;
-    hw_t = car_w_top / 2 - inset;
-    polygon([
-        [-hw_b, z_green_top],
-        [ hw_b, z_green_top],
-        [ hw_b, 27.5],
-        [ hw_t, z_silver_top],
-        [-hw_t, z_silver_top],
-        [-hw_b, 27.5]
-    ]);
+// Smoothly raked outer shell between z0 (length l0, width w0) and z1 (length l1, width w1)
+module lofted_band_solid(z0, z1, l0, l1, w0, w1, r0=nose_corner_r, r1=nose_corner_r) {
+    hull() {
+        translate([0, 0, z0])
+            linear_extrude(height=0.05)
+                section_plan_2d(l=l0, w=w0, r=r0);
+        translate([0, 0, z1 - 0.05])
+            linear_extrude(height=0.05)
+                section_plan_2d(l=l1, w=w1, r=r1);
+    }
 }
 
-// Full-height Y-Z silhouette (Z = z_skirt_bot .. z_roof_top) with rounded cantrail shoulder
-module profile_full_yz(inset=0) {
-    hw_b = car_w / 2 - inset;
-    hw_t = car_w_top / 2 - inset;
-    hw_r = hw_t - 3.0;
-    polygon([
-        [-(hw_b - 1.1), z_skirt_bot],
-        [ (hw_b - 1.1), z_skirt_bot],
-        [ hw_b,         z_skirt_bot + 1.8],
-        [ hw_b,         27.5],
-        [ hw_t,         z_silver_top],
-        [ hw_r,         z_roof_top],
-        [-hw_r,         z_roof_top],
-        [-hw_t,         z_silver_top],
-        [-hw_b,         27.5],
-        [-hw_b,         z_skirt_bot + 1.8]
-    ]);
+// Hollow lofted shell (open articulated end at X = 0!)
+module lofted_band_hollow(z0, z1, l0, l1, w0, w1, wall=wall_t, r0=nose_corner_r, r1=nose_corner_r) {
+    difference() {
+        lofted_band_solid(z0, z1, l0, l1, w0, w1, r0, r1);
+        translate([-1.0, 0, 0])
+            lofted_band_solid(z0 - 0.5, z1 + 0.5,
+                              l0 - wall + 1.0, l1 - wall + 1.0,
+                              w0 - 2*wall, w1 - 2*wall,
+                              max(1.2, r0 - wall), max(1.2, r1 - wall));
+    }
 }
 
-// Helper: Extrude a Y-Z polygon along X from x0 to x1
-module extrude_along_x(x0, x1) {
-    translate([x0, 0, 0])
-        rotate([90, 0, 90])
-            linear_extrude(height=x1 - x0)
-                children();
+// Registration lip running along the wall centerline of a section_plan_2d
+module registration_lip_plan(l, w, r, h=lip_h, clearance=0) {
+    outer_w = w - 2*(wall_t/2 - 0.45) + 2*clearance;
+    inner_w = w - 2*(wall_t/2 + 0.45) - 2*clearance;
+    outer_l = l - (wall_t/2 - 0.45) + clearance;
+    inner_l = l - (wall_t/2 + 0.45) - clearance;
+    difference() {
+        linear_extrude(height=h)
+            section_plan_2d(l=outer_l, w=outer_w, r=max(1.5, r - 0.5));
+        translate([-1.0, 0, -0.5])
+            linear_extrude(height=h + 1.0)
+                section_plan_2d(l=inner_l + 1.0, w=inner_w, r=max(1.0, r - 1.5));
+    }
 }
 
-// Helper: Rounded-corner rectangular cutout along Y (for authentic Pininfarina side windows!)
-module rounded_win_y(cx, cz, w, h, r=1.8, depth=car_w + 6) {
-    translate([cx, 0, cz])
-        rotate([90, 0, 0])
-            linear_extrude(height=depth, center=true)
-                offset(r=r)
-                    square([w - 2*r, h - 2*r], center=true);
-}
-
-// Helper: Rounded-corner rectangular cutout along X (for cab windshield & destination sign!)
-module rounded_win_x(cx, cy, cz, w, h, r=2.0, depth=14.0) {
-    translate([cx, cy, cz])
-        rotate([0, 90, 0])
-            linear_extrude(height=depth, center=true)
-                offset(r=r)
-                    square([h - 2*r, w - 2*r], center=true);
+// Rounded-corner rectangular window cutout on ONE side (side = -1 for -Y, +1 for +Y, 0 for both!)
+module side_window_cut(cx, cz, w, h, r=1.5, side=0, depth=12.0) {
+    if (side == 0) {
+        translate([cx, 0, cz])
+            rotate([90, 0, 0])
+                linear_extrude(height=car_w + 6, center=true)
+                    offset(r=r) square([w - 2*r, h - 2*r], center=true);
+    } else {
+        translate([cx, side * (car_w/2 - depth/2 + 2.0), cz])
+            rotate([90, 0, 0])
+                linear_extrude(height=depth, center=true)
+                    offset(r=r) square([w - 2*r, h - 2*r], center=true);
+    }
 }
 
 // =============================================================================
-// 1. MBTA GREEN LOWER SKIRTS (End Sections A/B x2 + Center Section C)
-//    Local coords for End Section: X = 0 (articulated end) .. body_end_len (117.5mm, meets Cab Mask)
+// 1. MBTA GREEN FULL LOWER BODY (Z = 10.2 .. 28.0 mm — Photo-Exact #3656!)
+//    Asymmetric Left (-Y) / Right (+Y) doors -> 180-deg rotation makes Car B photo-exact!
 // =============================================================================
-module skirt_green_end() {
+module body_green_lower(is_car_b=false) {
+    // Note: Only difference between Car A & Car B is Car B's rear USB-C cutout!
     difference() {
         union() {
-            // Main hollow MBTA Green skirt with aerodynamic bottom bevel
-            difference() {
-                extrude_along_x(0, body_end_len) profile_skirt_yz(0);
-                extrude_along_x(-1, body_end_len + 1) profile_skirt_yz(wall_t);
+            // Main hollow MBTA Green lower shell with rounded wrap-around nose corners!
+            lofted_band_hollow(z_skirt_bot, z_green_top, sec_len, sec_len, car_w, car_w, wall_t);
+
+            // Subtle stainless/molded horizontal beltline rub-rail right below white transition (Z=27.2)
+            translate([0, 0, z_green_top - 0.9])
+                difference() {
+                    linear_extrude(height=0.8) section_plan_2d(sec_len + 0.35, car_w + 0.7, nose_corner_r + 0.35);
+                    translate([-1, 0, -0.5])
+                        linear_extrude(height=2.0) section_plan_2d(sec_len - wall_t + 1, car_w - 2*wall_t, nose_corner_r - wall_t);
+                }
+
+            // Iconic #3656 Vertically Stacked Twin Round Light Pod Bezels (Front Nose!)
+            for (sy = [-1, 1]) {
+                // Upper Red Marker / Taillight Pod (Z = 22.8mm)
+                translate([sec_len - 1.0, sy * 14.8, 22.8])
+                    rotate([0, 90, 0]) cylinder(d=4.4, h=1.8);
+                // Lower Main Headlight Pod (Z = 18.0mm -> 3mm LED!)
+                translate([sec_len - 1.0, sy * 14.8, 18.0])
+                    rotate([0, 90, 0]) cylinder(d=4.8, h=1.8);
             }
 
-            // Interlocking top registration ridge (clicks straight into Silver Upper Body!)
+            // Embossed side 'T' roundel medallion on both sides (just below beltline!)
+            // On -Y (cab-window side): below quarter window at X = 112.5mm
+            translate([112.5, -car_w/2, 23.8]) rotate([90, 0, 0]) cylinder(d=5.8, h=0.5, center=true);
+            // On +Y (front-door side): right ahead of 3-pane window bank at X = 112.5mm
+            translate([112.5,  car_w/2, 23.8]) rotate([90, 0, 0]) cylinder(d=5.8, h=0.5, center=true);
+
+            // Subtle vertical bi-fold door center leaf ribs on both center doors (X=31..52) + right front door (X=122..142)
             for (sy = [-1, 1]) {
-                translate([1.5, sy > 0 ? car_w/2 - wall_t/2 - 0.45 : -(car_w/2 - wall_t/2 + 0.45), z_green_top - 0.05])
-                    cube([body_end_len - 3.0, 0.9, lip_h]);
+                for (dx = [31.5, 36.5, 41.5, 46.5, 51.5]) {
+                    translate([dx - 0.3, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.35, z_skirt_bot + 1.0])
+                        cube([0.6, 0.45, z_green_top - z_skirt_bot - 1.8]);
+                }
             }
+            for (dx = [122.5, 127.5, 132.5, 137.5, 142.5]) {
+                translate([dx - 0.3, car_w/2 - 0.1, z_skirt_bot + 1.0])
+                    cube([0.6, 0.45, z_green_top - z_skirt_bot - 1.8]);
+            }
+
+            // Top interlocking registration ridge (clicks straight into White Window Band!)
+            translate([0, 0, z_green_top - 0.05])
+                registration_lip_plan(sec_len, car_w, nose_corner_r, h=lip_h, clearance=0);
 
             // Internal M3 chassis retention bosses (4 corners matching chassis_car_a / chassis_car_b)
-            for (mx = [12.0, body_end_len - 8.0])
-                for (my = [-14.0, 14.0])
+            for (mx = [15.0, sec_len - 11.0])
+                for (my = [-13.5, 13.5])
                     translate([mx, my, z_skirt_bot])
                         cylinder(d=6.2, h=4.8);
         }
 
-        // Authentic Pininfarina Angled Trapezoidal Bogie Wheel-Well Cutout!
-        // Bogie pivot is at X_local = bogie_pivot_x - end_x_start = 116 - 36 = 80.0mm
-        // Cutout spans X_local = 52 .. 110mm with signature 35-deg angled ends!
-        rotate([90, 0, 0])
-            linear_extrude(height=car_w + 6, center=true)
-                polygon([
-                    [51.0, z_skirt_bot - 1.0],
-                    [111.0, z_skirt_bot - 1.0],
-                    [107.0, z_skirt_bot + 6.4],
-                    [55.0, z_skirt_bot + 6.4]
-                ]);
+        // Authentic Vertical Side Air-Intake Louver Grille beneath the 'T' roundel (-Y side, X=109..116, Z=14..20)!
+        for (lz = [14.6:1.0:19.6]) {
+            translate([109.5, -car_w/2 - 0.5, lz]) cube([6.0, 1.1, 0.5]);
+        }
 
-        // Full-height Low-Floor Rear Double Door recess (X_local = 14..32mm, cuts down to Z=11.0!)
-        translate([14.0, -car_w/2 - 2.0, z_skirt_bot + 1.0])
-            cube([18.0, car_w + 4.0, 11.0]);
+        // Subtle vertical body-panel seam grooves (adds crisp scale realism!)
+        for (sx = [29.0, 54.0, 106.5]) {
+            for (sy = [-1, 1]) {
+                translate([sx - 0.25, sy > 0 ? car_w/2 - 0.35 : -car_w/2 - 0.25, z_skirt_bot + 1.0])
+                    cube([0.5, 0.6, z_green_top - z_skirt_bot - 2.0]);
+            }
+        }
 
-        // M3 chassis retention screw holes
-        for (mx = [12.0, body_end_len - 8.0])
-            for (my = [-14.0, 14.0])
+        // Bogie Wheel-Arch Cutouts (clean rectangular transit cutouts like #3656!)
+        // Front/Rear bogie (pivot at local X = 110 - 7 = 103mm -> cutout X = 73 .. 135mm)
+        translate([73.0, -car_w/2 - 2.0, z_skirt_bot - 0.5])
+            cube([62.0, car_w + 4.0, 5.2]);
+        // Center Jacobs bogie clearance at articulated end (X = 0 .. 22mm)
+        translate([-1.0, -car_w/2 - 2.0, z_skirt_bot - 0.5])
+            cube([23.0, car_w + 4.0, 4.8]);
+
+        // Recessed Front Bottom Slot for Snap-In Dark Charcoal Ribbed Anti-Climber Bumper!
+        translate([sec_len - 2.5, -17.5, z_skirt_bot - 0.5])
+            cube([4.0, 35.0, 4.4]);
+
+        // Headlight / Taillight Bores
+        for (sy = [-1, 1]) {
+            // Lower pod: 3mm LED through-bore!
+            translate([sec_len - 5.0, sy * 14.8, 18.0])
+                rotate([0, 90, 0]) cylinder(d=led_3mm_d, h=9.0);
+            // Upper red marker pod: realistic lens dimple (or drill through if adding 2nd LED!)
+            translate([sec_len - 0.2, sy * 14.8, 22.8])
+                rotate([0, 90, 0]) cylinder(d=2.6, h=2.0);
+        }
+
+        // M3 Chassis retention screw holes
+        for (mx = [15.0, sec_len - 11.0])
+            for (my = [-13.5, 13.5])
                 translate([mx, my, z_skirt_bot - 0.5])
                     cylinder(d=2.7, h=6.0);
-    }
-}
 
-module skirt_green_center() {
-    difference() {
-        union() {
-            difference() {
-                extrude_along_x(-center_len/2, center_len/2) profile_skirt_yz(0);
-                extrude_along_x(-center_len/2 - 1, center_len/2 + 1) profile_skirt_yz(wall_t);
-            }
-            // Top interlocking registration ridge
-            for (sy = [-1, 1]) {
-                translate([-center_len/2 + 1.5, sy > 0 ? car_w/2 - wall_t/2 - 0.45 : -(car_w/2 - wall_t/2 + 0.45), z_green_top - 0.05])
-                    cube([center_len - 3.0, 0.9, lip_h]);
-            }
-            // 4x internal M3 chassis bosses
-            for (mx = [-20.0, 20.0])
-                for (my = [-14.0, 14.0])
-                    translate([mx, my, z_skirt_bot])
-                        cylinder(d=6.2, h=4.8);
-        }
-        // Center Bogie angled wheel-well cutout (X = -20 .. +20mm)
-        rotate([90, 0, 0])
-            linear_extrude(height=car_w + 6, center=true)
-                polygon([
-                    [-21.0, z_skirt_bot - 1.0],
-                    [ 21.0, z_skirt_bot - 1.0],
-                    [ 17.5, z_skirt_bot + 6.2],
-                    [-17.5, z_skirt_bot + 6.2]
-                ]);
-        for (mx = [-20.0, 20.0])
-            for (my = [-14.0, 14.0])
-                translate([mx, my, z_skirt_bot - 0.5])
-                    cylinder(d=2.7, h=6.0);
-    }
-}
-
-// =============================================================================
-// 2. METALLIC SILVER SCULPTED TUMBLEHOME UPPER BODIES (End x2 + Center)
-// =============================================================================
-module body_silver_end() {
-    difference() {
-        union() {
-            // Main sculpted Pininfarina tumblehome shell (open front end receives Cab Face Mask!)
-            difference() {
-                extrude_along_x(0, body_end_len) profile_silver_yz(0);
-                extrude_along_x(-1, body_end_len + 1) profile_silver_yz(wall_t);
-            }
-
-            // SIGNATURE PININFARINA STEPPED SHOULDER CREASE!
-            // Runs horizontally along low-floor section (Z=25.8), then sweeps diagonally UP to cab sill (Z=29.2)!
-            for (sy = [-1, 1]) {
-                // Low-floor crease (X = 2 .. 75)
-                translate([2.0, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.5, 25.4])
-                    cube([73.0, 0.6, 1.0]);
-                // Diagonal Italian step-up (X = 75 .. 86, rising Z=25.4 -> 29.0)
-                hull() {
-                    translate([75.0, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.5, 25.4]) cube([0.6, 0.6, 1.0]);
-                    translate([86.0, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.5, 29.0]) cube([0.6, 0.6, 1.0]);
-                }
-                // High cab crease (X = 86 .. body_end_len - 1)
-                translate([86.0, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.5, 29.0])
-                    cube([body_end_len - 87.0, 0.6, 1.0]);
-            }
-
-            // Full-height Low-Floor Double Door Silver Leaves (drop down through the green skirt cutout!)
-            for (sy = [-1, 1]) {
-                translate([14.2, sy > 0 ? car_w/2 - wall_t : -car_w/2, z_skirt_bot + 1.2])
-                    cube([17.6, wall_t, z_silver_top - z_skirt_bot - 3.0]);
-            }
-            // Subtle vertical door trim mullions
-            for (dx = [14.2, 22.7, 31.2]) {
-                for (sy = [-1, 1]) {
-                    translate([dx, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.4, z_skirt_bot + 1.5])
-                        cube([0.6, 0.5, z_silver_top - z_skirt_bot - 4.0]);
-                }
-            }
-
-            // Embossed side 'T' roundel medallion in silver flank (below main passenger windows!)
-            for (sy = [-1, 1]) {
-                translate([53.5, sy * (car_w/2), 23.0])
-                    rotate([90, 0, 0])
-                        cylinder(d=6.6, h=0.5, center=true);
-            }
-
-            // Internal diffuser retainer ledges (holds 0.6mm white translucent diffuser strips!)
-            for (sy = [-1, 1]) {
-                translate([10.0, sy > 0 ? car_inner_w/2 - 1.2 : -car_inner_w/2, 26.0])
-                    cube([98.0, 1.2, 1.2]);
-            }
-        }
-
-        // Bottom interlocking groove (clicks snugly onto MBTA Green Skirt!)
-        for (sy = [-1, 1]) {
-            translate([1.0, sy > 0 ? car_w/2 - wall_t/2 - 0.45 - tol_snap/2 : -(car_w/2 - wall_t/2 + 0.45 + tol_snap/2), z_green_top - 0.1])
-                cube([body_end_len - 2.0, 0.9 + tol_snap, lip_h + 0.35]);
-        }
-
-        // --- AUTHENTIC PININFARINA TYPE 8 SIDE FENESTRATION ---
-        // 1. Low-Floor Double Door Twin Tall Windows + Lower Kick-Glass Cutouts (X = 14.2..31.8)
-        for (dx = [18.5, 27.5]) {
-            rounded_win_y(dx, 35.5, 5.8, 15.5, r=1.0); // Tall upper door glass
-            rounded_win_y(dx, 17.5, 5.4,  8.0, r=0.9); // Authentic low-floor lower door glass!
-        }
-
-        // 2. Two Large Rounded-Corner Low-Floor Passenger Windows (X = 36..53 and 56..73)
-        rounded_win_y(44.5, 36.2, 16.5, 14.2, r=1.8);
-        rounded_win_y(64.5, 36.2, 16.5, 14.2, r=1.8);
-
-        // 3. Front Cab Folding Door Twin Narrow Glazing (X = 77..89)
-        for (dx = [80.0, 86.2]) {
-            rounded_win_y(dx, 36.2, 4.4, 14.8, r=0.9);
-        }
-
-        // 4. Operator Cab Side Window (elevated sill Z=31.0..43.2 matching stepped Pininfarina crease!)
-        rounded_win_y(103.5, 37.2, 18.5, 12.0, r=1.8);
-
-        // Subtle recessed Pininfarina dark-gasket reveal frame around every side window (0.5mm relief)
-        for (sy = [-1, 1]) {
-            translate([0, sy * (car_w/2 - 0.2), 0]) {
-                rounded_win_y(44.5, 36.2, 18.0, 15.6, r=2.2, depth=1.0);
-                rounded_win_y(64.5, 36.2, 18.0, 15.6, r=2.2, depth=1.0);
-                rounded_win_y(103.5, 37.2, 20.0, 13.4, r=2.2, depth=1.0);
-            }
-        }
-    }
-}
-
-module body_silver_center() {
-    difference() {
-        union() {
-            difference() {
-                extrude_along_x(-center_len/2, center_len/2) profile_silver_yz(0);
-                extrude_along_x(-center_len/2 - 1, center_len/2 + 1) profile_silver_yz(wall_t);
-            }
-            // Pininfarina horizontal low-floor shoulder crease matching End Sections!
-            for (sy = [-1, 1]) {
-                translate([-center_len/2 + 1.5, sy > 0 ? car_w/2 - 0.1 : -car_w/2 - 0.5, 25.4])
-                    cube([center_len - 3.0, 0.6, 1.0]);
-            }
-            // Internal diffuser ledges
-            for (sy = [-1, 1]) {
-                translate([-center_len/2 + 4.0, sy > 0 ? car_inner_w/2 - 1.2 : -car_inner_w/2, 26.0])
-                    cube([center_len - 8.0, 1.2, 1.2]);
-            }
-        }
-        // Bottom groove for Center Green Skirt
-        for (sy = [-1, 1]) {
-            translate([-center_len/2 + 1.0, sy > 0 ? car_w/2 - wall_t/2 - 0.45 - tol_snap/2 : -(car_w/2 - wall_t/2 + 0.45 + tol_snap/2), z_green_top - 0.1])
-                cube([center_len - 2.0, 0.9 + tol_snap, lip_h + 0.35]);
-        }
-        // Iconic Center Section C Tall Low-Floor Panoramic Window!
-        rounded_win_y(0, 35.8, 28.0, 15.0, r=2.0);
-        // Subtle recessed perimeter frame
-        for (sy = [-1, 1]) {
-            translate([0, sy * (car_w/2 - 0.2), 0])
-                rounded_win_y(0, 35.8, 29.6, 16.4, r=2.4, depth=1.0);
-        }
-    }
-}
-
-// =============================================================================
-// 3. ICONIC PININFARINA DARK CHARCOAL CAB FACE MASK (Prints FLAT face-down!)
-//    Includes: Rounded bevels, panoramic windshield + wiper, curved sign brow,
-//    upper corner marker pods, 6 quad-pod light bezels, Tomlinson coupler!
-// =============================================================================
-module cab_face_dark_gray(is_car_b=false) {
-    // Positioned in End Section local coordinates: X = body_end_len (117.5) .. end_len (122.0)
-    x0 = body_end_len;
-    x1 = end_len;
-
-    union() {
-        difference() {
-            union() {
-                // Main sculpted front mask block with gentle Pininfarina aerodynamic bevels!
-                hull() {
-                    extrude_along_x(x0, x0 + 1.5) profile_full_yz(0);
-                    translate([x1 - 0.8, 0, 0])
-                        rotate([90, 0, 90])
-                            linear_extrude(height=0.8)
-                                offset(r=2.2)
-                                    offset(r=-2.2)
-                                        profile_full_yz(0.8);
-                }
-
-                // Internal snap-in alignment flange (slides 2.5mm inside Silver Body + Green Skirt!)
-                difference() {
-                    extrude_along_x(x0 - 2.5, x0 + 0.2) profile_full_yz(wall_t + tol_snap);
-                    extrude_along_x(x0 - 3.0, x0 + 0.5) profile_full_yz(wall_t + tol_snap + 1.8);
-                }
-
-                // Signature Pininfarina 6-Pod Circular Headlight / Marker Light Bezels!
-                for (sy = [-1, 1]) {
-                    translate([x1 - 1.2, sy * 15.2, 21.6]) rotate([0, 90, 0]) cylinder(d=4.8, h=1.8);
-                    translate([x1 - 1.2, sy * 10.9, 21.6]) rotate([0, 90, 0]) cylinder(d=3.4, h=1.6);
-                    translate([x1 - 1.2, sy * 15.7, 17.4]) rotate([0, 90, 0]) cylinder(d=3.2, h=1.6);
-                    translate([x1 - 1.2, sy * 13.8, 43.9]) rotate([0, 90, 0]) cylinder(d=3.2, h=1.5);
-                }
-
-                // Authentic Center Tomlinson Mechanical Coupler protruding beneath bumper!
-                translate([x1 - 2.0, -4.4, z_skirt_bot - 2.0]) cube([5.2, 8.8, 3.4]);
-                translate([x1 + 2.4, -3.4, z_skirt_bot - 1.6]) cube([1.2, 6.8, 2.6]);
-
-                // Internal backlit destination-sign paper card retainer guides behind sign window!
-                for (sy = [-1, 1]) {
-                    translate([x0 - 2.2, sy > 0 ? 9.6 : -11.4, 41.2]) cube([2.2, 1.8, 5.8]);
-                }
-            }
-
-            // 1. Huge Single-Piece Pininfarina Panoramic Windshield Cutout!
-            rounded_win_x(x1 - 1.0, 0, 34.0, 32.8, 12.6, r=2.0, depth=12.0);
-
-            // 2. Curved-Corner Upper Destination Sign Window (19.6 x 4.4 mm!)
-            rounded_win_x(x1 - 1.0, 0, 44.0, 19.6, 4.4, r=1.2, depth=12.0);
-
-            // 3. Recessed Key Socket for Snap-In Pininfarina MBTA Green Trapezoid Nose Prow!
-            translate([x1 - 2.2, 0, 12.2])
-                rotate([0, 90, 0])
-                    linear_extrude(height=3.0)
-                        polygon([
-                            [ 0.0, -(12.5 + tol_snap)],
-                            [ 0.0,  (12.5 + tol_snap)],
-                            [-10.5, (5.5 + tol_snap)],
-                            [-10.5,-(5.5 + tol_snap)]
-                        ]);
-
-            // 4. 3mm LED Headlight / Taillight Through-Bores (Upper Outer Pods!)
-            for (sy = [-1, 1]) {
-                translate([x0 - 4.0, sy * 15.2, 21.6]) rotate([0, 90, 0]) cylinder(d=led_3mm_d, h=12.0);
-                translate([x1 - 0.1, sy * 10.9, 21.6]) rotate([0, 90, 0]) cylinder(d=2.0, h=2.0);
-                translate([x1 - 0.1, sy * 15.7, 17.4]) rotate([0, 90, 0]) cylinder(d=1.8, h=2.0);
-                translate([x1 - 0.1, sy * 13.8, 43.9]) rotate([0, 90, 0]) cylinder(d=1.8, h=2.0);
-            }
-
-            // 5. Hollow inside behind lower nose so LEDs & wiring sit cleanly
-            translate([x0 - 3.5, -16.5, z_skirt_bot + 2.0]) cube([4.0, 33.0, 34.0]);
-
-            // 6. Car B ONLY: Discreet USB-C charging port slot right above rear coupler!
-            if (is_car_b) {
-                translate([x0 - 4.0, -usbc_w/2, 13.8]) cube([12.0, usbc_w, usbc_h]);
-            }
-        }
-
-        // Added AFTER windshield cutout so they span crisply across the panoramic glass!
-        // Iconic lower horizontal safety bar across bottom of panoramic windshield
-        translate([x1 - 1.5, -16.2, 27.6]) cube([1.4, 32.4, 1.1]);
-        // Sculpted 3D Diagonal Windshield Wiper sweeping up from bottom-left (just like #3840!)
-        hull() {
-            translate([x1 - 1.3, -10.8, 28.0]) rotate([0, 90, 0]) cylinder(d=1.2, h=1.2);
-            translate([x1 - 1.3,  -1.8, 39.2]) rotate([0, 90, 0]) cylinder(d=0.9, h=1.2);
-        }
-        // Wiper blade arm across upper glass
-        hull() {
-            translate([x1 - 1.3,  -4.8, 36.2]) rotate([0, 90, 0]) cylinder(d=0.85, h=1.2);
-            translate([x1 - 1.3,   1.2, 40.0]) rotate([0, 90, 0]) cylinder(d=0.85, h=1.2);
-        }
-    }
-}
-
-module cab_face_printable(is_car_b=false) {
-    // Rotate so flat inner back face sits cleanly on build plate (Z=0 -> prints zero supports!)
-    rotate([0, -90, 0])
-        translate([-body_end_len + 2.5, 0, 0])
-            cab_face_dark_gray(is_car_b=is_car_b);
-}
-
-// =============================================================================
-// 4. ICONIC PININFARINA MBTA GREEN TRAPEZOID NOSE PROW (Print 2x — Zero Supports!)
-// =============================================================================
-module nose_prow_green(is_car_b=false) {
-    // Local coordinates aligned with cab_face_dark_gray (X = end_len .. end_len + 4.2)
-    x_face = end_len;
-
-    difference() {
-        union() {
-            // Rear snap-in trapezoidal key (clicks straight into Dark Charcoal Cab Mask!)
-            translate([x_face - 2.0, 0, 12.2])
-                rotate([0, 90, 0])
-                    linear_extrude(height=2.2)
-                        polygon([
-                            [ 0.0, -12.4],
-                            [ 0.0,  12.4],
-                            [-10.4,  5.4],
-                            [-10.4, -5.4]
-                        ]);
-
-            // Sculpted Pininfarina Forward-Projecting Trapezoid Nose Cone (Ferrari-style loft!)
-            hull() {
-                // Base against cab face mask (Z = 11.4 .. 25.0, width 31.0 -> 13.5)
-                translate([x_face - 0.2, 0, 11.4])
-                    rotate([0, 90, 0])
-                        linear_extrude(height=0.6)
-                            polygon([
-                                [  0.0, -15.5],
-                                [  0.0,  15.5],
-                                [ -4.2,  15.2],
-                                [-13.6,   6.8],
-                                [-13.6,  -6.8],
-                                [ -4.2, -15.2]
-                            ]);
-                // Forward sculpted prow face (protrudes +3.6mm at bumper, tapering gracefully to +1.4mm at top!)
-                translate([x_face + 3.4, 0, 12.0])
-                    rotate([0, 90, 0])
-                        linear_extrude(height=0.4)
-                            polygon([
-                                [ 0.0, -14.2],
-                                [ 0.0,  14.2],
-                                [-3.2,  13.8],
-                                [-3.2, -13.8]
-                            ]);
-                // Upper sloped crest carrying fleet number (3840 / 3882)
-                translate([x_face + 1.4, 0, 24.4])
-                    rotate([0, 90, 0])
-                        linear_extrude(height=0.4)
-                            offset(r=1.0)
-                                square([1.2, 10.6], center=true);
-            }
-        }
-
-        // Authentic horizontal Pininfarina bumper grooves across lower green bumper!
-        for (gz = [12.7, 13.9]) {
-            translate([x_face + 2.8, -14.8, gz])
-                cube([1.6, 29.6, 0.55]);
-        }
-
-        // Car B ONLY: Pass-through slot for recessed USB-C charging port!
+        // Car B ONLY: Discreet USB-C charging port slot right above rear bumper!
         if (is_car_b) {
-            translate([x_face - 3.0, -usbc_w/2, 13.8])
+            translate([sec_len - 5.0, -usbc_w/2, 14.8])
                 cube([9.0, usbc_w, usbc_h]);
         }
     }
 }
 
-module nose_prow_printable(is_car_b=false) {
-    // Print flat back-down on build plate for silky smooth sloped Pininfarina nose!
-    rotate([0, -90, 0])
-        translate([-(end_len - 2.0), 0, 0])
-            nose_prow_green(is_car_b=is_car_b);
+// =============================================================================
+// 2. CRISP WHITE RAKED UPPER WINDOW BAND (Z = 28.0 .. 43.2 mm — Print 2x!)
+//    180-deg rotationally symmetric -> Car A & Car B match #3656 photo on BOTH sides!
+// =============================================================================
+module body_white_upper() {
+    l_bot = sec_len;               // 150.0mm at beltline Z=28.0
+    l_top = sec_len - nose_rake_x; // 147.4mm at cantrail Z=43.2 (sleek 7-deg windshield rake!)
+    w_bot = car_w;                 // 42.0mm
+    w_top = car_w_roof;            // 40.6mm (subtle aerodynamic inward lean!)
+
+    win_cz = 35.6;
+    win_h  = 11.4; // Generous panoramic Type 7 windows!
+
+    union() {
+        difference() {
+            union() {
+                // Smoothly raked & tapered hollow White Window Band!
+                lofted_band_hollow(z_green_top, z_white_top, l_bot, l_top, w_bot, w_top, wall_t);
+
+                // Top interlocking registration ridge (clicks straight into Curved Silver Roof!)
+                translate([0, 0, z_white_top - 0.05])
+                    registration_lip_plan(l_top, w_top, nose_corner_r, h=lip_h, clearance=0);
+
+                // Internal diffuser retainer ledges (holds 0.6mm white translucent diffuser strips!)
+                for (sy = [-1, 1]) {
+                    translate([8.0, sy > 0 ? car_inner_w/2 - 1.3 : -car_inner_w/2, z_green_top + 1.8])
+                        cube([132.0, 1.3, 1.2]);
+                }
+
+                // Subtle vertical door trim mullions on center bi-fold doors + right front door
+                for (sy = [-1, 1]) {
+                    for (dx = [31.5, 41.5, 51.5]) {
+                        translate([dx - 0.3, sy > 0 ? w_bot/2 - 0.4 : -w_bot/2 - 0.1, z_green_top + 0.5])
+                            cube([0.6, 0.5, z_white_top - z_green_top - 1.0]);
+                    }
+                }
+                for (dx = [122.5, 132.5, 142.5]) {
+                    translate([dx - 0.3, w_bot/2 - 0.4, z_green_top + 0.5])
+                        cube([0.6, 0.5, z_white_top - z_green_top - 1.0]);
+                }
+            }
+
+            // Bottom interlocking groove (clicks snugly onto MBTA Green Lower Body!)
+            translate([0, 0, z_green_top - 0.1])
+                registration_lip_plan(l_bot, w_bot, nose_corner_r, h=lip_h + 0.35, clearance=tol_snap/2);
+
+            // --- COMMON WINDOWS ON BOTH SIDES (Rear + Center Bi-Fold Door + 3-Pane Bank!) ---
+            // 1. Single Rear Window next to center bellows (X = 11 .. 25mm)
+            side_window_cut(18.0, win_cz, 13.5, win_h, r=1.5, side=0);
+
+            // 2. Center Twin Bi-Fold Boarding Door narrow tall panes (X = 31..52mm, 4 vertical panels!)
+            for (dx = [34.2, 39.0, 44.0, 48.8]) {
+                side_window_cut(dx, win_cz - 0.4, 3.2, win_h + 0.8, r=0.8, side=0);
+            }
+
+            // 3. 3-Pane Main Passenger Window Bank (X = 57..104mm — iconic #3656 trio!)
+            for (cx = [64.5, 80.5, 96.5]) {
+                side_window_cut(cx, win_cz, 14.2, win_h, r=1.5, side=0);
+            }
+
+            // --- ASYMMETRIC CAB ZONE (PHOTO-EXACT #3656!) ---
+            // LEFT/VIEWER SIDE of Car A (-Y): Narrow Quarter-Window + Wide Operator Cab Window!
+            side_window_cut(112.5, win_cz,  5.5, win_h, r=1.1, side=-1);
+            side_window_cut(130.5, win_cz, 19.5, win_h, r=1.8, side=-1);
+
+            // RIGHT SIDE of Car A (+Y, becomes viewer side of Car B when rotated 180 deg!):
+            // Front Cab Bi-Fold Boarding Door (4 narrow vertical glass panes!)
+            for (dx = [125.2, 130.0, 135.0, 139.8]) {
+                side_window_cut(dx, win_cz - 0.4, 3.2, win_h + 0.8, r=0.8, side=1);
+            }
+
+            // --- ICONIC #3656 RAKED SPLIT DUAL FRONT WINDSHIELDS! ---
+            // Cut perpendicular to the 7-deg raked nose with rounded outer corners & crisp center V-post!
+            for (sy = [-1, 1]) {
+                translate([l_bot - 1.2, sy * 8.6, 35.2])
+                    rotate([0, -7, 0])
+                        rotate([0, 90, 0])
+                            linear_extrude(height=12.0, center=true)
+                                offset(r=1.6)
+                                    square([10.6 - 3.2, 13.6 - 3.2], center=true);
+            }
+
+            // Subtle recessed dark-gasket reveal groove around all main passenger & cab windows (0.45mm!)
+            for (cx = [18.0, 64.5, 80.5, 96.5]) {
+                for (sy = [-1, 1]) {
+                    side_window_cut(cx, win_cz, 15.2, win_h + 1.0, r=1.8, side=sy, depth=0.9);
+                }
+            }
+            side_window_cut(130.5, win_cz, 20.6, win_h + 1.0, r=2.1, side=-1, depth=0.9);
+        }
+
+        // --- ADDED AFTER WINDOW CUTOUTS FOR RAZOR-CRISP SCALE DETAIL! ---
+        // 1. Operator Cab Window vertical sliding-sash divider bar (-Y side at X=130.5)
+        translate([130.0, -(w_bot/2 - 1.4), win_cz - win_h/2 - 0.2])
+            cube([1.1, 1.2, win_h + 0.4]);
+
+        // 2. Authentic #3656 TOP-MOUNTED Twin Downward-Sweeping Windshield Wipers!
+        for (sy = [-1, 1]) {
+            // Left & right wipers anchored at upper outer corners, sweeping down-inward across raked glass!
+            hull() {
+                translate([l_top - 0.6, sy * 12.2, 40.4]) rotate([0, 90, 0]) cylinder(d=1.0, h=1.0);
+                translate([l_bot - 1.8, sy *  7.2, 31.8]) rotate([0, 90, 0]) cylinder(d=0.8, h=1.0);
+            }
+        }
+    }
 }
 
 // =============================================================================
-// 5. SCULPTED PININFARINA SILVER ROOF FAIRINGS / HVAC COWLS + DARK GRILLE
-//    (Removable snap-on roofs for effortless battery/LED access!)
+// 3. SMOOTHLY ARCHED SILVER-GRAY STREAMLINED ROOF & HVAC PODS (Z = 43.2 .. 51.2+)
+//    Curved cantrails + rounded forehead brow + snap-in Destination Sign Pod!
 // =============================================================================
-module roof_cowl_profile_yz(w_bot=33.5, w_top=23.5, h=7.2) {
-    polygon([
-        [-w_bot/2, 0],
-        [ w_bot/2, 0],
-        [ w_top/2, h],
-        [-w_top/2, h]
-    ]);
+module arched_roof_solid(inset=0) {
+    // Multi-slice smooth curved arch from Z = z_white_top (43.2) to z_roof_top (51.2)!
+    // Rounds BOTH the left/right cantrails AND the front forehead brow smoothly like #3656!
+    l_base = sec_len - nose_rake_x; // 147.4mm
+    w_base = car_w_roof;            // 40.6mm
+    h_arch = z_roof_top - z_white_top; // 8.0mm
+
+    // 7-slice quarter-ellipse loft for silky smooth rounded roof silhouette!
+    steps = [
+        [0.00, 0.00, 0.00],
+        [0.20, 0.25, 0.35],
+        [0.42, 0.85, 1.05],
+        [0.64, 2.00, 2.20],
+        [0.82, 3.80, 3.90],
+        [0.94, 6.20, 5.80],
+        [1.00, 8.80, 7.20]
+    ];
+
+    for (i = [0 : len(steps) - 2]) {
+        s0 = steps[i];
+        s1 = steps[i + 1];
+        hull() {
+            translate([0, 0, z_white_top + s0[0] * h_arch])
+                linear_extrude(height=0.08)
+                    section_plan_2d(l=l_base - s0[2] - inset,
+                                    w=w_base - 2*s0[1] - 2*inset,
+                                    r=max(1.2, nose_corner_r - s0[1]*0.35));
+            translate([0, 0, z_white_top + s1[0] * h_arch])
+                linear_extrude(height=0.08)
+                    section_plan_2d(l=l_base - s1[2] - inset,
+                                    w=w_base - 2*s1[1] - 2*inset,
+                                    r=max(1.2, nose_corner_r - s1[1]*0.35));
+        }
+    }
 }
 
-module roof_silver_end(is_car_b=false) {
-    // Local X = 0 (articulated end) .. body_end_len (117.5mm, meets Cab Face Mask!)
-    // PWM knob in Car B: X_world = -72 -> X_local = 72 - end_x_start = 36.0mm!
-    pwm_x_local = -pwm_knob_x - end_x_start; // 36.0mm
+module roof_silver_type7(is_car_b=false) {
+    l_base = sec_len - nose_rake_x; // 147.4mm
+    w_base = car_w_roof;
+    // Local X of PWM knob in Car B: X_world = -52 -> X_local = 52 - sec_x_start = 45.0mm!
+    pwm_x_local = -pwm_knob_x - sec_x_start; // 45.0mm
 
     difference() {
         union() {
-            // 1. Main beveled Pininfarina roof cap (Z = z_silver_top .. z_roof_top)
-            extrude_along_x(0, body_end_len)
-                polygon([
-                    [-car_w_top/2,       z_silver_top],
-                    [ car_w_top/2,       z_silver_top],
-                    [ car_w_top/2 - 3.0, z_roof_top],
-                    [-(car_w_top/2 - 3.0), z_roof_top]
-                ]);
+            // 1. Smoothly Arched Streamlined Silver-Gray Roof Shell!
+            arched_roof_solid(inset=0);
 
-            // 2. ICONIC PININFARINA TRAPEZOIDAL WEDGE ROOF HVAC COWL!
-            //    Front high wedge (X = 64 .. 115mm) tapering gracefully down toward rear!
-            hull() {
-                translate([115.0, 0, z_roof_top - 0.2])
-                    rotate([90, 0, 90])
-                        linear_extrude(height=0.5)
-                            roof_cowl_profile_yz(33.2, 23.0, 7.2);
-                translate([66.0, 0, z_roof_top - 0.2])
-                    rotate([90, 0, 90])
-                        linear_extrude(height=0.5)
-                            roof_cowl_profile_yz(33.2, 23.0, 7.2);
-                // Smooth aerodynamic rear taper ramp down to roof deck (X = 52mm)
-                translate([52.0, 0, z_roof_top - 0.2])
-                    rotate([90, 0, 90])
-                        linear_extrude(height=0.5)
-                            roof_cowl_profile_yz(32.0, 26.0, 2.2);
+            // 2. Downward snap-fit retention tabs (click inside White Window Band!)
+            for (tx = [24.0, 76.0, 126.0]) {
+                for (sy = [-1, 1]) {
+                    translate([tx - 6.0, sy > 0 ? w_base/2 - wall_t - 1.8 - tol_snap : -(w_base/2 - wall_t) + tol_snap, z_white_top - 2.4])
+                        cube([12.0, 1.8, 2.6]);
+                }
             }
 
+            // 3. Underside 3mm LED Ceiling Mount Clips (2 per car for warm Christmas cabin glow!)
+            for (lx = [45.0, 108.0]) {
+                translate([lx - 3.0, -4.5, z_white_top - 2.2])
+                    cube([6.0, 9.0, 5.0]);
+            }
+
+            // 4. Authentic #3656 Rooftop Silver Equipment Pods (matched directly to image.jpeg!)
             if (!is_car_b) {
-                // Car A: Recessed Pantograph Equipment Deck & Side Aerodynamic Fairings (X = 8..52mm)
-                for (sy = [-1, 1]) {
-                    translate([8.0, sy > 0 ? 12.2 : -15.4, z_roof_top - 0.2])
-                        cube([44.0, 3.2, 2.4]);
-                }
-                // Insulated Pantograph Mount Pad (centered at X = 28mm)
-                translate([16.0, -10.0, z_roof_top - 0.2])
-                    cube([24.0, 20.0, 1.8]);
-            } else {
-                // Car B: Rear Equipment Shroud around PWM Speed Knob (X = 16..54mm, centered at X=36mm!)
+                // Car A Front Heavy-Duty HVAC Condenser Box (X = 88..134mm) with circular fan rings!
+                translate([88.0, -11.5, z_roof_top - 1.2]) cube([46.0, 23.0, 4.4]);
+                // Front angled screen cowl on HVAC box
                 hull() {
-                    translate([54.0, 0, z_roof_top - 0.2])
-                        rotate([90, 0, 90])
-                            linear_extrude(height=0.5)
-                                roof_cowl_profile_yz(32.0, 25.0, 4.0);
-                    translate([16.0, 0, z_roof_top - 0.2])
-                        rotate([90, 0, 90])
-                            linear_extrude(height=0.5)
-                                roof_cowl_profile_yz(32.0, 25.0, 4.0);
+                    translate([134.0, -10.5, z_roof_top - 1.0]) cube([0.5, 21.0, 4.2]);
+                    translate([138.0, -9.5,  z_roof_top - 1.0]) cube([0.5, 19.0, 1.2]);
+                }
+                // Twin circular condenser fan shrouds on top of front HVAC pod!
+                for (fx = [100.0, 120.0]) {
+                    translate([fx, 0, z_roof_top + 3.0]) cylinder(d=14.0, h=1.4);
+                }
+                // Mid-roof Single-Arm Z-Pantograph Base Platform (X = 48..76mm)
+                translate([48.0, -10.0, z_roof_top - 1.0]) cube([28.0, 20.0, 2.2]);
+                // Rear auxiliary resistor box near center bellows (X = 8..40mm)
+                translate([8.0, -10.0, z_roof_top - 1.0]) cube([32.0, 20.0, 3.0]);
+            } else {
+                // Car B: Front/Mid HVAC Shroud at X = 25..65mm (houses disguised PWM Speed Knob at X=45!)
+                translate([25.0, -12.0, z_roof_top - 1.2]) cube([40.0, 24.0, 4.4]);
+                // Rear Heavy-Duty HVAC Box (X = 86..134mm) mirroring Car A's silhouette!
+                translate([86.0, -11.5, z_roof_top - 1.2]) cube([48.0, 23.0, 4.4]);
+                hull() {
+                    translate([134.0, -10.5, z_roof_top - 1.0]) cube([0.5, 21.0, 4.2]);
+                    translate([138.0, -9.5,  z_roof_top - 1.0]) cube([0.5, 19.0, 1.2]);
+                }
+                for (fx = [100.0, 120.0]) {
+                    translate([fx, 0, z_roof_top + 3.0]) cylinder(d=14.0, h=1.4);
                 }
             }
 
-            // 3. Downward snap-fit retention tabs (click inside Silver Body!)
-            for (tx = [22.0, 62.0, 98.0]) {
-                for (sy = [-1, 1]) {
-                    translate([tx - 5.5, sy > 0 ? car_w_top/2 - wall_t - 1.8 - tol_snap : -(car_w_top/2 - wall_t) + tol_snap, z_silver_top - 2.4])
-                        cube([11.0, 1.8, 2.6]);
-                }
-            }
-
-            // 4. Underside 3mm LED Ceiling Mount Clips (2 per car for cozy warm glow!)
-            for (lx = [45.0, 94.0]) {
-                translate([lx - 3.0, -4.5, z_silver_top - 4.2])
-                    cube([6.0, 9.0, 4.5]);
+            // Internal destination-sign paper card retainer guides behind front brow!
+            for (sy = [-1, 1]) {
+                translate([l_base - 6.8, sy > 0 ? 11.2 : -13.0, z_white_top + 0.4])
+                    cube([2.0, 1.8, 5.4]);
             }
         }
 
-        // Hollow underside ceiling pocket (extra headroom for TT motor in Car A & PWM in Car B!)
-        translate([4.0, -14.2, z_silver_top - 0.1])
-            cube([body_end_len - 10.0, 28.4, 2.8]);
+        // Hollow arched underside ceiling pocket (gives generous headroom for TT motor & PWM!)
+        translate([-1.0, 0, -0.2])
+            arched_roof_solid(inset=2.6);
 
-        // Deep trapezoidal front grille cavity on the Pininfarina Roof Cowl (receives dark louvered grille!)
-        translate([110.5, 0, z_roof_top + 0.8])
-            rotate([90, 0, 90])
-                linear_extrude(height=6.0)
-                    roof_cowl_profile_yz(26.0 + tol_snap, 18.6 + tol_snap, 5.2 + tol_snap);
+        // Bottom interlocking groove (clicks onto White Window Band!)
+        translate([0, 0, z_white_top - 0.1])
+            registration_lip_plan(l_base, w_base, nose_corner_r, h=lip_h + 0.35, clearance=tol_snap/2);
 
-        // Authentic Pininfarina side roof exhaust louver grooves on the angled HVAC cowl!
-        for (rx = [70:4.5:102]) {
-            translate([rx, -18.0, z_roof_top + 1.8])
-                cube([2.2, 36.0, 3.6]);
+        // Front Forehead Recessed Socket for Snap-In Dark Charcoal Curved Destination Sign Pod!
+        translate([l_base - 4.8, 0, z_white_top + 2.7])
+            rotate([0, 90, 0])
+                linear_extrude(height=10.0, center=true)
+                    offset(r=1.8)
+                        square([4.6 + tol_snap - 3.6, 25.0 + tol_snap - 3.6], center=true);
+        // Through-window behind sign pod so warm cabin LEDs backlight 'D RIVERSIDE' / 'NORTH POLE EXP'!
+        translate([l_base - 6.0, -10.5, z_white_top + 1.0])
+            cube([12.0, 21.0, 3.6]);
+
+        // Recessed fan hollows on top of circular HVAC shrouds
+        for (fx = [100.0, 120.0]) {
+            translate([fx, 0, z_roof_top + 3.5]) cylinder(d=11.0, h=1.5);
         }
 
         // 3mm Cabin LED bores
-        for (lx = [45.0, 94.0]) {
-            translate([lx - 4.0, 0, z_silver_top - 2.2])
+        for (lx = [45.0, 108.0]) {
+            translate([lx - 4.0, 0, z_white_top - 0.2])
                 rotate([0, 90, 0]) cylinder(d=led_3mm_d, h=8.0);
         }
 
+        // Snap-in slot for Signature Slanted Dark-Gray Roof Louver Panel (at X = 76mm on Car A, 72mm on Car B!)
+        px_panel = is_car_b ? 72.0 : 77.0;
+        translate([px_panel, -9.5, z_roof_top - 0.2])
+            cube([4.0 + tol_snap, 19.0 + tol_snap, 2.5]);
+
         if (!is_car_b) {
-            // Single-Arm Z-Pantograph mounting socket (at X = 26mm, Y = 0)
-            translate([26.0 - 4.5, -5.5, z_roof_top + 0.2])
-                cube([9.0 + tol_snap, 11.0 + tol_snap, 2.5]);
+            // Single-Arm Z-Pantograph mounting socket (at X = 60mm, Y = 0)
+            translate([60.0 - 4.5, -5.5, z_roof_top - 0.2])
+                cube([9.0 + tol_snap, 11.0 + tol_snap, 2.6]);
         } else {
-            // PWM Controller Potentiometer Shaft Hole (X = 36.0mm, Y = 0)
-            translate([pwm_x_local, 0, z_silver_top - 2.0])
-                cylinder(d=pwm_shaft_d, h=14.0);
-            // Recessed circular well for disguised HVAC Fan Speed Knob
-            translate([pwm_x_local, 0, z_roof_top + 2.2])
+            // PWM Controller Potentiometer Shaft Hole (X = 45.0mm, Y = 0)
+            translate([pwm_x_local, 0, z_white_top - 1.0])
+                cylinder(d=pwm_shaft_d, h=16.0);
+            // Recessed circular well for disguised HVAC Fan Speed Knob!
+            translate([pwm_x_local, 0, z_roof_top + 1.8])
                 cylinder(d=18.5, h=4.0);
         }
     }
 }
 
-module roof_silver_center() {
+// =============================================================================
+// 4. DARK CHARCOAL SNAP-IN TRIM PARTS (Prints Flat, Zero Supports!)
+// =============================================================================
+
+// 4A. Iconic #3656 Curved Dark Destination Sign Pod (Clicks into Silver Roof Brow — Print 2x!)
+module sign_bezel_dark_gray() {
+    // Printed flat back-down on build plate!
     difference() {
         union() {
-            extrude_along_x(-center_len/2, center_len/2)
-                polygon([
-                    [-car_w_top/2,       z_silver_top],
-                    [ car_w_top/2,       z_silver_top],
-                    [ car_w_top/2 - 3.0, z_roof_top],
-                    [-(car_w_top/2 - 3.0), z_roof_top]
-                ]);
-            // Sculpted center roof resistor/HVAC pod
-            translate([-19.0, 0, z_roof_top - 0.2])
-                rotate([90, 0, 90])
-                    linear_extrude(height=38.0)
-                        roof_cowl_profile_yz(30.0, 22.0, 4.6);
-            // Snap tabs
-            for (sy = [-1, 1]) {
-                translate([-8.0, sy > 0 ? car_w_top/2 - wall_t - 1.8 - tol_snap : -(car_w_top/2 - wall_t) + tol_snap, z_silver_top - 2.4])
-                    cube([16.0, 1.8, 2.6]);
+            // Outer rounded-pill dark charcoal housing (24.8 x 4.5 mm)
+            linear_extrude(height=3.6)
+                offset(r=1.7)
+                    square([24.8 - 3.4, 4.5 - 3.4], center=true);
+        }
+        // Central backlit destination sign cutout (17.8 x 2.8 mm)
+        translate([0, 0, -0.5])
+            linear_extrude(height=5.0)
+                offset(r=0.5)
+                    square([17.8 - 1.0, 2.8 - 1.0], center=true);
+        // 4 tiny corner marker dot dimples flanking the sign (just like #3656 in image.jpeg!)
+        for (sx = [-1, 1])
+            for (sy = [-1, 1])
+                translate([sx * 10.6, sy * 1.15, 2.6])
+                    cylinder(d=1.1, h=1.5);
+    }
+}
+
+// 4B. Lower Ribbed Anti-Climber Bumper + Tomlinson Coupler (Clicks into Green Nose — Print 2x!)
+module bumper_dark_gray() {
+    // Printed flat back-down!
+    union() {
+        // Rear snap-in tongue fitting Green Lower Body slot (34.6 x 4.0mm)
+        translate([-17.2, -2.0, 0]) cube([34.4, 4.0, 2.2]);
+        // Protruding curved-end bumper beam with 3 crisp anti-climber ribs!
+        translate([-17.6, -2.1, 2.0]) cube([35.2, 4.2, 1.6]);
+        for (ry = [-1.4, 0.0, 1.4]) {
+            translate([-16.8, ry - 0.3, 3.4]) cube([33.6, 0.6, 0.65]);
+        }
+        // Center Tomlinson Mechanical Coupler box hanging cleanly below bumper!
+        translate([-4.4, -4.4, 0.8]) cube([8.8, 3.0, 4.2]);
+        translate([-3.4, -4.1, 4.6]) cube([6.8, 2.4, 1.2]);
+    }
+}
+
+// 4C. Signature Slanted Dark-Gray Roof Louver/Solar Panel (Print 2x, clicks onto roof!)
+module roof_panel_dark_gray() {
+    // Angled 38-deg louvered roof panel seen right next to the pantograph in image.jpeg!
+    union() {
+        // Snap-in base foot (3.8 x 18.8 mm)
+        translate([-1.9, -9.4, 0]) cube([3.8, 18.8, 2.0]);
+        // Slanted louvered housing
+        translate([0, 0, 2.0])
+            rotate([0, 38, 0]) {
+                translate([-6.0, -9.8, 0]) cube([12.0, 19.6, 1.4]);
+                for (rx = [-4.5:2.2:4.5]) {
+                    translate([rx, -9.0, 1.3]) cube([1.0, 18.0, 0.6]);
+                }
             }
-        }
-        translate([-center_len/2 + 4.0, -14.0, z_silver_top - 0.1])
-            cube([center_len - 8.0, 28.0, 2.4]);
-        // Center pod louver vents
-        for (rx = [-14:4.5:14]) {
-            translate([rx - 1.0, -16.0, z_roof_top + 1.2])
-                cube([2.0, 32.0, 2.4]);
-        }
     }
 }
 
-// --- Dark Gray Louvered Front Grille Insert (Clicks into Silver Roof Cowl — Print 2x!) ---
-module roof_grille_dark_gray() {
-    difference() {
-        // Trapezoidal backing block fitting snugly into roof cowl recess
-        linear_extrude(height=3.6)
-            roof_cowl_profile_yz(25.8, 18.4, 5.0);
-        // Carve 3 authentic horizontal intake louver channels (leaving 4 crisp ribs!)
-        for (lz = [1.0, 2.3, 3.6]) {
-            translate([-13.0, lz, 1.4])
-                cube([26.0, 0.75, 2.6]);
-        }
-    }
-}
-
-// --- Disguised Rooftop HVAC Fan Speed Knob (fits 6mm 1803BK potentiometer shaft!) ---
+// 4D. Disguised Rooftop Circular HVAC Fan Speed Knob (fits 6mm 1803BK shaft!)
 module hvac_speed_knob() {
     difference() {
         union() {
@@ -661,37 +528,31 @@ module hvac_speed_knob() {
     }
 }
 
-// =============================================================================
-// 6. AUTHENTIC TYPE 8 SINGLE-ARM EUROPEAN Z-PANTOGRAPH (2 Flat Zero-Support Pieces!)
-// =============================================================================
+// 4E. Authentic #3656 Single-Arm Z-Pantograph (Prints Flat, Zero Supports!)
 module pantograph_z_arm() {
-    // Prints 100% flat on bed! Assembled upright in X-Z plane (base at X=0, knee back, upper arm forward!)
     t = 2.4;
     union() {
-        // Snap-in base block (fits Car A roof socket 9x11mm!)
         translate([-4.4, -2.0, 0]) cube([8.8, 4.0, 10.6]);
-        // Lower boom leaning backward-upward (-X, +Y in flat print coords)
+        // Lower boom leaning backward-upward
         hull() {
             translate([-2.0, 1.5, 4.1]) cylinder(d=2.4, h=t);
-            translate([-14.0, 9.0, 4.1]) cylinder(d=2.4, h=t);
+            translate([-14.5, 9.5, 4.1]) cylinder(d=2.4, h=t);
         }
-        // Stabilizer tension rod parallel to lower boom
+        // Stabilizer tension rod
         hull() {
             translate([2.5, 1.5, 4.4]) cylinder(d=1.4, h=t - 0.6);
-            translate([-10.5, 9.0, 4.4]) cylinder(d=1.4, h=t - 0.6);
+            translate([-11.0, 9.5, 4.4]) cylinder(d=1.4, h=t - 0.6);
         }
-        // Upper twin Z-arm leaning forward-upward to collector head!
+        // Upper twin Z-arm leaning forward-upward to collector shoe
         for (dz = [2.2, 6.2]) {
             hull() {
-                translate([-14.0, 9.0, dz]) cylinder(d=2.0, h=2.0);
-                translate([  2.0, 16.5, dz]) cylinder(d=2.0, h=2.0);
+                translate([-14.5, 9.5, dz]) cylinder(d=2.0, h=2.0);
+                translate([  2.5, 17.5, dz]) cylinder(d=2.0, h=2.0);
             }
         }
-        // Knee pivot axle joining lower & upper arms
-        translate([-14.0, 9.0, 2.0]) cylinder(d=2.8, h=6.4);
-        // Top cross-bar & peg for pantograph_shoe
-        translate([2.0, 16.5, 2.0]) cylinder(d=2.4, h=6.4);
-        translate([0.8, 16.2, 3.8]) cube([2.6, 2.4, 2.8]);
+        translate([-14.5, 9.5, 2.0]) cylinder(d=2.8, h=6.4);
+        translate([  2.5, 17.5, 2.0]) cylinder(d=2.4, h=6.4);
+        translate([  1.2, 17.2, 3.8]) cube([2.6, 2.4, 2.8]);
     }
 }
 
@@ -713,10 +574,9 @@ module pantograph_shoe() {
 }
 
 // =============================================================================
-// 7. TRANSLUCENT WINDOW DIFFUSERS & HOLIDAY WREATH
+// 5. TRANSLUCENT WINDOW DIFFUSERS & SNAP-ON HOLIDAY WREATH
 // =============================================================================
-module window_diffuser_end()    { cube([96.0, 14.5, 0.6]); }
-module window_diffuser_center() { cube([32.0, 15.5, 0.6]); }
+module window_diffuser_strip() { cube([130.0, 12.0, 0.6]); }
 
 module christmas_wreath_green() {
     difference() {
@@ -751,33 +611,26 @@ module christmas_wreath_bow_red() {
     }
 }
 
-// --- Printable Orientations (Pre-Positioned Flat on Z=0!) ---
-module skirt_green_end_printable()    { translate([0, 0, -z_skirt_bot]) skirt_green_end(); }
-module skirt_green_center_printable() { translate([0, 0, -z_skirt_bot]) skirt_green_center(); }
-module body_silver_end_printable()    { translate([0, 0, -z_green_top]) body_silver_end(); }
-module body_silver_center_printable() { translate([0, 0, -z_green_top]) body_silver_center(); }
-module roof_silver_car_a_printable()  { translate([0, 0, -(z_silver_top - 4.2)]) roof_silver_end(is_car_b=false); }
-module roof_silver_car_b_printable()  { translate([0, 0, -(z_silver_top - 4.2)]) roof_silver_end(is_car_b=true); }
-module roof_silver_center_printable() { translate([0, 0, -(z_silver_top - 2.4)]) roof_silver_center(); }
+// --- Printable Pre-Oriented Wrappers (Flat on Z=0!) ---
+module body_green_car_a_printable() { translate([0, 0, -z_skirt_bot]) body_green_lower(is_car_b=false); }
+module body_green_car_b_printable() { translate([0, 0, -z_skirt_bot]) body_green_lower(is_car_b=true); }
+module body_white_upper_printable() { translate([0, 0, -z_green_top]) body_white_upper(); }
+module roof_silver_car_a_printable(){ translate([0, 0, -(z_white_top - 2.4)]) roof_silver_type7(is_car_b=false); }
+module roof_silver_car_b_printable(){ translate([0, 0, -(z_white_top - 2.4)]) roof_silver_type7(is_car_b=true); }
 
 // --- CLI Export Selector ---
 part = "none";
-if (part == "skirt_green_end")           skirt_green_end_printable();
-if (part == "skirt_green_center")        skirt_green_center_printable();
-if (part == "nose_prow_green_car_a")     nose_prow_printable(is_car_b=false);
-if (part == "nose_prow_green_car_b")     nose_prow_printable(is_car_b=true);
-if (part == "body_silver_end")           body_silver_end_printable();
-if (part == "body_silver_center")        body_silver_center_printable();
-if (part == "roof_silver_car_a")         roof_silver_car_a_printable();
-if (part == "roof_silver_car_b")         roof_silver_car_b_printable();
-if (part == "roof_silver_center")        roof_silver_center_printable();
-if (part == "cab_face_dark_gray_car_a")  cab_face_printable(is_car_b=false);
-if (part == "cab_face_dark_gray_car_b")  cab_face_printable(is_car_b=true);
-if (part == "roof_grille_dark_gray")     roof_grille_dark_gray();
-if (part == "hvac_speed_knob")           hvac_speed_knob();
-if (part == "pantograph_z_arm")          pantograph_z_arm();
-if (part == "pantograph_shoe")           pantograph_shoe();
-if (part == "window_diffuser_end")       window_diffuser_end();
-if (part == "window_diffuser_center")    window_diffuser_center();
-if (part == "christmas_wreath_green")    christmas_wreath_green();
-if (part == "christmas_wreath_bow_red")  christmas_wreath_bow_red();
+if (part == "body_green_car_a")         body_green_car_a_printable();
+if (part == "body_green_car_b")         body_green_car_b_printable();
+if (part == "body_white_upper")         body_white_upper_printable();
+if (part == "roof_silver_car_a")        roof_silver_car_a_printable();
+if (part == "roof_silver_car_b")        roof_silver_car_b_printable();
+if (part == "sign_bezel_dark_gray")     sign_bezel_dark_gray();
+if (part == "bumper_dark_gray")         bumper_dark_gray();
+if (part == "roof_panel_dark_gray")     roof_panel_dark_gray();
+if (part == "hvac_speed_knob")          hvac_speed_knob();
+if (part == "pantograph_z_arm")         pantograph_z_arm();
+if (part == "pantograph_shoe")          pantograph_shoe();
+if (part == "window_diffuser_strip")    window_diffuser_strip();
+if (part == "christmas_wreath_green")   christmas_wreath_green();
+if (part == "christmas_wreath_bow_red") christmas_wreath_bow_red();

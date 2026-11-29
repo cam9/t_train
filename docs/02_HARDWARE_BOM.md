@@ -43,14 +43,14 @@
 
 ## Cart 3: 3D Printer Filament (1.75 mm PLA for Prusa MINI+)
 
-Check your **work printer's spool rack first**! The entire Pininfarina Type 8 train + 6.1 ft starter oval uses only **~374 g of PLA total**, split across 3 primary colors (+ tiny white/red scraps):
+Check your **work printer's spool rack first**! The entire `#3656` Type 7 train + 6.1 ft starter oval uses only **~370 g of PLA total**, split across 4 crisp colors (+ tiny red scrap):
 
-| Color | Parts Printed | Est. Weight Needed | Recommended Filament (Exact Pininfarina Type 8 Vibe!) |
+| Color | Parts Printed | Est. Weight Needed | Recommended Filament (Exact `#3656` Vibe!) |
 |---|---|---:|---|
-| **Dark Charcoal / Black PLA** | 6.1 ft Track (~200 g) + Cab Face Masks, Roof Grilles, Dual Bellows, Z-Pantograph, Bogies, Chassis, Wheels (~75 g) | **~275 g** | **Prusament PLA Galaxy Black** or **Polymaker PolyLite Matte Charcoal / Dark Gray** (1 kg spool ~$20) |
-| **Metallic Silver / Light Gray PLA** | Sculpted Tumblehome Side Bodies (`A`, `C`, `B`) + Trapezoidal Wedge Roof HVAC Cowls | **~72 g** | **Prusament PLA Galaxy Silver** or **Silk/Metallic Silver PLA** (makes the Pininfarina bodywork pop!) |
-| **MBTA Green PLA (`#00843D`)** | Lower Skirts (`A`, `C`, `B`) + Sculpted Trapezoid Nose Prows (`×2`) + Front Holiday Wreath | **~22 g** | **Hatchbox PLA True Green** / **Polymaker PolyLite Green** / **Prusament Opal Green** (~$10–$20) |
-| **White PLA** | Ultra-thin `0.6 mm` Translucent Window Diffuser Strips | **~4 g** | Any standard **White PLA** scrap at work! |
+| **Dark Charcoal / Black PLA** | 6.1 ft Track (~200 g) + Chassis, Bogies, Wheels, Destination Sign Pods, Ribbed Bumpers/Couplers, Z-Pantograph, Slanted Roof Panels, Arched Bellows (~65 g) | **~265 g** | **Prusament PLA Galaxy Black** or **Polymaker PolyLite Matte Charcoal** (1 kg spool ~$20) |
+| **Silver / Light Blue-Gray PLA** | Smoothly Arched Streamlined Type 7 Roofs & Circular HVAC Shrouds (`Car A` + `Car B`) | **~55 g** | **Prusament PLA Galaxy Silver** or **Light Gray / Ash Gray PLA** (nails the iconic `#3656` curved silver-gray roof!) |
+| **MBTA Green PLA (`#00843D`)** | Full Lower Car Bodies (`Car A` + `Car B`, beltline down) + Front Holiday Wreath | **~28 g** | **Hatchbox PLA True Green** / **Polymaker PolyLite Green** / **Prusament Opal Green** (~$10–$20) |
+| **Crisp White PLA** | Raked Upper Window Shells (`×2`) + Thin `0.6 mm` Translucent Window Diffuser Strips (`×4`) | **~22 g** | Any standard **Matte White** or **Signal White PLA** (likely already at work!) |
 | **Red PLA** *(optional)* | Tiny Wreath Bow | **< 1 g** | Tiny scrap at work — OR print bow in White and color with a Red Sharpie! |
 
 ---
