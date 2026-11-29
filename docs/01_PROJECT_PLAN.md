@@ -1,4 +1,4 @@
-# 01 — Project Plan: MBTA Green Line Christmas Train (1:64 Scale)
+# 01 — Project Plan: MBTA Green Line Type 8 (Pininfarina) Christmas Train (1:64 Scale)
 
 **Project Owner:** Antigravity (Technical PM & CAD/EE Lead)  
 **Meat Proxy / Build Lead:** You (`cam9`)  
@@ -10,19 +10,19 @@
 
 ## 1. Executive Summary & Design Goals
 
-We are building a **motorized, illuminated, 1:64 Hot Wheels / S-scale MBTA Green Line Type 7 (Kinki Sharyo) articulated light rail Christmas train** with **6 to 7+ feet of modular snap-together 3D-printed track**, engineered specifically to be printed on a **single-extruder Prusa MINI+ (`180 × 180 × 180 mm`)**.
+We are building a **motorized, illuminated, 1:64 Hot Wheels / S-scale MBTA AnsaldoBreda Type 8 (Pininfarina-designed, cars #3800–3894) 3-section articulated light rail Christmas train** with **6 to 7+ feet of modular snap-together 3D-printed track**, engineered specifically to be printed on a **single-extruder Prusa MINI+ (`180 × 180 × 180 mm`)**.
 
-### Core Engineering Decisions (Locked for v1.0)
+### Core Engineering Decisions (Locked for v2.0 — Pininfarina Type 8 Edition)
 | Subsystem | Decision | Why This Wins |
 |---|---|---|
-| **Prototype & Scale** | **MBTA Green Line Type 7** at **1:64 scale (S-gauge)** | True 1:64 track gauge is `22.4 mm` (`1435 mm / 64`). Car width is `42.0 mm` (Hot Wheels cars are ~30 mm wide, so this scales dead-on next to Hot Wheels!). Two articulated halves (`150 mm` each, `316 mm` / `12.4"` total) fit flat on a `180 mm` Prusa MINI+ bed. |
-| **Multi-Color on Single-Color Printer** | **Click-Together Horizontal Color Layers** (Silver Skirt + MBTA Green Band + White Window Band + Dark Gray Roof) | **Zero painting or masking required** for razor-sharp MBTA livery! Swap spools between plates on your single-color work printer. (Paintable single-piece monolith shells are also included if you prefer painting.) |
-| **Drivetrain** | **Direct-Drive Adafruit `#3777` Quiet Plastic TT Motor** (1:48) on Front Swiveling Bogie at `26°` tilt + O-ring traction tires | **Zero 3D-printed gears** to strip, chatter, or jam. Plastic gearbox is quiet in a living room (`$2.95` on Adafruit). Real 3-bogie articulation (Front Powered + Center Jacobs + Rear Trailing) glides cleanly around tight curves with `683ZZ` ball bearings. |
-| **Power & Control** | **Tier 1 (Christmas Ready, Zero Code):** Adafruit `#258` 1200 mAh 3.7V LiPo + `#4410` USB-C Charger + `1803BK` Low-Voltage PWM Speed Knob disguised as a roof HVAC fan | **~5 hours runtime per charge**, plug any USB-C phone cable into the rear skirt to recharge, twist the rooftop "HVAC fan" to turn ON and dial in cozy cruise speed. Built-in LiPo protection + 2A resettable fuse. |
-| **Lighting & Holiday Flair** | **Warm-White Headlights + Red Taillights + Glowing Cabin Windows + Backlit Destination Sign + Snap-On Front Christmas Wreath** | Warm-white 3mm LEDs shine through thin translucent white PLA diffusers and backlit paper `"E - HEATH ST"` / `"NORTH POLE EXP"` signs! |
+| **Prototype & Scale** | **Pininfarina MBTA AnsaldoBreda Type 8 (`Mc-T-Mc`)** at **1:64 scale (S-gauge)** | True 1:64 track gauge (`22.4 mm`), sculpted tumblehome body (`42.0 → 39.2 mm`), stepped Italian shoulder crease, dark charcoal 6-pod cab masks, sculpted MBTA green trapezoid nose prows, trapezoidal wedge silver roof HVAC fairings with dark louvered grilles, and single-arm Z-pantograph! Authentic **3-section articulated** (`122 + 52 + 122 mm`, `316 mm` / `12.4"` total) glides even smoother around tight curves with dual bellows! |
+| **Multi-Color on Single-Color Printer** | **Click-Together Sculptural Multi-Color Kit** (MBTA Green skirts & nose prows + Metallic Silver tumblehome bodies & wedge roofs + Dark Charcoal cab masks, roof grilles, bellows & Z-pantograph) | **Zero painting or masking required** for museum-grade Pininfarina livery! Every piece prints flat on a `180 × 180 mm` Prusa MINI+ bed by swapping spools between plates. |
+| **Drivetrain** | **Direct-Drive Adafruit `#3777` Quiet Plastic TT Motor** (1:48) on Front Swiveling Bogie at `26°` tilt + O-ring traction tires | **Zero 3D-printed gears** to strip, chatter, or jam. Quiet plastic gearbox (`$2.95` on Adafruit). Authentic determinate 3-body articulation: Front Swiveling Powered Bogie + Rigid Center Section C Bogie + Rear Swiveling Bogie on `683ZZ` ball bearings! |
+| **Power & Control** | **Tier 1 (Christmas Ready, Zero Code):** Adafruit `#258` 1200 mAh 3.7V LiPo + `#4410` USB-C Charger + `1803BK` Low-Voltage PWM Speed Knob disguised as a roof HVAC fan | **~5 hours runtime per charge**, plug any USB-C phone cable into the rear skirt to recharge, twist the rooftop "HVAC fan" to turn ON and dial cozy cruise speed. Built-in LiPo protection + 2A resettable fuse. |
+| **Lighting & Holiday Flair** | **Warm-White Headlights + Red Taillights + Glowing Cabin Windows + Backlit Destination Sign + Snap-On Front Christmas Wreath** | Warm-white 3mm LEDs shine through the Pininfarina outer headlight pods, thin translucent white PLA diffusers, and backlit paper `"E HEATH ST"` / `"B BOSTON COLL"` / `"NORTH POLE EXP"` signs! |
 | **Modular Track** | **6.1 ft Starter Oval** (12× `R250` 30° curves + 2× `140 mm` straights) — expandable to **7.0 ft Oval** (+2 straights) or **7.4 ft Full-Tree Ring** (16× `R360` 22.5° curves) | Snap-fit dovetails require zero glue, sit flat on carpet or hardwood, and pack flat into a shoebox in January. |
 
-![Assembled MBTA Green Line Train](../renders/01_train_assembled_iso.png)
+![Assembled Pininfarina MBTA Green Line Type 8](../renders/01_train_assembled_iso.png)
 
 ---
 
@@ -50,12 +50,11 @@ Open [`docs/02_HARDWARE_BOM.md`](02_HARDWARE_BOM.md) and place two quick carts:
 2. **Amazon Cart (~$35 Prime):** `1803BK` PWM 1.8–12V 2A Speed Controller, `683ZZ` (3×7×3 mm) bearings, `3×32 mm` (or `3×35 mm` cut down) stainless dowel pins, `12 mm ID × 1.5 mm CS` O-rings, `M3` screw/nyloc kit, `26 AWG` silicone wire + resistors (if you don't already have resistors/solder).
 
 ### Homework 2 — Check What Filament Colors Your Work Printer Already Has!
-Before buying filament, peek at the work printer's spool shelf! Our click-together design uses **4 colors** (total train + 6.1 ft track uses **< 450 g total**, so partial leftover spools at work are plenty!):
-- **Dark Gray or Black PLA** (~280 g — track + roofs + bogies + bellows + wheels)
-- **MBTA Green PLA** (~20 g — literally 10 grams for both green bands + wreath!)
-- **White PLA** (~25 g — upper window shells + diffusers)
-- **Silver or Light Gray PLA** (~20 g — lower corrugated skirts)
-- *(Tiny scrap of Red PLA, < 1 g, for the wreath bow — or dab red Sharpie/paint on a white bow!)*
+Before buying filament, peek at the work printer's spool shelf! Our click-together Pininfarina Type 8 uses **3 primary colors** (+ tiny white/red scraps, **~374 g total** for train + 6.1 ft track!):
+- **Dark Charcoal / Black PLA** (~275 g — track + cab face masks + roof grilles + bellows + Z-pantograph + bogies/chassis/wheels)
+- **Metallic Silver / Light Gray PLA** (~72 g — sculpted tumblehome side bodies + trapezoidal wedge roof cowls!)
+- **MBTA Green PLA (`#00843D`)** (~22 g — lower skirts + sculpted trapezoid nose prows + holiday wreath!)
+- **White PLA** (~4 g — thin `0.6 mm` translucent window diffusers) + tiny Red scrap (`< 1 g`) for wreath bow!
 
 ### Homework 3 — Measure Your Christmas Tree Base Diameter!
 Tell me tomorrow:

@@ -43,15 +43,15 @@
 
 ## Cart 3: 3D Printer Filament (1.75 mm PLA for Prusa MINI+)
 
-Check your **work printer's spool rack first**! The entire project (train + 6.1 ft starter oval) uses only **~430 g of PLA total**, split across 4 colors:
+Check your **work printer's spool rack first**! The entire Pininfarina Type 8 train + 6.1 ft starter oval uses only **~374 g of PLA total**, split across 3 primary colors (+ tiny white/red scraps):
 
-| Color | Parts Printed | Est. Weight Needed | Recommended Filament (Exact MBTA Vibe!) |
+| Color | Parts Printed | Est. Weight Needed | Recommended Filament (Exact Pininfarina Type 8 Vibe!) |
 |---|---|---:|---|
-| **Dark Gray / Charcoal PLA** | 6.1 ft Track (~200 g) + Roofs, Bogies, Chassis, Bellows, Wheels, Pantograph (~120 g) | **~320 g** | **Prusament PLA Galaxy Black** or **Polymaker PolyLite Matte Charcoal / Dark Gray** (1 kg spool ~$20 — leaves plenty for extra track!) |
-| **MBTA Green PLA (`#00843D`)** | Car A & B Green Bands + Front Holiday Wreath | **~12 g** | **Hatchbox PLA True Green** / **Polymaker PolyLite Green** / **Prusament Opal Green** (~$20, or grab a small 250g spool ~$10!) |
-| **White PLA** | Car A & B Upper Window Shells + Translucent Diffuser Strips | **~15 g** | Any standard **Matte White** or **Signal White PLA** (likely already at work!) |
-| **Silver / Light Gray PLA** | Car A & B Lower Corrugated Skirts | **~15 g** | **Prusament PLA Galaxy Silver** or **Silk/Metallic Silver PLA** (looks AMAZING for the stainless steel Type 7 ribs!) |
-| **Red PLA** *(optional)* | Tiny Wreath Bow | **< 1 g** | Borrow 10 cm of red filament at work — OR print bow in White and color with a Red Sharpie! |
+| **Dark Charcoal / Black PLA** | 6.1 ft Track (~200 g) + Cab Face Masks, Roof Grilles, Dual Bellows, Z-Pantograph, Bogies, Chassis, Wheels (~75 g) | **~275 g** | **Prusament PLA Galaxy Black** or **Polymaker PolyLite Matte Charcoal / Dark Gray** (1 kg spool ~$20) |
+| **Metallic Silver / Light Gray PLA** | Sculpted Tumblehome Side Bodies (`A`, `C`, `B`) + Trapezoidal Wedge Roof HVAC Cowls | **~72 g** | **Prusament PLA Galaxy Silver** or **Silk/Metallic Silver PLA** (makes the Pininfarina bodywork pop!) |
+| **MBTA Green PLA (`#00843D`)** | Lower Skirts (`A`, `C`, `B`) + Sculpted Trapezoid Nose Prows (`×2`) + Front Holiday Wreath | **~22 g** | **Hatchbox PLA True Green** / **Polymaker PolyLite Green** / **Prusament Opal Green** (~$10–$20) |
+| **White PLA** | Ultra-thin `0.6 mm` Translucent Window Diffuser Strips | **~4 g** | Any standard **White PLA** scrap at work! |
+| **Red PLA** *(optional)* | Tiny Wreath Bow | **< 1 g** | Tiny scrap at work — OR print bow in White and color with a Red Sharpie! |
 
 ---
 
