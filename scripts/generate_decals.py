@@ -61,7 +61,7 @@ def main():
     d.text((mm(58), mm(8.8)), "<-- SCALE CHECK BAR: MUST MEASURE EXACTLY 50.0 mm",
            fill=BLACK, font=load_font(mm(2.2), True))
 
-    # --- SECTION 1: BACKLIT DESTINATION SIGNS (21.0 x 4.4 mm cut, 17.0mm active text!) ---
+    # --- SECTION 1: BACKLIT DESTINATION SIGNS (23.5 x 4.6 mm cut, 19.2mm active text!) ---
     d.text((mm(6), mm(15)), "1. SLIP-IN BACKLIT DESTINATION SIGNS (Cut on gray border, slide behind silver roof brow!)",
            fill=BLACK, font=load_font(mm(2.25), True))
 
@@ -77,8 +77,8 @@ def main():
     ]
 
     sx0, sy0 = mm(6), mm(20)
-    sw, sh = mm(21.0), mm(4.4)
-    gap_x, gap_y = mm(8.5), mm(4.2)
+    sw, sh = mm(23.5), mm(4.6)
+    gap_x, gap_y = mm(6.0), mm(4.0)
 
     for idx, (label, fg, bg) in enumerate(signs):
         col = idx % 4
@@ -86,7 +86,7 @@ def main():
         x = sx0 + col * (sw + gap_x)
         y = sy0 + row * (sh + gap_y)
         d.rectangle([x, y, x + sw, y + sh], fill=bg, outline=CUT_GRAY, width=2)
-        fnt, bbox = fit_font(label, mm(16.8), 2.1)
+        fnt, bbox = fit_font(label, mm(19.2), 2.3)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
         d.text((x + (sw - tw)/2, y + (sh - th)/2 - bbox[1]), label, fill=fg, font=fnt)
 

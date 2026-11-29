@@ -75,8 +75,9 @@ Follow [`docs/03_POWER_AND_ELECTRONICS.md`](03_POWER_AND_ELECTRONICS.md) and `re
    - **Car B (`-X` Rear):** Click `body_green_car_b.stl` (bottom) + second `body_white_upper_x2.stl` (middle — automatically rotated 180° in world space so BOTH sides reproduce `#3656`'s photo-exact asymmetric doors and windows!) + `roof_silver_car_b.stl` (top).
    - **Snap-In Dark Charcoal Trim:**
      - Press `sign_bezel_dark_gray_x2.stl` into the curved forehead socket on each silver roof (`×2`).
-     - Press `bumper_dark_gray_x2.stl` (ribbed anti-climber + Tomlinson coupler) into the lower front recess of each green nose (`×2`).
+     - Press `bumper_dark_gray_x2.stl` (full-width curved anti-climber + Tomlinson coupler + under-nose pilot mask) into the lower front recess of each green nose (`×2`).
      - Press `roof_panel_dark_gray_x2.stl` into the slanted rooftop slot on Car A and Car B (`×2`, angled outward toward each nose!).
+     - *(Optional scale detail)* Snap `mirror_dark_gray_x4.stl` (`×4`) into the small side sockets flanking the front windshields (or skip for extra kid-proof handling!).
 2. **Bond Permanent Seams Only:**
    - Use tiny dots of **CA glue gel** along the *internal* registration grooves to permanently join `body_green` + `body_white_upper`, plus the snap-in bumpers, destination sign bezels, and slanted roof louver panels.
    - **DO NOT GLUE EITHER SILVER ROOF (`roof_silver_car_a` / `roof_silver_car_b`)!** Both arched silver roofs snap on and pop off cleanly by hand for battery/LED/wiring access!

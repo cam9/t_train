@@ -59,6 +59,7 @@ export_stl "train_body.scad" "roof_panel_dark_gray"         "$STL/body_dark_char
 export_stl "train_body.scad" "hvac_speed_knob"              "$STL/body_dark_charcoal/hvac_speed_knob.stl"
 export_stl "train_body.scad" "pantograph_z_arm"             "$STL/body_dark_charcoal/pantograph_z_arm.stl"
 export_stl "train_body.scad" "pantograph_shoe"              "$STL/body_dark_charcoal/pantograph_shoe.stl"
+export_stl "train_body.scad" "mirror_dark_gray"             "$STL/body_dark_charcoal/mirror_dark_gray_x4.stl"
 export_stl "chassis_and_bogies.scad" "articulation_bellows" "$STL/body_dark_charcoal/articulation_bellows.stl"
 
 echo "=== 7. Holiday Bow (Red PLA or Red Sharpie) ==="

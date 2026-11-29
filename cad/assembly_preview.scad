@@ -55,42 +55,50 @@ module car_section_body(is_car_b=false, explode=0) {
     // 2. Vertically Stacked Twin Round Light Lenses (Upper Red Marker + Lower Headlight!)
     for (sy = [-1, 1]) {
         color(col_red)
-            translate([sec_len + 0.6, sy * 14.8, 22.8 + explode * 0.4])
+            translate([sec_len + 0.75, sy * 15.2, 22.0 + explode * 0.4])
                 rotate([0, 90, 0]) cylinder(d=2.8, h=0.6);
         color(is_car_b ? col_red : col_headlight)
-            translate([sec_len + 0.6, sy * 14.8, 18.0 + explode * 0.4])
+            translate([sec_len + 0.75, sy * 15.2, 17.5 + explode * 0.4])
                 rotate([0, 90, 0]) cylinder(d=3.1, h=0.6);
     }
 
-    // 3. Snap-In Dark Charcoal Ribbed Anti-Climber Bumper + Tomlinson Coupler!
+    // 3. Snap-In Dark Charcoal Full-Width Curved Bumper + Tomlinson Coupler + Pilot Mask!
     color(col_charcoal)
         translate([sec_len - 2.2 + explode * 1.4, 0, z_skirt_bot + 1.8 + explode * 0.4])
             rotate([90, 0, 90])
                 bumper_dark_gray();
 
-    // 4. Crisp White Raked Upper Window Band (Z = 28.0 .. 43.2)
+    // 4. Crisp White Raked Upper Window Band (Z = 26.8 .. 43.0)
     color(col_white)
         translate([0, 0, explode * 1.3])
             body_white_upper();
 
-    // 5. Smoothly Arched Silver-Gray Streamlined Roof & HVAC Pods (Z = 43.2 .. 51.2+)
+    // 4B. Optional Snap-In Dark Charcoal Operator Cab Side-View Mirrors (2 per cab!)
+    for (sy = [-1, 1]) {
+        color(col_charcoal)
+            translate([l_base - 3.6, sy * (car_w_roof/2 - 1.5 + explode * 0.9), 35.6 + explode * 1.3])
+                rotate([90, 0, sy > 0 ? 90 : -90])
+                    mirror_dark_gray();
+    }
+
+    // 5. Sleek Arched Silver-Gray Streamlined Roof & Detailed HVAC Pods (Z = 43.0 .. 50.4+)
     color(col_silver)
         translate([0, 0, explode * 2.4])
             roof_silver_type7(is_car_b=is_car_b);
 
-    // 6. Snap-In Dark Charcoal Curved Destination Sign Pod (Front Forehead Brow!)
+    // 6. Snap-In Dark Charcoal Wide Curved Destination Sign Pod (Front Forehead Brow!)
     color(col_charcoal)
-        translate([l_base - 3.6 + explode * 1.4, 0, z_white_top + 2.7 + explode * 2.4])
+        translate([l_base - 3.3 + explode * 1.4, 0, z_white_top + 2.5 + explode * 2.4])
             rotate([90, 0, 90])
                 sign_bezel_dark_gray();
     // Subtle corner marker dots on destination sign pod
     for (sy = [-1, 1]) {
         color(col_red)
-            translate([l_base + 0.1 + explode * 1.4, sy * 10.6, z_white_top + 3.85 + explode * 2.4])
-                rotate([0, 90, 0]) cylinder(d=1.0, h=0.4);
+            translate([l_base + 0.4 + explode * 1.4, sy * 11.8, z_white_top + 3.75 + explode * 2.4])
+                rotate([0, 90, 0]) cylinder(d=1.05, h=0.4);
         color([0.05, 0.85, 0.35])
-            translate([l_base + 0.1 + explode * 1.4, sy * 10.6, z_white_top + 1.55 + explode * 2.4])
-                rotate([0, 90, 0]) cylinder(d=1.0, h=0.4);
+            translate([l_base + 0.4 + explode * 1.4, sy * 11.8, z_white_top + 1.25 + explode * 2.4])
+                rotate([0, 90, 0]) cylinder(d=1.05, h=0.4);
     }
 
     // 7. Signature Slanted Dark-Gray Roof Louver Panel!
@@ -99,25 +107,25 @@ module car_section_body(is_car_b=false, explode=0) {
             roof_panel_dark_gray();
 
     if (!is_car_b) {
-        // Authentic #3656 Single-Arm Z-Pantograph on Car A roof!
+        // Authentic Tall Lean #3656 Single-Arm Z-Pantograph on Car A roof!
         color(col_charcoal)
-            translate([60.0, 0, z_roof_top + 1.0 + explode * 3.3]) {
+            translate([58.0, 0, z_roof_top + 0.9 + explode * 3.3]) {
                 translate([0, 5.3, 0])
                     rotate([90, 0, 0])
                         pantograph_z_arm();
-                translate([2.5, 0, 18.5 + explode * 0.5])
+                translate([2.2, 0, 22.8 + explode * 0.5])
                     pantograph_shoe();
             }
         // Optional Snap-On Christmas Wreath on Front Green Nose (between stacked headlights!)
-        translate([sec_len + 2.0 + explode * 2.0, 0, 20.5 + explode * 0.4])
+        translate([sec_len + 1.9 + explode * 2.0, 0, 19.8 + explode * 0.4])
             rotate([0, 90, 0]) {
                 color([0.03, 0.38, 0.14]) christmas_wreath_green();
-                color(col_red) translate([4.2, 0, 2.0]) rotate([0, 0, 90]) christmas_wreath_bow_red();
+                color(col_red) translate([4.0, 0, 1.9]) rotate([0, 0, 90]) christmas_wreath_bow_red();
             }
     } else {
         // Disguised Rooftop Circular HVAC Fan PWM Speed Knob on Car B!
         color(col_charcoal)
-            translate([-pwm_knob_x - sec_x_start, 0, z_roof_top + 1.8 + explode * 3.3])
+            translate([-pwm_knob_x - sec_x_start, 0, z_roof_top + 1.4 + explode * 3.3])
                 hvac_speed_knob();
     }
 }

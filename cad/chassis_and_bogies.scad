@@ -101,17 +101,33 @@ module bogie_powered_half(side=1) {
             }
             translate([-6.0, side > 0 ? 0.05 : -7.5, 33.5])
                 cube([12.0, 7.45, 6.0]);
-            // Decorative transit bogie sideframe outside wheels
+            // Sculpted Transit Bogie Sideframe outside wheels (axleboxes, coil springs & equalizer beam!)
             translate([-23.5, side > 0 ? 0.05 : -17.0, 5.5])
                 cube([2.8, 16.95, 5.0]);
-            translate([-23.5, side > 0 ? 15.6 : -17.0, 4.5])
-                cube([50.0, 1.4, 7.0]);
+            // Main outer sideframe bar with stepped lower equalizer chord
+            translate([-23.5, side > 0 ? 15.6 : -17.0, 5.4])
+                cube([50.5, 1.4, 5.8]);
+            translate([-16.0, side > 0 ? 15.8 : -17.0, 4.0])
+                cube([38.0, 1.2, 2.2]);
+            // Rounded Axlebox Journal Housings + Center Caps
             for (ax = [trail_axle_dx, drive_axle_dx]) {
-                translate([ax - 3.2, side > 0 ? 16.6 : -18.0, 4.8])
-                    cube([6.4, 1.4, 6.4]);
+                translate([ax - 3.4, side > 0 ? 16.5 : -17.9, 5.0])
+                    cube([6.8, 1.4, 6.2]);
+                translate([ax, side > 0 ? 17.6 : -17.6, axle_z])
+                    rotate([90, 0, 0]) cylinder(d=4.4, h=1.0, center=true, $fn=20);
+                // Primary Suspension Coil Springs flanking axlebox
+                for (dx = [-4.4, 4.4]) {
+                    translate([ax + dx, side > 0 ? 17.1 : -17.1, 5.8])
+                        cylinder(d=2.2, h=4.4, $fn=12);
+                }
             }
-            translate([4.0, side > 0 ? 16.6 : -17.8, 5.2])
-                cube([6.0, 1.2, 5.4]);
+            // Central Bolster Suspension Block & Twin Secondary Coil Springs
+            translate([1.5, side > 0 ? 16.4 : -17.8, 4.6])
+                cube([7.0, 1.4, 6.4]);
+            for (sx = [3.4, 6.6]) {
+                translate([sx, side > 0 ? 17.5 : -17.5, 5.2])
+                    cylinder(d=2.6, h=4.8, $fn=14);
+            }
         }
 
         tt_motor_envelope(clearance=0.25);
@@ -161,14 +177,29 @@ module bogie_trailing() {
                     cube([3.0, 34.0, 5.5]);
             }
             for (sy = [-1, 1]) {
-                translate([-(half_wb + 12.7), sy > 0 ? 15.6 : -17.0, 5.0])
-                    cube([bogie_wb_trail + 25.4, 1.4, 6.5]);
+                // Main sculpted outer sideframe bar + lower equalizer bar
+                translate([-(half_wb + 12.7), sy > 0 ? 15.6 : -17.0, 5.6])
+                    cube([bogie_wb_trail + 25.4, 1.4, 5.6]);
+                translate([-(half_wb + 5.0), sy > 0 ? 15.8 : -17.0, 4.2])
+                    cube([bogie_wb_trail + 10.0, 1.2, 2.0]);
+                // Axlebox journal blocks + circular end caps + primary springs
                 for (ax = [-half_wb, half_wb]) {
-                    translate([ax - 3.0, sy > 0 ? 16.6 : -17.8, 5.2])
-                        cube([6.0, 1.2, 6.0]);
+                    translate([ax - 3.2, sy > 0 ? 16.5 : -17.9, 5.0])
+                        cube([6.4, 1.4, 6.0]);
+                    translate([ax, sy > 0 ? 17.6 : -17.6, axle_z])
+                        rotate([90, 0, 0]) cylinder(d=4.4, h=1.0, center=true, $fn=20);
+                    for (dx = [-4.2, 4.2]) {
+                        translate([ax + dx, sy > 0 ? 17.1 : -17.1, 5.8])
+                            cylinder(d=2.2, h=4.2, $fn=12);
+                    }
                 }
-                translate([-3.5, sy > 0 ? 16.6 : -17.8, 5.5])
-                    cube([7.0, 1.2, 5.0]);
+                // Central bolster housing + twin secondary springs
+                translate([-3.8, sy > 0 ? 16.4 : -17.8, 4.8])
+                    cube([7.6, 1.4, 6.2]);
+                for (sx = [-1.8, 1.8]) {
+                    translate([sx, sy > 0 ? 17.5 : -17.5, 5.2])
+                        cylinder(d=2.6, h=4.8, $fn=14);
+                }
             }
         }
         for (ax = [-half_wb, half_wb]) {
@@ -358,25 +389,28 @@ module pwm_shelf_printable() { translate([-pwm_knob_x, 0, -22.0]) pwm_shelf_car_
 // 6. CENTER ARTICULATION ACCORDION BELLOWS (Matches Type 7 Curved Roof Silhouette!)
 // =============================================================================
 module bellows_arch_yz(inset=0) {
-    // Matches the exact Type 7 side-wall + smoothly arched roof cross-section!
-    hw = (car_w - 3.0) / 2 - inset;
+    // Matches the exact Type 7 side-wall + sleek arched roof cross-section!
+    hw = (car_w - 2.6) / 2 - inset;
+    h_a = z_roof_top - z_white_top; // 7.4mm
     polygon([
-        [-hw,       z_deck_top + 0.8],
-        [ hw,       z_deck_top + 0.8],
-        [ hw,       z_white_top],
-        [ hw - 1.2, z_white_top + 3.2],
-        [ hw - 4.2, z_white_top + 5.8],
-        [ hw - 8.5, z_roof_top - 0.6],
-        [-(hw - 8.5), z_roof_top - 0.6],
-        [-(hw - 4.2), z_white_top + 5.8],
-        [-(hw - 1.2), z_white_top + 3.2],
-        [-hw,       z_white_top]
+        [-hw,        z_deck_top + 0.8],
+        [ hw,        z_deck_top + 0.8],
+        [ hw,        z_white_top],
+        [ hw - 0.9,  z_white_top + h_a * 0.35],
+        [ hw - 2.8,  z_white_top + h_a * 0.68],
+        [ hw - 6.0,  z_white_top + h_a * 0.90],
+        [ hw - 8.8,  z_roof_top - 0.4],
+        [-(hw - 8.8), z_roof_top - 0.4],
+        [-(hw - 6.0), z_white_top + h_a * 0.90],
+        [-(hw - 2.8), z_white_top + h_a * 0.68],
+        [-(hw - 0.9), z_white_top + h_a * 0.35],
+        [-hw,        z_white_top]
     ]);
 }
 
 module articulation_bellows() {
     bl = 17.5; // Spans the 14mm gap with subtle tuck into Car A & Car B
-    num_ribs = 5;
+    num_ribs = 8;
     rib_pitch = bl / num_ribs;
 
     difference() {
@@ -384,13 +418,13 @@ module articulation_bellows() {
             // Core arched bellows body
             rotate([90, 0, 90])
                 linear_extrude(height=bl, center=true)
-                    bellows_arch_yz(1.0);
-            // Crisp fluted accordion pleats wrapping all the way over the curved roof!
+                    bellows_arch_yz(1.1);
+            // 8 fine, razor-crisp fluted accordion pleats wrapping smoothly over the curved roof!
             for (i = [0 : num_ribs - 1]) {
                 rx = -bl/2 + (i + 0.5) * rib_pitch;
                 translate([rx, 0, 0])
                     rotate([90, 0, 90])
-                        linear_extrude(height=1.9, center=true)
+                        linear_extrude(height=1.15, center=true)
                             bellows_arch_yz(0);
             }
             // Lower kingpin anchor bar at Z = 21.0..23.2 (above Car B tongue!)

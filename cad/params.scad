@@ -82,7 +82,7 @@ sec_x_start      = artic_gap / 2;       // ±7.0 mm from Center Jacobs Kingpin
 sec_x_end        = sec_x_start + sec_len; // ±157.0 mm (front/rear cab noses!)
 
 nose_corner_r    = 4.2;    // Iconic Type 7 rounded wrap-around cab corners!
-nose_rake_x      = 2.6;    // Authentic ~7 deg aerodynamic windshield rake from beltline to brow!
+nose_rake_x      = 2.8;    // Authentic ~7.5 deg aerodynamic windshield rake from beltline to brow!
 
 // Bogie Pivot Positions (symmetric 3-truck Jacobs layout!)
 bogie_pivot_x    = 110.0;  // Car A front pivot at +110mm, Car B rear pivot at -110mm
@@ -91,15 +91,15 @@ bogie_wb_drive   = 34.0;   // Front powered bogie wheelbase (driven axle +132, t
 drive_axle_dx    = 22.0;   // Driven axle is +22mm ahead of Front Bogie pivot (+132mm)
 trail_axle_dx    = -12.0;  // Trailing axle is -12mm behind Front Bogie pivot (+98mm)
 
-// --- Vertical Color-Layer Z-Levels (Photo-Exact #3656 Livery!) ---
-// 1. MBTA GREEN (#00843D)   : Full Lower Body & Cab Nose (Z = 10.2 .. 28.0 mm)
-// 2. CRISP WHITE            : Upper Window Band & Split Windshield (Z = 28.0 .. 43.2 mm)
-// 3. SILVER / LIGHT GRAY    : Smoothly Arched/Curved Streamlined Roof & HVAC (Z = 43.2 .. 51.2 mm)
+// --- Vertical Color-Layer Z-Levels (Photo-Exact #3656 Proportions!) ---
+// 1. MBTA GREEN (#00843D)   : Full Lower Body & Cab Nose (Z = 10.2 .. 26.8 mm, 16.6mm = 41.3%)
+// 2. CRISP WHITE            : Tall Panoramic Window Band (Z = 26.8 .. 43.0 mm, 16.2mm = 40.3%)
+// 3. SILVER / LIGHT GRAY    : Sleek Arched Streamlined Roof (Z = 43.0 .. 50.4 mm, 7.4mm = 18.4%)
 z_skirt_bot      = 10.2;   // Bottom edge of MBTA Green lower body
 z_deck_top       = 12.5;   // Top of 2.2mm chassis floor deck
-z_green_top      = 28.0;   // Beltline seam: Green lower body -> White window band (17.8mm tall!)
-z_white_top      = 43.2;   // Cantrail seam: White window band -> Curved Silver Roof (15.2mm tall!)
-z_roof_top       = 51.2;   // Crown of smoothly arched Silver-Gray roof (8.0mm graceful arch!)
+z_green_top      = 26.8;   // Beltline seam: Green lower body -> White window band (16.6mm tall!)
+z_white_top      = 43.0;   // Cantrail seam: White window band -> Curved Silver Roof (16.2mm tall!)
+z_roof_top       = 50.4;   // Crown of sleek arched Silver-Gray roof (7.4mm arch, clears TT motor by +2.5mm!)
 lip_h            = 1.6;    // Interlocking registration lip height between color bands
 
 // --- Electronics Dimensions (Car B: X = -7 .. -157) ---

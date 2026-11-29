@@ -6,15 +6,15 @@ A **motorized, illuminated, 1:64 scale (S-gauge, `22.4 mm`) MBTA Kinki Sharyo Ty
 
 ---
 
-## Project Status Dashboard (v3.0 Photorealistic `#3656` Type 7 • Target: Dec 21, 2026)
+## Project Status Dashboard (v3.1 Museum-Grade `#3656` Type 7 • Target: Dec 21, 2026)
 
 | Deliverable | Status | Link |
 |---|---|---|
-| **Project Plan, Schedule & Homework** | ✅ Complete (v3.0 `#3656` Type 7) | [`docs/01_PROJECT_PLAN.md`](docs/01_PROJECT_PLAN.md) |
+| **Project Plan, Schedule & Homework** | ✅ Complete (v3.1 `#3656` Type 7) | [`docs/01_PROJECT_PLAN.md`](docs/01_PROJECT_PLAN.md) |
 | **Hardware Purchasing & BOM (Adafruit + Amazon)** | ✅ Complete (~$64–$78) | [`docs/02_HARDWARE_BOM.md`](docs/02_HARDWARE_BOM.md) |
 | **Power & Electronics Plan (3.7V LiPo + USB-C + PWM)** | ✅ Complete (~5 hr runtime) | [`docs/03_POWER_AND_ELECTRONICS.md`](docs/03_POWER_AND_ELECTRONICS.md) |
-| **3D Print Plan (Prusa MINI+ Plate-by-Plate)** | ✅ Complete (28 STLs, 100% MINI-fit) | [`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md) |
-| **Parametric CAD + 28 Verified STLs** | ✅ Complete (28/28 Watertight & QA-Passed) | [`cad/`](cad/) & [`stl/`](stl/) |
+| **3D Print Plan (Prusa MINI+ Plate-by-Plate)** | ✅ Complete (29 STLs, 100% MINI-fit) | [`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md) |
+| **Parametric CAD + 29 Verified STLs** | ✅ Complete (29/29 Watertight & QA-Passed) | [`cad/`](cad/) & [`stl/`](stl/) |
 | **Step-by-Step Assembly & Troubleshooting** | ✅ Complete | [`docs/05_ASSEMBLY_GUIDE.md`](docs/05_ASSEMBLY_GUIDE.md) |
 | **300-DPI Printable `#3656` Decals & Signs** | ✅ Complete | [`docs/06_DECALS_AND_FINISH.md`](docs/06_DECALS_AND_FINISH.md) |
 
@@ -23,10 +23,10 @@ A **motorized, illuminated, 1:64 scale (S-gauge, `22.4 mm`) MBTA Kinki Sharyo Ty
 ## Authentic MBTA Type 7 (`#3656`) Highlights
 
 - **Photo-Matched 2-Section Articulated Silhouette (Zero Painting Needed!):** Click-together single-extruder kit split along the exact real-world Type 7 livery lines:
-  - **MBTA Green (`#00843D`) Lower Body** — Rounded wrap-around corners, vertically stacked twin red+white round headlights, embossed `"T"` medallions, vertical side intake louvers, and ribbed bi-fold door panels.
-  - **Crisp White `7°` Raked Upper Window Band** — Rounded split windshields, top-mounted twin downward-sweeping wipers, and **photo-exact 180°-symmetric door & window layout** (cab window + narrow quarter window + 3-pane bay + center doors + bellows window on one side; front boarding door on the opposite end!).
-  - **Smoothly Arched Silver-Gray Roof** — 7-slice quarter-ellipse crown, rounded forehead brow, twin circular HVAC fan shrouds, and snap-off toolless interior access.
-  - **Dark Charcoal Snap-In Trim** — Curved destination sign pods with 4 corner marker dimples, ribbed anti-climber bumpers + Tomlinson couplers, `38°` slanted rooftop louver panels, single-arm Z-pantograph, and arched-top accordion center bellows!
+  - **MBTA Green (`#00843D`) Lower Body** — Rounded wrap-around corners, recessed steel body-panel seam lines, double-stepped vertically stacked twin round headlights, embossed `"T"` medallions, 8-slat side intake louvers, and ribbed bi-fold door panels.
+  - **Crisp White `7.5°` Raked Upper Window Band** — Tall panoramic windows with slim `1.6 mm` mullions, big bright rounded split windshields with sleek top-mounted twin wipers & cab sash transom, and **photo-exact 180°-symmetric door & window layout**.
+  - **Sleek Arched Silver-Gray Roof** — 7-slice quarter-ellipse crown, raised brow collar around the destination sign pod, slatted front HVAC intake cowl, 4-spoke circular condenser fans, roof conduits, and snap-off toolless interior access.
+  - **Dark Charcoal Snap-In Trim & Sculpted Trucks** — Wide curved destination sign pods with 4 corner marker dimples, full-width curved anti-climber bumpers + Tomlinson couplers + under-nose TT-motor pilot mask, slanted rooftop louver panels, tall lean single-arm Z-pantograph, 8-pleat arched accordion bellows, optional snap-in cab side-view mirrors, and sculpted coil-spring bogie sideframes!
 - **True 2-Section Articulated Kinematics (`316 mm` / `12.4"`):** Two `150 mm` cars sharing a single **Center Jacobs Bogie** at `X = 0` (`±22°` cornering on `R = 250 mm` curves) rolling on `683ZZ` steel ball bearings!
 - **Quiet Direct-Drive Motor (`$2.95`):** Powered by an **Adafruit `#3777` Quiet Plastic TT Motor** at `26°` tilt inside Car A — **zero 3D-printed gears**, with `12×1.5 mm` rubber O-ring traction tires!
 - **USB-C Rechargeable & Disguised Roof Throttle:** Powered by an **Adafruit `#258` 1200 mAh LiPo** (~5 hr runtime), recharged via recessed **USB-C (`#4410`)** at the rear bumper, and controlled by a **disguised rooftop HVAC fan knob** (`1803BK` PWM controller).

@@ -1,6 +1,6 @@
 # 04 — 3D Print Plan: MBTA Type 7 (#3656) (Prusa MINI+ Single-Extruder)
 
-All **28 STL files** in [`stl/`](../stl/) have been automatically verified via `scripts/verify_stls.py` to be **100% manifold/watertight** and fit comfortably within the **Prusa MINI+ build volume (`180 × 180 × 180 mm`)**.
+All **29 STL files** in [`stl/`](../stl/) have been automatically verified via `scripts/verify_stls.py` to be **100% manifold/watertight** and fit comfortably within the **Prusa MINI+ build volume (`180 × 180 × 180 mm`)**.
 
 ![Exploded #3656 Multi-Color Click-Together Kit](../renders/04_train_exploded_multicolor.png)
 
@@ -57,7 +57,7 @@ We split the photorealistic **MBTA Kinki Sharyo Type 7 (`#3656`)** along its exa
 |---|---|---|---:|---:|
 | **Plate M1** *(Chassis)* | Dark Charcoal | `drivetrain_and_chassis/chassis_car_a.stl` (×1)<br>`drivetrain_and_chassis/chassis_car_b.stl` (×1)<br>`drivetrain_and_chassis/pwm_shelf_car_b.stl` (×1) | ~28 g | ~2h 15m |
 | **Plate M2** *(Bogies & Wheels)* | Dark Charcoal | `drivetrain_and_chassis/bogie_powered_L.stl` (×1)<br>`drivetrain_and_chassis/bogie_powered_R.stl` (×1)<br>`drivetrain_and_chassis/bogie_trailing_x2.stl` (**×2**)<br>`drivetrain_and_chassis/drive_wheel_x2.stl` (×1 more)<br>`drivetrain_and_chassis/idler_wheel_x10.stl` (**×9** more) | ~28 g | ~2h 30m |
-| **Plate M3** *(Trim & Bellows)* | Dark Charcoal | `body_dark_charcoal/articulation_bellows.stl` (×1)<br>`body_dark_charcoal/sign_bezel_dark_gray_x2.stl` (**×2**)<br>`body_dark_charcoal/bumper_dark_gray_x2.stl` (**×2**)<br>`body_dark_charcoal/roof_panel_dark_gray_x2.stl` (**×2**)<br>`body_dark_charcoal/hvac_speed_knob.stl` (×1)<br>`body_dark_charcoal/pantograph_z_arm.stl` (×1)<br>`body_dark_charcoal/pantograph_shoe.stl` (×1) | ~12 g | ~1h 25m |
+| **Plate M3** *(Trim & Bellows)* | Dark Charcoal | `body_dark_charcoal/articulation_bellows.stl` (×1)<br>`body_dark_charcoal/sign_bezel_dark_gray_x2.stl` (**×2**)<br>`body_dark_charcoal/bumper_dark_gray_x2.stl` (**×2**)<br>`body_dark_charcoal/roof_panel_dark_gray_x2.stl` (**×2**)<br>`body_dark_charcoal/hvac_speed_knob.stl` (×1)<br>`body_dark_charcoal/pantograph_z_arm.stl` (×1)<br>`body_dark_charcoal/pantograph_shoe.stl` (×1)<br>`body_dark_charcoal/mirror_dark_gray_x4.stl` (**×4**, optional) | ~12 g | ~1h 25m |
 
 ---
 
@@ -65,7 +65,7 @@ We split the photorealistic **MBTA Kinki Sharyo Type 7 (`#3656`)** along its exa
 
 | Plate | Filament Color | Files & Quantities | Est. Weight | Est. Time | Notes |
 |---|---|---|---:|---:|---|
-| **Plate C1** *(Green Lower Bodies)* | **MBTA Green (`#00843D`)** | `body_green/body_green_car_a.stl` (×1)<br>`body_green/body_green_car_b.stl` (×1)<br>`holiday_accessories/christmas_wreath_green.stl` (×1) | ~18 g | ~1h 45m | Print upright (`3 mm` outer brim). Smooth rounded corners & stacked headlight bezels print super sharp! |
+| **Plate C1** *(Green Lower Bodies)* | **MBTA Green (`#00843D`)** | `body_green/body_green_car_a.stl` (×1)<br>`body_green/body_green_car_b.stl` (×1)<br>`holiday_accessories/christmas_wreath_green.stl` (×1) | ~17 g | ~1h 40m | Print upright (`3 mm` outer brim). Smooth rounded corners, panel lines & stepped headlight bezels print super sharp! |
 | **Plate C2** *(White Window Shells)* | **Crisp White** | `body_white/body_white_upper_x2.stl` (**×2**)<br>`body_white/window_diffuser_strip_x4.stl` (**×4**) | ~12 g | ~1h 35m | Print upright (`3 mm` outer brim). Identical STL rotated 180° gives photo-exact `#3656` asymmetric doors on BOTH sides! |
-| **Plate C3** *(Arched Silver Roofs)* | **Silver / Light Blue-Gray** | `body_silver_roof/roof_silver_car_a.stl` (×1)<br>`body_silver_roof/roof_silver_car_b.stl` (×1) | ~22 g | ~2h 15m | Turn on **Variable Layer Height** in PrusaSlicer for a butter-smooth curved `#3656` roof crown! |
+| **Plate C3** *(Arched Silver Roofs)* | **Silver / Light Blue-Gray** | `body_silver_roof/roof_silver_car_a.stl` (×1)<br>`body_silver_roof/roof_silver_car_b.stl` (×1) | ~19 g | ~2h 05m | Turn on **Variable Layer Height** in PrusaSlicer for a butter-smooth curved `#3656` roof crown & spoked HVAC fans! |
 | **Plate C4** *(Holiday Bow)* | **Red** *(or White + Red Sharpie)* | `holiday_accessories/christmas_wreath_bow_red.stl` (×1) | < 1 g | ~4m | Tiny 4-minute festive pop! |
