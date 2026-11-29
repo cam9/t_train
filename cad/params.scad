@@ -1,0 +1,115 @@
+// =============================================================================
+// MBTA Green Line Type 7 Christmas Train (1:64 Hot Wheels / S-Scale)
+// Master Parametric Dimensions — Single Source of Truth
+// Target Printer: Prusa MINI+ (180 x 180 x 180 mm, 0.4 mm nozzle, single color)
+// =============================================================================
+
+$fn = 48; // Smooth curves without excessive STL triangle counts
+
+// --- Print Tolerances (Prusa MINI+ PLA, 0.15-0.20mm layers) ---
+tol_press = 0.15;   // Press-fit (wheels on axles / TT shaft)
+tol_snap  = 0.25;   // Color layer registration lips, track dovetails, roof tabs
+tol_loose = 0.40;   // Rotating kingpins, clearance holes
+
+// --- Track System (True 1:64 S-Gauge: 1435mm / 64 = 22.42mm) ---
+track_gauge      = 22.4;   // Inside rail-to-rail distance
+rail_w           = 2.4;    // Railhead width
+rail_h           = 6.0;    // Rail height above ties (clears TT gearbox by 3.25mm)
+rail_center_half = (track_gauge + rail_w) / 2; // 12.4 mm
+tie_w            = 38.0;   // Tie / roadbed width
+tie_h            = 3.0;    // Tie thickness
+rail_top_z       = tie_h + rail_h; // 9.0 mm above table
+
+// Track Segment Geometries (all fit comfortably on 180x180mm Prusa MINI bed)
+straight_len     = 140.0;  // 140mm straight (prints 3 per bed)
+curve_r_std      = 250.0;  // Standard R=250mm centerline curve
+curve_ang_std    = 30.0;   // 30 deg -> 12 per circle (5.15 ft); +2 str = 6.07 ft; +4 str = 7.00 ft
+curve_r_large    = 360.0;  // Optional large-tree R=360mm curve
+curve_ang_large  = 22.5;   // 22.5 deg -> 16 per circle (7.42 ft)
+
+// Track Dovetail Connector
+dt_neck          = 8.0;
+dt_head          = 12.0;
+dt_len           = 7.5;
+
+// --- Wheels, Bearings & Axles ---
+wheel_tread_d    = 16.0;   // Tread diameter (O-ring brings drive wheel to ~16.6mm)
+wheel_flange_d   = 19.0;   // Flange outer diameter (1.5mm flange depth)
+wheel_flange_w   = 1.1;    // Flange thickness
+wheel_tread_w    = 4.0;    // Tread width (spans railhead 11.2..13.6mm)
+wheel_y_flange   = 9.9;    // Inner face of flange (rail inner edge is 11.2mm -> 1.3mm total play)
+axle_z           = 8.0;    // Axle centerline height above railhead (Z=0 is railhead in train coords)
+
+axle_d           = 3.0;    // 3mm stainless steel dowel/rod axle
+axle_len         = 32.0;   // Spans inside-frame bearings + both wheels
+bearing_od       = 7.0;    // 683ZZ bearing OD
+bearing_id       = 3.0;    // 683ZZ bearing ID
+bearing_w        = 3.0;    // 683ZZ bearing width
+
+// O-ring Traction Tire Groove (for 12mm ID x 1.5mm CS O-ring)
+oring_groove_w   = 1.7;
+oring_groove_d   = 0.75;
+
+// --- Adafruit TT Motor (#3777 Plastic 1:48 Quiet OR #3802 All-Metal 1:90) ---
+tt_body_w        = 18.6;   // Width across gearbox housing (+0.3mm margin built into cradle)
+tt_gearbox_h     = 22.4;   // Height of gearbox
+tt_total_len     = 65.0;   // From output shaft center to rear motor cap
+tt_front_nose    = 11.2;   // From output shaft center to front nose of gearbox
+tt_shaft_d       = 5.4;    // Double-flat output shaft OD
+tt_shaft_flat    = 3.66;   // Distance across double flats
+tt_shaft_span    = 37.0;   // Tip-to-tip shaft span
+tt_mount_hole_d  = 3.1;    // M3 mounting holes
+tt_mount_dx      = 20.0;   // Distance from shaft center to vertical M3 mounting hole pair
+tt_mount_dz      = 17.5;   // Center-to-center spacing between upper/lower M3 holes
+tt_tilt_deg      = 26.0;   // Upward tilt angle into Car A (verified clearance: roof + trailing axle)
+
+// --- Train Overall Geometry (MBTA Green Line Type 7, 1:64 Scale) ---
+// Coordinate convention for assembled train:
+//   Z = 0 at railhead top
+//   X = 0 at Center Jacobs Articulation Kingpin
+//   +X forward into Car A (Motorized), -X backward into Car B (Battery/Controls)
+car_w            = 42.0;   // Outer body width (real 2642mm / 64 = 41.3mm)
+wall_t           = 2.0;    // Shell wall thickness
+car_inner_w      = car_w - 2 * wall_t; // 38.0 mm
+sec_len          = 150.0;  // Length of each articulated car half (fits 180mm Prusa MINI bed!)
+artic_gap        = 16.0;   // Gap between Car A and Car B end bulkheads (filled by bellows)
+sec_x_start      = artic_gap / 2; // 8.0 mm from center kingpin
+sec_x_end        = sec_x_start + sec_len; // 158.0 mm
+
+// Bogie Pivot Positions (symmetric for clean curve tracking!)
+bogie_pivot_x    = 110.0;  // Car A front pivot at +110mm, Car B rear pivot at -110mm
+bogie_wb_trail   = 28.0;   // Trailing & Jacobs bogie wheelbase
+bogie_wb_drive   = 34.0;   // Front powered bogie wheelbase (driven axle at +132, trail at +98)
+drive_axle_dx    = 22.0;   // Driven axle is +22mm ahead of Front Bogie pivot (+132mm)
+trail_axle_dx    = -12.0;  // Trailing axle is -12mm behind Front Bogie pivot (+98mm)
+
+// --- Vertical Color-Layer Z-Levels (Relative to Railhead Z = 0) ---
+z_skirt_bot      = 10.5;   // Bottom edge of Silver lower body skirt
+z_deck_top       = 12.5;   // Top of 2mm chassis floor deck
+z_silver_top     = 22.5;   // Top of Silver corrugated skirt (12.0mm tall)
+z_green_top      = 30.5;   // Top of MBTA Green stripe band (8.0mm tall)
+z_white_top      = 48.5;   // Top of White window band (18.0mm tall)
+z_roof_top       = 53.5;   // Top of Dark Gray crowned roof (5.0mm tall crown)
+lip_h            = 1.6;    // Interlocking registration lip height between color bands
+
+// --- Electronics Dimensions (Car B) ---
+// Adafruit #258 1200mAh 3.7V LiPo (62 x 34 x 6.2 mm)
+lipo_len         = 66.0;   // Bay length (with wire exit room)
+lipo_w           = 35.5;   // Bay width
+lipo_h           = 7.5;    // Bay height
+
+// 1803BK Low-Voltage PWM Speed Controller (32 x 32 x 15 mm)
+pwm_len          = 33.5;
+pwm_w            = 33.5;
+pwm_knob_x       = -52.0;  // Center X of PWM knob in Car B roof
+pwm_shaft_d      = 7.5;    // Roof pass-through bore for potentiometer bushing
+
+// Adafruit #4410 USB-C Micro-Lipo Charger (24 x 19 x 7.2 mm)
+chg_len          = 25.0;
+chg_w            = 20.5;
+chg_h            = 8.0;
+usbc_w           = 10.0;
+usbc_h           = 4.5;
+
+// LEDs (3mm standard T1)
+led_3mm_d        = 3.25;   // Snug press-fit bore for 3mm LEDs
