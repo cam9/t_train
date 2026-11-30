@@ -96,8 +96,28 @@ Prefer zero LiPo cells? Swap `#258` + `#4410` for:
 
 ---
 
-## 7. Optional Tier 2 Upgrade (Post-Christmas Fun — Same Mechanical Shell!)
+## 7. Optional Tier C Add-On: Real Solenoid Brass *"DING-DING!"* Bell (Zero Code!)
+
+Want a real mechanical Boston trolley gong without touching a microcontroller? Drop `bell_solenoid_mount_car_b_optional.stl` into Car B's empty rear bay (`X = -86 .. -125 mm`):
+
+```
+Switched 3.7V / GND ──► Adafruit #4654 MiniBoost (5.2V @ 1.1A)
+                             │
+                             ├── 5V OUT / GND ──► Adafruit #5648 STEMMA MOSFET Driver (V+ / GND)
+                             │                        │  (built-in 3.6A MOSFET + 1N4007 flyback diode!)
+                             │                        ├── Screw Terminals (+/-) ──► Adafruit #2776 5V Solenoid
+                             │                        │                             (taps Ø23-33mm Brass Bell!)
+                             └── 5V OUT ──► [14mm Glass Reed Switch under Car B] ──► #5648 SIG/IN
+```
+
+- **How It Rings *"DING-DING!"*:** Tape **two `Ø6×2 mm` neodymium magnets `40 mm` apart** under a straight track tie. At cruise speed (`~120 mm/s`), each magnet closes the reed switch for `~50 ms` — firing one snappy `5.2 V` tap that lets the captive return spring bounce off the brass rim cleanly!
+- **Instant Quiet Mode:** Slide the magnets off the track tie (or add a tiny toggle switch inline with the reed switch).
+- **Battery Impact:** Negligible! Each `50 ms` tap uses `< 0.015 mAh` — you could ring the bell 1,000 times and use less than 1.5% of the `1200 mAh` LiPo! *(Just avoid parking Car B dead-center directly over a track magnet while powered ON.)*
+
+---
+
+## 8. Future Tier 2 Upgrade (Post-Christmas Fun — Same Mechanical Shell!)
 Ready to level up next holiday season? The exact same Car B shell accommodates:
-- **Controller:** `Adafruit QT Py ESP32-S3 (#5426)` running a tiny local Wi-Fi web throttle (control Forward/Reverse/Speed/Headlights from your phone!)
+- **Controller:** `Adafruit QT Py ESP32-S3 (#5426)` running a tiny local Wi-Fi web throttle (control Forward/Reverse/Speed/Headlights/Bell from your phone!)
 - **Motor Driver:** `Adafruit DRV8833 (#3297)` (handles 2.7V–10.8V, works natively on 1S LiPo!)
 - **Authentic Boston Audio:** `Adafruit MAX98357A (#3006)` + mini oval speaker playing *"Next stop: Park Street!"* and the legendary **Boylston Street curve wheel screech** every time it rounds a bend!

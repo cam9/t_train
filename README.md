@@ -11,11 +11,11 @@ A **motorized, illuminated, 1:64 scale (S-gauge, `22.4 mm`) MBTA Kinki Sharyo Ty
 | Deliverable | Status | Link |
 |---|---|---|
 | **Project Plan, Schedule & Homework** | ✅ Complete (v3.1 `#3656` Type 7) | [`docs/01_PROJECT_PLAN.md`](docs/01_PROJECT_PLAN.md) |
-| **Hardware Purchasing & BOM (Adafruit + Amazon)** | ✅ Complete (~$64–$78) | [`docs/02_HARDWARE_BOM.md`](docs/02_HARDWARE_BOM.md) |
-| **Power & Electronics Plan (3.7V LiPo + USB-C + PWM)** | ✅ Complete (~5 hr runtime) | [`docs/03_POWER_AND_ELECTRONICS.md`](docs/03_POWER_AND_ELECTRONICS.md) |
-| **3D Print Plan (Prusa MINI+ Plate-by-Plate)** | ✅ Complete (29 STLs, 100% MINI-fit) | [`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md) |
-| **Parametric CAD + 29 Verified STLs** | ✅ Complete (29/29 Watertight & QA-Passed) | [`cad/`](cad/) & [`stl/`](stl/) |
-| **Step-by-Step Assembly & Troubleshooting** | ✅ Complete | [`docs/05_ASSEMBLY_GUIDE.md`](docs/05_ASSEMBLY_GUIDE.md) |
+| **Master Buying Guide & 3 Budget Tiers (Adafruit + Amazon)** | ✅ Complete (Tier A \$62–\$75 / Tier B Laser / Tier C Bell) | [`docs/02_HARDWARE_BOM.md`](docs/02_HARDWARE_BOM.md) |
+| **Power, LEDs & Optional Solenoid Bell Circuit** | ✅ Complete (~5 hr runtime, USB-C) | [`docs/03_POWER_AND_ELECTRONICS.md`](docs/03_POWER_AND_ELECTRONICS.md) |
+| **3D Print Plan + 2-Min Work Laser Cutter Guide** | ✅ Complete (30 STLs + `.svg`/`.dxf`) | [`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md) & [`laser/`](laser/) |
+| **Parametric CAD + 30 Verified STLs** | ✅ Complete (30/30 Watertight & QA-Passed) | [`cad/`](cad/) & [`stl/`](stl/) |
+| **Illustrated "LEGO-Style" Build Manual** | ✅ Complete (8-Step Poster + Guide) | [`docs/05_ASSEMBLY_GUIDE.md`](docs/05_ASSEMBLY_GUIDE.md) & [`renders/10_lego_assembly_manual.png`](renders/10_lego_assembly_manual.png) |
 | **300-DPI Printable `#3656` Decals & Signs** | ✅ Complete | [`docs/06_DECALS_AND_FINISH.md`](docs/06_DECALS_AND_FINISH.md) |
 
 ---

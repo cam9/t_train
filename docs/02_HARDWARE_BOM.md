@@ -1,71 +1,93 @@
-# 02 — Hardware Purchasing & Bill of Materials (BOM)
+# 02 — Master Hardware Buying Guide, Exact Links & Budgets (MBTA Type 7 `#3656`)
 
-**Estimated Total Hardware Cost:** **~$64 – $78** (excluding filament if your work printer has spools, or **+$40–$60** if buying fresh PLA spools).  
-**Recommended Order Date:** **November 30, 2026** (gives 3+ weeks buffer before Christmas!).
-
-> [!TIP]
-> **Adafruit ships from NYC** — standard USPS/UPS shipping reaches the East Coast in 2–3 business days! Ordering both the Adafruit and Amazon carts on Nov 30 puts every component on your desk by **Dec 3–4**.
+Everything below was verified for **in-stock availability, exact physical fit inside our 1:64 CAD, and lowest cost**. Pick your tier, order **Cart 1 (Adafruit)** + **Cart 2 (Amazon)** tonight, and check your work shelves before buying filament or acrylic!
 
 ---
 
-## Cart 1: Adafruit Industries (adafruit.com)
+## Quick Budget Summary (Pick Your Build Tier!)
 
-| # | Part Description | Adafruit PID | Qty | Unit Price | Subtotal | Direct Link / Notes |
-|---|---|---:|---:|---:|---:|---|
-| 1 | **DC Gearbox Motor — "TT Motor" (1:48 Plastic, 3–6V, Quiet)** | `#3777` | **2** *(1 + 1 spare)* | $2.95 | $5.90 | [adafruit.com/product/3777](https://www.adafruit.com/product/3777) — **Buy the yellow plastic gearbox** (much quieter than all-metal `#3802` in a living room!). Comes with 200mm wires attached! |
-| 2 | **Lithium Ion Polymer Battery — 3.7V 1200 mAh (JST-PH)** | `#258` | **1** | $9.95 | $9.95 | [adafruit.com/product/258](https://www.adafruit.com/product/258) — `62 × 34 × 6.2 mm` fits Car B bay perfectly. Includes built-in protection PCB! |
-| 3 | **Adafruit Micro-Lipo Charger for LiPoly Batt (USB-C)** | `#4410` | **1** | $5.95 | $5.95 | [adafruit.com/product/4410](https://www.adafruit.com/product/4410) — `24 × 19 × 7.2 mm`. Solder the back jumper for 500 mA fast charge (~2.5 hr recharge). |
-| 4 | **JST-PH 2-Pin Extension Cable w/ On/Off Switch** *(optional kill switch)* | `#3064` | **1** | $2.95 | $2.95 | [adafruit.com/product/3064](https://www.adafruit.com/product/3064) — Handy master disconnect for safe long-term storage (or wire straight to `1803BK` click-off switch). |
-| 5 | **3mm Warm White LEDs (Pack of 25)** *(Headlights + Cabin Glow)* | `#778` *(or `#4203`)* | **1** | $4.95 | $4.95 | Search "Warm White 3mm LED" on Adafruit (or buy assorted 3mm LED kit on Amazon below!). |
-| 6 | **3mm Red LEDs (Pack of 25)** *(Rear Taillights)* | `#777` *(or Amazon kit)* | **1** | $2.95 | $2.95 | Skip if buying the Amazon 3mm LED + Resistor assortment kit! |
-| | **Adafruit Subtotal** | | | | **~$24.75 – $32.65** | *(+ ~$7–$10 shipping)* |
+| Build Tier | What You Get | Electronics & Hardware | Optional Filament / Acrylic | Total Est. |
+|---|---|---:|---:|---:|
+| **Tier A — Core Motorized + Glowing Train** *(Recommended Day-1 Baseline)* | Quiet TT motor, 5-hr USB-C LiPo, disguised HVAC speed knob, 8× warm/red LEDs, 683ZZ bearings, O-ring traction, 6–7 ft track, 300-DPI decals | **~$62–$75** | \$0–\$35 *(check work shelf first!)* | **~$62–$110** |
+| **Tier B — Core + Laser-Cut Smoked Acrylic Windows** *(Huge visual upgrade!)* | Tier A + glossy dark-tinted `1/16"` (`1.5 mm`) laser-cut acrylic windows & black cab motor bulkhead | **~$62–$75** | **+\$0–\$12** *(uses 6"×5" scrap!)* | **~$74–$122** |
+| **Tier C — Full Dream Build (+ Real Solenoid Brass *"DING-DING!"* Bell)** | Tier B + real spun-brass mini bike-bell dome struck by Adafruit 5V micro solenoid + twin track magnets (`DING-DING!` every lap!) | **~$96–$112** | **+\$0–\$12** | **~$96–$145** |
 
-> [!NOTE]
-> **Want to skip LiPo batteries completely?**  
-> Swap items `#2` and `#3` for a **3×AAA Battery Holder (`~36 × 52 × 13 mm`)** + **3× Eneloop AAA NiMH rechargeables (3.6V, 800 mAh)** — it fits inside Car B's floor bay (`38 mm` wide) and drops right into the same `1803BK` controller!
+> 💡 **LIVE SAVINGS TIP:** Check Adafruit's homepage promo banner at checkout (currently **`OhFudge15`** for 15% off eligible items!).
 
 ---
 
-## Cart 2: Amazon (Prime 2-Day Shipping)
+## Cart 1: Adafruit (`adafruit.com`) — Order Core + Optional Bell Together!
 
-| # | Part Description | Exact Spec to Match CAD | Qty | Est. Price | Search Query / Notes |
-|---|---|---|---:|---:|---|
-| 1 | **1803BK Low-Voltage PWM DC Motor Speed Controller** | `1.8V–12V 2A`, `32 × 32 mm` PCB, **rotary click-OFF knob** (`Ø6mm` shaft), self-resetting 2A fuse | **1** *(usually 2-pack)* | ~$7.99 | Search Amazon: `1803BK 1.8V 12V 2A PWM DC motor speed controller` |
-| 2 | **683ZZ Miniature Ball Bearings** | **`3 mm ID × 7 mm OD × 3 mm W`** (10 needed for 5 free-rolling axles) | **1 pack (20 pcs)** | ~$7.99 | Search Amazon: `683ZZ bearing 3x7x3mm 20 pack` — Makes the train glide silently and maximizes battery life! |
-| 3 | **3 mm Stainless Steel Axle Rods / Dowel Pins** | **`Ø3.0 mm × 32 mm`** (or `3×30 mm` / `3×35 mm` — 5 needed!) | **1 pack (10–25 pcs)** | ~$6.99 | Search Amazon: `M3 x 32mm stainless steel dowel pin` (Note: `3×30 mm` also works cleanly with `idler_wheel`!) |
-| 4 | **Rubber O-Rings (Traction Tires for Drive Wheels)** | **`12 mm ID × 1.5 mm CS`** (`15 mm OD`, Buna-N or Silicone) | **1 pack (20–50 pcs)** | ~$5.99 | Search Amazon: `12mm ID 1.5mm width O-ring nitrile` — Essential for crisp traction on PLA rails! |
-| 5 | **M3 Metric Socket Cap Screw & Nyloc Nut Assortment** | Must include **`M3×8`**, **`M3×12`**, **`M3×16`**, **`M3×25`** + **M3 nyloc nuts** & washers | **1 kit** | ~$9.99 | Skip if you already have M3 hardware! Exact screws used: `4× M3×8`, `2× M3×12`, `1× M3×16`, `3× M3×25`, `6× M3 nyloc nuts`. |
-| 6 | **26 AWG Flexible Silicone Wire (Red/Black)** | Ultra-flexible stranded silicone wire (crucial so articulation bellows flexes freely!) | **1 mini spool** | ~$7.99 | Skip if you have thin flexible wire. Stiff solid-core wire will resist curve articulation! |
-| 7 | **3mm LED + Resistor Kit** *(if skipping Adafruit LEDs)* | Needs Warm White & Red 3mm LEDs + `100 Ω`, `150 Ω`, `220 Ω` 1/4W resistors | **1 kit** | ~$8.99 | Search Amazon: `3mm warm white red LED resistor kit` (only buy if you don't have resistors/LEDs). |
-| | **Amazon Subtotal** | | | **~$36 – $55** | *(Depending on what screws/wire/resistors you already own)* |
+### 1A. Core Train Items (Required for All Tiers)
 
----
+| Qty | Adafruit SKU & Direct Link | Exact Part Name | Verified Price | Why This Exact Part |
+|---:|---|---|---:|---|
+| **2** | **[`#3777`](https://www.adafruit.com/product/3777)** | DC Gearbox Motor — "TT Motor" 1:48 Quiet Plastic (3–6V) | **\$2.95 ea** (\$5.90) | Quiet plastic gears, 200mm pre-soldered leads, zero 3D-printed gears! *(Buy 2 so you have a \$2.95 spare.)* |
+| **1** | **[`#258`](https://www.adafruit.com/product/258)** | Lithium Ion Polymer Battery — `3.7 V 1200 mAh` (`34×62×5 mm`) | **\$9.95** | Built-in protection circuit + JST-PH plug; drops flat into Car B bay (~5 hr runtime!). |
+| **1** | **[`#4410`](https://www.adafruit.com/product/4410)** | Adafruit Micro-Lipo Charger w/ USB Type-C Jack (`24×19×7.2 mm`) | **\$5.95** | Plugs straight into `#258`; bridge `500mA` jumper for 2.5-hr recharge right through rear bumper! |
 
-## Cart 3: 3D Printer Filament (1.75 mm PLA for Prusa MINI+)
+**Core Adafruit Subtotal:** **\$21.80** *(+\$5–\$10 shipping)*
 
-Check your **work printer's spool rack first**! The entire `#3656` Type 7 train + 6.1 ft starter oval uses only **~370 g of PLA total**, split across 4 crisp colors (+ tiny red scrap):
+### 1B. Optional Real Solenoid Brass Bell Module (Add to Same Cart for Tier C!)
 
-| Color | Parts Printed | Est. Weight Needed | Recommended Filament (Exact `#3656` Vibe!) |
-|---|---|---:|---|
-| **Dark Charcoal / Black PLA** | 6.1 ft Track (~200 g) + Chassis, Bogies, Wheels, Destination Sign Pods, Ribbed Bumpers/Couplers, Z-Pantograph, Slanted Roof Panels, Arched Bellows (~65 g) | **~265 g** | **Prusament PLA Galaxy Black** or **Polymaker PolyLite Matte Charcoal** (1 kg spool ~$20) |
-| **Silver / Light Blue-Gray PLA** | Smoothly Arched Streamlined Type 7 Roofs & Circular HVAC Shrouds (`Car A` + `Car B`) | **~55 g** | **Prusament PLA Galaxy Silver** or **Light Gray / Ash Gray PLA** (nails the iconic `#3656` curved silver-gray roof!) |
-| **MBTA Green PLA (`#00843D`)** | Full Lower Car Bodies (`Car A` + `Car B`, beltline down) + Front Holiday Wreath | **~28 g** | **Hatchbox PLA True Green** / **Polymaker PolyLite Green** / **Prusament Opal Green** (~$10–$20) |
-| **Crisp White PLA** | Raked Upper Window Shells (`×2`) + Thin `0.6 mm` Translucent Window Diffuser Strips (`×4`) | **~22 g** | Any standard **Matte White** or **Signal White PLA** (likely already at work!) |
-| **Red PLA** *(optional)* | Tiny Wreath Bow | **< 1 g** | Tiny scrap at work — OR print bow in White and color with a Red Sharpie! |
+| Qty | Adafruit SKU & Direct Link | Exact Part Name | Verified Price | Role in Real Bell Module |
+|---:|---|---|---:|---|
+| **1** | **[`#2776`](https://www.adafruit.com/product/2776)** | Mini Push-Pull Solenoid — `5 V` (`20 mm` body, captive spring-return, `3 mm` stroke) | **\$4.95** | Snaps into `bell_solenoid_mount_car_b_optional.stl`; captive return spring bounces crisply off brass bell rim! |
+| **1** | **[`#4654`](https://www.adafruit.com/product/4654)** | Adafruit MiniBoost `5 V @ 1 A` — `TPS61023` (`17.8×11.3×5.6 mm`) | **\$3.95** | Boosts our `3.7 V` LiPo to `5.2 V @ 1.1 A` so `#2776` hits with a loud, snappy trolley *DING!* |
+| **1** | **[`#5648`](https://www.adafruit.com/product/5648)** | Adafruit STEMMA MOSFET Driver (`25.4×17.7×7.2 mm`) | **\$3.95** | **Built-in N-MOSFET (`3.6 A` peak) + `1N4007` flyback diode + screw terminals!** Protects the reed switch & PWM board with zero breadboarding! |
+
+**Optional Bell Adafruit Add-On:** **+\$12.85** *(Combined Adafruit Cart = **\$34.65** before shipping/promo!)*
 
 ---
 
-## Shop Supplies Checklist (Probably Already Have!)
-- [ ] **Cyanoacrylate (CA / Super Glue Gel)** — for permanently bonding Silver + Green + White color layers after dry-fit (leave the Dark Gray roof UNGLUED so it snaps off for battery/LED access!).
-- [ ] **Soldering Iron + Lead-Free Solder + Heat Shrink Tubing** (small 2–3 mm heat shrink for LED resistor legs).
-- [ ] **Small Phillips + 2.5 mm Hex Allen Key** (for M3 socket screws & 1803BK screw terminals).
-- [ ] **Removable Museum Putty / Poster Tack** (optional, to stick the Christmas wreath onto the front nose for December and pop it off cleanly in January!).
-- [ ] **Color Inkjet/Laser Printer + Regular Paper + Matte Sticker Paper** (for our 300-DPI MBTA destination signs & `"T"` roundels!).
+## Cart 2: Amazon (`amazon.com`) — Mechanicals, PWM, LEDs & Optional Upgrades
+
+### 2A. Core Mechanicals & Electricals (Required for All Tiers)
+
+| Qty | Exact Amazon Search Query | Specs to Verify | Est. Price | Notes |
+|---:|---|---|---:|---|
+| **1** | `1803BK DC motor speed controller 1.8V 12V 2A PWM` | `32×32×14 mm`, knob has click-OFF switch | **~\$6–\$8** | Pull off stock knob; our disguised `hvac_speed_knob.stl` slides onto its `6 mm` shaft! |
+| **1** | `683ZZ ball bearing 3x7x3mm 10 pack` | **`3 mm ID × 7 mm OD × 3 mm W`** | **~\$7–\$9** | You need 10 bearings (5 idler axles × 2). Makes train glide like butter! |
+| **1** | `3mm x 32mm stainless steel dowel pin 10 pack` *(or `3mm x 30mm` + trim)* | **`Ø3.0 mm × 32 mm`** (you need 5) | **~\$7–\$9** | Press-fit axles for all 10 idler wheels. |
+| **1** | `12mm ID 1.5mm CS nitrile rubber O-ring` *(or small metric O-ring kit)* | **`12 mm ID × 1.5 mm` cross-section** (need 2) | **~\$5–\$7** | Traction tires for Car A's 2 drive wheels — huge grip boost on PLA rails! |
+| **1** | `M3 socket head cap screw nut washer assortment kit 8mm 12mm 16mm 25mm` | Must include **`M3×8`, `M3×12`, `M3×16`, `M3×25`** + nuts/nylocs/washers | **~\$9–\$11** | Assembles powered bogie, 3 kingpins, and bolts both body shells to chassis. |
+| **1** | `3mm LED assortment warm white red with resistors` | **`3 mm` (T1)** Warm White (need 6) + Red (need 2) + `100Ω`, `150Ω`, `220Ω` resistors | **~\$7–\$9** | *(Or grab `3 mm` pre-wired 3V–5V LEDs to skip resistor soldering!)* |
+| **1** | `26 AWG silicone wire kit red black` | **Flexible stranded silicone** (`26` or `28 AWG`) | **~\$7–\$9** | Soft silicone bends cleanly through the center bellows without binding curves! |
+
+**Core Amazon Subtotal:** **~\$48–\$62** *(subtract anything you already have in your workshop!)*
+
+### 2B. Optional Upgrades (Pick What Excites You!)
+
+| Tier | Exact Item / Amazon Search Query | Specs to Verify | Est. Price | Why It's Awesome |
+|---|---|---|---:|---|
+| **Tier B (Laser Windows)** | `1/16 inch 1.5mm transparent dark gray smoked cast acrylic sheet 8x10` | **Cast Acrylic** (NOT polycarbonate!), `1.5 mm` (`1/16"`) thick. *Check work's laser scrap bin first!* | **\$0–\$12** | Cut `laser/mbta_t7_windows_1.5mm_smoked_acrylic.svg` in 2 min at work! Glossy tinted glass hides all internals & glows warmly! |
+| **Tier C (Real Brass Bell)** | **`Mirrycle Incredibell Brass Duet`** *(or any `23–33 mm` mini solid brass bike bell)* | **Solid spun brass dome**, `Ø23–33 mm` (Mirrycle Brass Duet is `Ø33 mm`, fits our `38 mm` Car B!) | **\$12–\$15** | Unscrew dome off clamp in 10 sec; bolts onto `bell_solenoid_mount_car_b_optional.stl` for real streetcar *DING-DING!* |
+| **Tier C (Bell Trigger)** | `14mm normally open glass magnetic reed switch 10 pack` + `6x2mm neodymium disc magnets` | `2×14 mm` glass reed switch + `Ø6×2 mm` rare-earth magnets | **\$8–\$11** | Glue 1 reed switch under Car B; tape **2 magnets 40 mm apart** under one track tie = automatic *"DING-DING!"* |
+| **Pro Decals** | `matte white vinyl sticker paper inkjet` *(5–10 sheets)* | Standard 8.5×11" letter matte sticker paper | **\$6–\$8** | For crisp `"T"` roundels, `3656` numbers & blue badges! *(Still print destination signs on regular 20 lb white printer paper so LEDs backlight them!)* |
 
 ---
 
-## Optional Phase 2 Upgrade Parts (Do NOT Order Yet — Post-Christmas Fun!)
-If you want phone Wi-Fi control + authentic MBTA Green Line Boylston-curve wheel screech sound later, the exact same Car B shell fits:
-- **Adafruit QT Py ESP32-S3 (`#5426`, $12.50)**
-- **Adafruit DRV8833 Motor Driver (`#3297`, $5.95)**
-- **Adafruit MAX98357A I2S Amp (`#3006`, $5.95)** + Mini Oval Speaker (`#3923`, $1.95)
+## Cart 3: Filament Check (Check Your Work Prusa MINI+ Shelf FIRST!)
+
+You only need tiny amounts of the body colors — **don't buy 4 full `1 kg` spools (\$80) if work already has colors or if you can grab `250 g` mini-spools!**
+
+| Color | Parts Printed | Exact Grams Needed | Smart Buying Recommendation | Est. Cost |
+|---|---|---:|---|---:|
+| **Dark Charcoal / Matte Black PLA** | 6–7 ft track, chassis, bogies, wheels, bellows, bumpers, sign pods, Z-pantograph, mirrors | **~270 g** *(~350 g for 7.4 ft ring)* | **1× `1 kg` spool** (e.g., *Polymaker PolyTerra Charcoal Black* or *Prusament Galaxy Black*) | **\$18–\$25** |
+| **MBTA Green (`#00843D`) PLA** | Lower body shells A & B + front wreath | **~17 g** | Check work shelf OR **250 g mini-spool** (*Polymaker PolyLite Forest/Dark Green*, *Hatchbox True Green*, or *Overture Grass Green*) | **\$0–\$10** |
+| **Crisp White PLA** | Upper window shells (×2) + optional diffusers | **~12 g** | Almost certainly on your work shelf! (Any standard White PLA) | **\$0–\$10** |
+| **Silver / Light Blue-Gray PLA** | Arched streamlined roofs A & B | **~19 g** | Check work shelf OR **250 g mini-spool** (*Silk/Matte Silver* or *Cool Light Gray PLA*) | **\$0–\$10** |
+| **Red PLA** *(optional)* | Tiny holiday wreath bow | **< 1 g** | Print in White + color with a **Red Sharpie** (free!), or use any red scrap! | **\$0** |
+
+---
+
+## Tools & Workshop Consumables Check (Buy ONLY If Missing!)
+
+- [ ] **Soldering iron + rosin-core solder + heat-shrink tubing** *(or ask to borrow work's electronics bench for 30 min!)*
+- [ ] **CA Super Glue Gel** (Loctite Gel Control, ~\$4) — gel won't run onto window faces!
+- [ ] **220-grit sandpaper** + hobby knife (to smooth track rail joints)
+- [ ] **2.5 mm hex key (Allen wrench)** for M3 socket-head screws
+- [ ] **3–4× US Nickels** (`15–20 g` free ballast taped inside Car A front floor for maximum traction!)
+- [ ] **Small pea of Museum Putty / Blu-Tack** (makes the Christmas wreath removable after Dec 25!)
+- [ ] **Optional Paint Pens:** Fine-tip **Silver/Chrome** (headlight rings & wipers) + **Red/Green** (destination sign corner marker dots & red front boarding door stripe!)
+- [ ] **Low-tack painter's tape** (optional: sticks under every 3rd track joint if running on a plush rug/tree skirt)

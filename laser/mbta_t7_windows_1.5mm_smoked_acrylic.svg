@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="150.0mm" height="118.0mm" viewBox="0 0 150.0 118.0">
+  <!-- MBTA Type 7 (#3656) 1:64 Laser-Cut Glazing & Cab Bulkheads (1:1 mm) -->
+  <!-- RED = CUT THROUGH (1.5mm / 1/16" Smoked Gray Cast Acrylic) | BLUE = LABEL/IGNORE -->
+  <g id="labels_etch" fill="none" stroke="#0000FF" stroke-width="0.1">
+    <rect x="0.5" y="0.5" width="149.0" height="117.0" stroke-dasharray="2,2"/>
+    <text x="5" y="4.2" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.6">MBTA TYPE 7 (#3656) 1:64 WINDOWS — 1.5mm (1/16") SMOKED ACRYLIC — SCALE 1:1 mm (RED = CUT)</text>
+    <line x1="112" y1="74" x2="142" y2="74" stroke="#0000FF" stroke-width="0.3"/>
+    <text x="112" y="78" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.2">30.0 mm CHECK BAR</text>
+    <text x="6.5" y="13.1" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">SIDE GLAZING 1 (CAR A -Y) (130.0x12.6mm)</text>
+    <text x="6.5" y="29.1" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">SIDE GLAZING 2 (CAR A +Y) (130.0x12.6mm)</text>
+    <text x="6.5" y="45.1" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">SIDE GLAZING 3 (CAR B -Y) (130.0x12.6mm)</text>
+    <text x="6.5" y="61.1" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">SIDE GLAZING 4 (CAR B +Y) (130.0x12.6mm)</text>
+    <text x="6.5" y="79.3" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">FRONT WINDSHIELD A (34.4x13.0mm)</text>
+    <text x="45.5" y="79.3" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">FRONT WINDSHIELD B (34.4x13.0mm)</text>
+    <text x="85.5" y="74.3" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">SIGN LENS A (20.2x3.0mm)</text>
+    <text x="85.5" y="81.3" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="2.0">SIGN LENS B (20.2x3.0mm)</text>
+    <text x="6.5" y="104.0" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="1.8">CAB BULKHEAD A (HIDES TT MOTOR)</text>
+    <text x="46.5" y="104.0" fill="#0000FF" stroke="none" font-family="DejaVu Sans, Arial" font-size="1.8">CAB BULKHEAD B (REAR CAB)</text>
+  </g>
+  <g id="cut_lines" fill="none" stroke="#FF0000" stroke-width="0.1">
+    <rect x="5.00" y="6.00" width="130.00" height="12.60" rx="0.4" ry="0.4"/>
+    <rect x="5.00" y="22.00" width="130.00" height="12.60" rx="0.4" ry="0.4"/>
+    <rect x="5.00" y="38.00" width="130.00" height="12.60" rx="0.4" ry="0.4"/>
+    <rect x="5.00" y="54.00" width="130.00" height="12.60" rx="0.4" ry="0.4"/>
+    <rect x="5.00" y="72.00" width="34.40" height="13.00" rx="0.4" ry="0.4"/>
+    <rect x="44.00" y="72.00" width="34.40" height="13.00" rx="0.4" ry="0.4"/>
+    <rect x="84.00" y="72.00" width="20.20" height="3.00" rx="0.4" ry="0.4"/>
+    <rect x="84.00" y="79.00" width="20.20" height="3.00" rx="0.4" ry="0.4"/>
+    <polygon points="5.00,90.00 18.50,90.00 18.50,95.00 26.50,95.00 26.50,90.00 40.00,90.00 40.00,113.00 5.00,113.00"/>
+    <polygon points="45.00,90.00 58.50,90.00 58.50,95.00 66.50,95.00 66.50,90.00 80.00,90.00 80.00,113.00 45.00,113.00"/>
+  </g>
+</svg>

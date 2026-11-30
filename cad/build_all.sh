@@ -38,6 +38,7 @@ export_stl "chassis_and_bogies.scad" "bogie_trailing"       "$STL/drivetrain_and
 export_stl "chassis_and_bogies.scad" "chassis_car_a"        "$STL/drivetrain_and_chassis/chassis_car_a.stl"
 export_stl "chassis_and_bogies.scad" "chassis_car_b"        "$STL/drivetrain_and_chassis/chassis_car_b.stl"
 export_stl "chassis_and_bogies.scad" "pwm_shelf_car_b"      "$STL/drivetrain_and_chassis/pwm_shelf_car_b.stl"
+export_stl "chassis_and_bogies.scad" "bell_solenoid_mount"  "$STL/drivetrain_and_chassis/bell_solenoid_mount_car_b_optional.stl"
 
 echo "=== 3. Type 7 #3656 — MBTA Green PLA Parts ==="
 export_stl "train_body.scad" "body_green_car_a"             "$STL/body_green/body_green_car_a.stl"

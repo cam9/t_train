@@ -446,6 +446,58 @@ module articulation_bellows_printable() {
     translate([0, 0, -(z_deck_top + 0.8)]) articulation_bellows();
 }
 
+// =============================================================================
+// 7. OPTIONAL DROP-IN REAL BELL + MICRO-SOLENOID CRADLE (Car B Rear Bay!)
+//    Fits cleanly between PWM shelf (X=-71) & USB-C charger (X=-129) over rear bogie!
+//    Holds Adafruit #2776 5V Mini Solenoid (20x12x11mm) + Ø23–33mm spun brass bell dome!
+// =============================================================================
+module bell_solenoid_mount_car_b() {
+    // Printed flat on Z=0! Drops onto Car B's side stiffening rails at X = -86..-125mm!
+    base_l = 38.0;
+    base_w = car_inner_w - 2 * tol_snap - 0.4; // 37.1mm
+    difference() {
+        union() {
+            // Slotted acoustic soundboard deck (sits at Z = 17.5mm above rear bogie pivot screw!)
+            cube([base_l, base_w, 2.2], center=true);
+            // Side support legs resting cleanly on Car B floor inside stiffening rails
+            for (sy = [-1, 1]) {
+                translate([0, sy * (base_w/2 - 1.5), -2.6])
+                    cube([base_l, 3.0, 4.0], center=true);
+            }
+            // Adafruit #2776 Mini Solenoid Cradle (20.6 x 12.4 mm body pocket aimed at bell rim!)
+            translate([-8.5, 0, 5.5])
+                difference() {
+                    cube([23.0, 15.6, 10.0], center=true);
+                    translate([0, 0, 1.2]) cube([20.6, 12.6, 10.5], center=true);
+                    // Open plunger exit window facing +X toward the brass bell rim
+                    translate([10.5, 0, 1.5]) cube([5.0, 8.0, 8.0], center=true);
+                    // Open rear wire pass-through slot
+                    translate([-10.5, 0, 2.0]) cube([5.0, 8.0, 7.0], center=true);
+                }
+            // Elevated M3 Center Standoff Post for Ø23-33mm Spun Brass Bike-Bell Dome
+            // Positioned so bell rim sits ~1.5mm in front of solenoid plunger tip!
+            translate([12.5, 0, 6.0])
+                cylinder(d=7.0, h=11.0, center=true);
+        }
+        // M3 through-hole in bell standoff (bolt brass bell dome upright/inverted with M3 screw!)
+        translate([12.5, 0, 5.0])
+            cylinder(d=3.2, h=20.0, center=true);
+        // Acoustic sound vent slots so brass chime rings loudly out through Car B!
+        for (vy = [-11.5, 11.5]) {
+            translate([0, vy, 0])
+                cube([24.0, 4.2, 6.0], center=true);
+        }
+        // Zip-tie retention slots under solenoid cradle
+        for (sx = [-13.0, -4.0]) {
+            translate([sx, 0, 0]) cube([2.4, 17.5, 6.0], center=true);
+        }
+    }
+}
+
+module bell_solenoid_mount_printable() {
+    translate([0, 0, 4.6]) bell_solenoid_mount_car_b();
+}
+
 // --- CLI Export Selector ---
 part = "none";
 if (part == "drive_wheel")           drive_wheel();
@@ -458,3 +510,4 @@ if (part == "chassis_car_a")         chassis_car_a_printable();
 if (part == "chassis_car_b")         chassis_car_b_printable();
 if (part == "pwm_shelf_car_b")       pwm_shelf_printable();
 if (part == "articulation_bellows")  articulation_bellows_printable();
+if (part == "bell_solenoid_mount")   bell_solenoid_mount_printable();

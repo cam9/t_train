@@ -1,6 +1,6 @@
 # 04 — 3D Print Plan: MBTA Type 7 (#3656) (Prusa MINI+ Single-Extruder)
 
-All **29 STL files** in [`stl/`](../stl/) have been automatically verified via `scripts/verify_stls.py` to be **100% manifold/watertight** and fit comfortably within the **Prusa MINI+ build volume (`180 × 180 × 180 mm`)**.
+All **30 STL files** in [`stl/`](../stl/) have been automatically verified via `scripts/verify_stls.py` to be **100% manifold/watertight** and fit comfortably within the **Prusa MINI+ build volume (`180 × 180 × 180 mm`)**.
 
 ![Exploded #3656 Multi-Color Click-Together Kit](../renders/04_train_exploded_multicolor.png)
 
@@ -69,3 +69,14 @@ We split the photorealistic **MBTA Kinki Sharyo Type 7 (`#3656`)** along its exa
 | **Plate C2** *(White Window Shells)* | **Crisp White** | `body_white/body_white_upper_x2.stl` (**×2**)<br>`body_white/window_diffuser_strip_x4.stl` (**×4**) | ~12 g | ~1h 35m | Print upright (`3 mm` outer brim). Identical STL rotated 180° gives photo-exact `#3656` asymmetric doors on BOTH sides! |
 | **Plate C3** *(Arched Silver Roofs)* | **Silver / Light Blue-Gray** | `body_silver_roof/roof_silver_car_a.stl` (×1)<br>`body_silver_roof/roof_silver_car_b.stl` (×1) | ~19 g | ~2h 05m | Turn on **Variable Layer Height** in PrusaSlicer for a butter-smooth curved `#3656` roof crown & spoked HVAC fans! |
 | **Plate C4** *(Holiday Bow)* | **Red** *(or White + Red Sharpie)* | `holiday_accessories/christmas_wreath_bow_red.stl` (×1) | < 1 g | ~4m | Tiny 4-minute festive pop! |
+| **Plate B1** *(Optional Tier C Bell)* | **Dark Charcoal** | `drivetrain_and_chassis/bell_solenoid_mount_car_b_optional.stl` (×1) | ~5 g | ~30m | Optional drop-in cradle for Adafruit `#2776` solenoid + spun brass bike-bell dome inside Car B's rear bay! |
+
+---
+
+### Phase E: Optional 2-Minute Work Laser Cutter Job (Tier B / Tier C — Smoked Acrylic Windows!)
+
+Drop [`laser/mbta_t7_windows_1.5mm_smoked_acrylic.svg`](../laser/mbta_t7_windows_1.5mm_smoked_acrylic.svg) *(or `.dxf`)* straight into LightBurn, Glowforge, or Epilog on a **`6" × 5"` (`150 × 118 mm`) scrap of `1/16"` (`1.5 mm`) Dark Smoked Gray Cast Acrylic**:
+
+- **RED lines (`#FF0000`):** Vector cut-through (`4×` side window strips, `2×` front raked windshields, `2×` sign lenses, `2×` cab bulkhead shields).
+- **BLUE text (`#0000FF`):** Ignore or light-score labels (includes a `30.0 mm` scale-check bar!).
+- **Tip:** Cut the `2×` **Cab Bulkhead Shields** out of **opaque black acrylic or black cardstock** if you want the front windshield 100% opaque to the yellow TT motor behind it!
