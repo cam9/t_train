@@ -141,8 +141,8 @@ xvfb-run -a openscad -q --imgsize=1920,700 --colorscheme=Tomorrow \
     --camera=487,0,62,86,0,5,1240 -D 'view_mode="diorama"' \
     -o "$RENDERS/15_longfellow_bridge_side_elevation.png" "$CAD/red_line_preview.scad"
 
-xvfb-run -a openscad -q --imgsize=1600,1040 --colorscheme=Tomorrow \
-    --camera=540,-20,76,76,0,26,450 -D 'view_mode="pylon_closeup"' \
+xvfb-run -a openscad -q --imgsize=1600,1150 --colorscheme=Tomorrow \
+    --camera=582,-36,74,56,0,8,450 -D 'view_mode="pylon_closeup"' \
     -o "$RENDERS/16_longfellow_pylon_closeup.png" "$CAD/red_line_preview.scad"
 
 echo "=== Build Complete! ==="

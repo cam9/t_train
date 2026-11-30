@@ -142,7 +142,7 @@ module longfellow_diorama() {
         for (xp = [x_pier1, x_pier2]) {
             translate([xp, 0, 0]) longfellow_bridge_pier();
             for (sy = [-1, 1]) {
-                translate([xp + lf_pier_l/2, sy * 54.0, lf_deck_z + lf_deck_t])
+                translate([xp + lf_pier_l/2, sy * 52.0, lf_deck_z + lf_deck_t])
                     longfellow_salt_pepper_tower();
             }
         }

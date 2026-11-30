@@ -16,7 +16,7 @@ You already have **Green PLA** at work, and a coworker is sharing **Matte White*
 | **MBTA Green** | `10.8 g` *(+`15.6 g` if green Fenway deck)* | `0 g` | `10.8–26.4 g` | **`~15–30 g`** | **ALREADY HAVE** (Office Green spool!) |
 | **Matte White** | `7.2–9.2 g` | `2.4 g` | `9.6–11.6 g` | **`~15 g`** | **COVERED** (Coworker sharing!) |
 | **Matte Black** | `118.2 g` | `334.6 g` | `452.8 g` | **`~520 g`** | **CHECK COWORKER SPOOL!** Needs ~½ spool (`≥ 550 g`); if low, **pool 1× `1 kg` Matte Black (~\$17)**! |
-| **Marble / Stone Gray** | `146.9–162.5 g` | `223.2 g` | `370.1–385.7 g` | **`~445 g`** | **BUY 1× `1 kg` Marble PLA (~\$20)** — prints ALL granite landmarks + leaves `~555 g` for coworkers! |
+| **Marble / Stone Gray** | `146.9–162.5 g` | `205.2 g` | `352.1–367.7 g` | **`~425 g`** | **BUY 1× `1 kg` Marble PLA (~\$20)** — prints ALL granite landmarks + leaves `~575 g` for coworkers! |
 | **Silver / Silk Silver** *(or Light Gray)* | `24.3 g` | `21.2 g` | `45.5 g` | **`~55 g`** | **BUY 1× `250 g` mini-spool (~\$10)** *(or skip & print in Light Gray/Marble to save a spool!)* |
 | **MBTA Red (`#DA291C`)** | `<0.1 g` | `5.2 g` | `5.3 g` | **`~10 g`** | **BUY 1× `250 g` mini-spool (~\$10)** — barely 5g per car (prints ~40 Red Line cars!) |
 
@@ -99,11 +99,11 @@ You already have **Green PLA** at work, and a coworker is sharing **Matte White*
 | `red_line_train/red_line_lower_silver_x2.stl` | 2 | `3.9 g` | `7.8 g` | Fluted stainless-steel lower skirt (2 halves) |
 | `red_line_train/red_line_roof_silver_x2.stl` | 2 | `6.7 g` | `13.4 g` | Arched stainless roof + HVAC fairing (2 halves) |
 
-### C. Marble / Granite Stone PLA (Pooled) — `223.2 g`
+### C. Marble / Granite Stone PLA (Pooled) — `205.2 g`
 | STL File (`stl/...`) | Qty | Grams Each | Subtotal | Notes |
 | :--- | :---: | ---: | ---: | :--- |
-| `longfellow_bridge/longfellow_bridge_pier_x2.stl` | 2 | `39.2 g` | `78.4 g` | Monumental faceted granite cutwater piers (`66 × 175 mm`) w/ Viking prows, City Seal medallions & HO slots |
-| `longfellow_bridge/longfellow_salt_pepper_tower_x4.stl` | 4 | `36.2 g` | `144.8 g` | **ALL 4 surveyed `1:87` HO 8-sided Salt-and-Pepper pylons (`50 mm` outset base × `131 mm` tall)!** |
+| `longfellow_bridge/longfellow_bridge_pier_x2.stl` | 2 | `36.6 g` | `73.2 g` | Pointed `90°` V-prow granite piers (`66 × 174 mm`) w/ perimeter parapet terrace, apex Viking prows & City Seal |
+| `longfellow_bridge/longfellow_salt_pepper_tower_x4.stl` | 4 | `33.0 g` | `132.0 g` | **ALL 4 authentic regular 8-sided Salt-and-Pepper pylons (`48 × 54 × 128 mm`, doorway hoods, diagonal lamps, circular oculus medallions)!** |
 | *(Optional — only if skipping ramps)* `longfellow_end_abutment_optional_x2.stl` | 2 | `13.9 g` | `27.8 g` | Optional flat end abutments for compact shelf mode |
 
 ### D. Matte Black PLA (Coworker Sharing / Pooled) — `334.6 g`
@@ -130,5 +130,5 @@ You already have **Green PLA** at work, and a coworker is sharing **Matte White*
 ## 4. Printing Multiples for Coworkers? (Quick Scaling Formula)
 - **Each extra Green Line `#3656` train (car only):** `10.8 g` Green + `5.8 g` White + `11.4 g` Silver + `37.4 g` Black = **`~65 g` total** (~`\$1.30` of filament!)
 - **Each extra Red Line `#1900` subway car (car only):** `5.2 g` Red + `21.2 g` Silver + `32.3 g` Black + `2.4 g` White = **`~61 g` total** (~`\$1.25` of filament!)
-- **Each full `38.35"` `v4.0` 4-Pylon Longfellow Bridge + Both Ramps:** `223.2 g` Marble + `302.3 g` Black = **`~526 g` total** (~`\$10.50` of filament!)
+- **Each full `38.35"` `v5.0` 4-Pylon Longfellow Bridge + Both Ramps:** `205.2 g` Marble + `302.3 g` Black = **`~508 g` total** (~`\$10.15` of filament!)
 - **Each `38.2"` Reservoir ↔ Fenway D-Branch Diorama + Track:** `77.5 g` Black (track) + `146.9 g` Marble + `12.9 g` Silver + `15.6 g` Green/Marble (deck) + `3.3 g` Black (gantry) + `1.4 g` White = **`~258 g` total** (~`\$5.15` of filament!)
