@@ -25,12 +25,13 @@ rl_z_red_top = 20.0;
 rl_z_win_top = 32.8;
 rl_bogie_x   = 66.0;
 
-lf_deck_z    = 36.0;
-lf_deck_t    = 4.6;
-lf_track_z   = 37.8;
+lf_deck_z    = 20.4;
+lf_deck_t    = 5.8;
+lf_track_z   = 22.0;
 lf_w         = 78.0;
 lf_span_l    = 162.0;
 lf_pier_l    = 46.0;
+lf_ramp_half = 170.0;
 
 view_mode = "diorama"; // "assembled" | "exploded" | "diorama"
 
@@ -108,45 +109,55 @@ module red_line_full_car(explode=0, show_track=true) {
 }
 
 // =============================================================================
-// FULL LONGFELLOW ("SALT-AND-PEPPER") BRIDGE + RED LINE #1900 DIORAMA!
+// FULL 4-PYLON LONGFELLOW BRIDGE + SMOOTH APPROACH RAMPS + RED LINE #1900!
+// Total Length: 934 mm (36.8"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
 // =============================================================================
 module longfellow_diorama() {
-    // Left Abutment + Arch Span 1 + Center Granite Cutwater Pier + 2 Salt-and-Pepper Towers + Arch Span 2 + Right Abutment
-    x_span1 = 28.0;
-    x_pier  = x_span1 + lf_span_l;        // 190.0
-    x_span2 = x_pier + lf_pier_l;         // 236.0
-    x_abut2 = x_span2 + lf_span_l;        // 398.0
+    x_ru_lo = 0.0;                                // 0
+    x_ru_hi = x_ru_lo + lf_ramp_half;             // 170
+    x_pier1 = x_ru_hi + lf_ramp_half;             // 340
+    x_span  = x_pier1 + lf_pier_l;                // 386
+    x_pier2 = x_span  + lf_span_l;                // 548
+    x_rd_hi = x_pier2 + lf_pier_l;                // 594
+    x_rd_lo = x_rd_hi + lf_ramp_half;             // 764
+    x_end   = x_rd_lo + lf_ramp_half;             // 934 mm (36.8"!)
 
-    // Granite End Abutments & Center River Pier
-    color(col_stone) {
-        longfellow_end_abutment();
-        translate([x_pier, 0, 0]) longfellow_bridge_pier();
-        translate([x_abut2, 0, 0]) longfellow_end_abutment();
-        // Iconic Paired Granite "Salt-and-Pepper Shaker" Towers flanking the Red Line tracks!
-        for (sy = [-1, 1]) {
-            translate([x_pier + lf_pier_l/2, sy * (lf_w/2 + 8.5), lf_deck_z + lf_deck_t])
-                longfellow_salt_pepper_tower();
-        }
-    }
-
-    // Two Graceful Ribbed Steel Arch Spans with Built-In Center HO Track Slots!
-    color(col_iron) {
-        translate([x_span1, 0, 0]) longfellow_bridge_span();
-        translate([x_span2, 0, 0]) longfellow_bridge_span();
-    }
-
-    // Ornate Cast-Iron Balustrade Railings along both roadway flanks
+    // Optional flat tabletop Z=0 HO track connectors on both ends (showing seamless snap-in!)
     color(col_black) {
-        for (xs = [x_span1, x_span2]) {
+        translate([-straight_len, 0, 0]) track_straight(straight_len);
+        translate([x_end, 0, 0])         track_straight(straight_len);
+    }
+
+    // Left & Right 2-Piece Graded Approach Ramps + Center Ribbed Steel Arch Span (Dark Cast Iron!)
+    color(col_iron) {
+        translate([x_ru_lo, 0, 0]) longfellow_ramp_up_lower();
+        translate([x_ru_hi, 0, 0]) longfellow_ramp_up_upper();
+        translate([x_span,  0, 0]) longfellow_bridge_span();
+        translate([x_rd_hi, 0, 0]) longfellow_ramp_down_upper();
+        translate([x_rd_lo, 0, 0]) longfellow_ramp_down_lower();
+    }
+
+    // 2 Granite Cutwater Piers + ALL 4 Iconic "Salt-and-Pepper Shaker" Pylons!
+    color(col_stone) {
+        for (xp = [x_pier1, x_pier2]) {
+            translate([xp, 0, 0]) longfellow_bridge_pier();
             for (sy = [-1, 1]) {
-                translate([xs + 4.0, sy > 0 ? lf_w/2 - 2.0 : -lf_w/2 + 1.2, lf_deck_z + lf_deck_t - 0.6])
-                    rotate([90, 0, 0]) longfellow_bridge_railing();
+                translate([xp + lf_pier_l/2, sy * (lf_w/2 + 8.5), lf_deck_z + lf_deck_t])
+                    longfellow_salt_pepper_tower();
             }
         }
     }
 
-    // MBTA Red Line #1900 Gliding Right Through the Salt-and-Pepper Towers on the Built-In HO Rails!
-    translate([x_pier + lf_pier_l/2, 0, lf_track_z + rail_top_z])
+    // Ornate Cast-Iron Balustrade Railings along both sides of the Center Arch Span
+    color(col_black) {
+        for (sy = [-1, 1]) {
+            translate([x_span + 4.0, sy > 0 ? lf_w/2 - 2.0 : -lf_w/2 + 1.2, lf_deck_z + lf_deck_t - 0.6])
+                rotate([90, 0, 0]) longfellow_bridge_railing();
+        }
+    }
+
+    // MBTA Red Line #1900 Gliding Right Across the Center Arch Between All 4 Pylons!
+    translate([x_span + lf_span_l/2, 0, lf_track_z + rail_top_z])
         red_line_full_car(explode=0, show_track=false);
 }
 

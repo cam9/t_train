@@ -11,15 +11,15 @@ A motorized, illuminated, **auto-reversing `1:87` HO-scale ("Hot Wheels width": 
   - **Longwood Stop:** Fenway-style curved cantilevered canopy + MBTA `"T"` lollipop sign (optional `3.2 s` passenger pause!).
   - **Romanticized Fenway / Park Drive Granite-and-Iron Overpass Bridge + Overhead Steel Catenary Gantry + Fenway Station.**
 - **100% Hidden Below-Window Electronics + Drag-and-Drop Firmware:** Powered by a tiny metal **`GW1812-N20` double-shaft worm gearmotor** (self-braking, only `10.2 mm` tall — invisible through the laser-cut smoked acrylic windows!), **`Adafruit #3898` slim `400 mAh` LiPo**, and **`Adafruit QT Py SAMD21 (#4600)` + `Charger BFF (#5397)` + `DRV8833 (#3297)`** running zero-IDE CircuitPython [`firmware/green_line_shuttle/code.py`](firmware/green_line_shuttle/code.py) — automatic soft-start, gentle station braking, directional headlight/taillight flipping, and optional onboard **real solenoid brass *"DING-DING!"* bell**!
-- **50/50 Verified Watertight STLs:** Every part passes `scripts/verify_stls.py` (`Failures: 0`) and fits the Prusa MINI+ with zero supports!
+- **54/54 Verified Watertight STLs:** Every part passes `scripts/verify_stls.py` (`Failures: 0`) and fits the Prusa MINI+ with zero supports!
 
 ![1:87 HO Decorated #3656 CAD Render](renders/08_train_decorated_cad.png)
 
-## Companion Kit: MBTA Red Line `#1900` + Longfellow ("Salt-and-Pepper") Bridge
+## Companion Kit: MBTA Red Line `#1900` + 4-Pylon Longfellow Bridge w/ Ramps
 - **100% Track-Compatible `1:87` HO Heavy-Rail Subway Car (`8.5"` long):** 4-color click-together stainless silver, bold MBTA Red stripe, matte black 3-door window band, and white diffusers — rolls static OR drops onto the exact same `GW1812-N20` + `QT Py` auto-shuttle!
-- **Modular `16.8"` Longfellow Bridge with Built-In Recessed `16.5 mm` HO Track Slots:** Graceful dark-iron ribbed arches, pointed granite river cutwater pier, paired **"Salt-and-Pepper Shaker"** towers, cast-iron balustrade railings, and snap-fit HO track dovetails straight to `track_straight_135mm`!
+- **Full `36.8"` 4-Pylon Longfellow Bridge with Built-In HO Track Slots & Smooth Graded Approach Ramps:** **ALL 4 iconic granite "Salt-and-Pepper Shaker" pylons** on twin pointed cutwater piers, central ribbed steel arch span, cast-iron balustrade railings, and smooth 2-piece arched approach ramps descending cleanly to `Z = 0` tabletop HO track on both ends!
 
-![MBTA Red Line #1900 Crossing the Longfellow Salt-and-Pepper Bridge](renders/14_longfellow_bridge_red_line_diorama.png)
+![MBTA Red Line #1900 Crossing the 4-Pylon Longfellow Salt-and-Pepper Bridge](renders/14_longfellow_bridge_red_line_diorama.png)
 
 ---
 

@@ -85,12 +85,16 @@ export_stl "red_line_train.scad" "red_line_chassis_a"      "$STL/red_line_train/
 export_stl "red_line_train.scad" "red_line_chassis_b"      "$STL/red_line_train/red_line_chassis_b.stl"
 export_stl "red_line_train.scad" "red_line_diffuser_white" "$STL/red_line_train/red_line_diffuser_white_x4.stl"
 
-echo "=== 10. Iconic Boston Longfellow ('Salt-and-Pepper') Bridge w/ Built-In HO Track Slots! ==="
-export_stl "longfellow_bridge.scad" "longfellow_span"      "$STL/longfellow_bridge/longfellow_bridge_span_x2.stl"
-export_stl "longfellow_bridge.scad" "longfellow_pier"      "$STL/longfellow_bridge/longfellow_bridge_pier.stl"
-export_stl "longfellow_bridge.scad" "longfellow_tower"     "$STL/longfellow_bridge/longfellow_salt_pepper_tower_x2.stl"
-export_stl "longfellow_bridge.scad" "longfellow_railing"   "$STL/longfellow_bridge/longfellow_bridge_railing_x4.stl"
-export_stl "longfellow_bridge.scad" "longfellow_abutment"  "$STL/longfellow_bridge/longfellow_end_abutment_x2.stl"
+echo "=== 10. Iconic Boston Longfellow ('Salt-and-Pepper') Bridge v2.0 (ALL 4 Pylons + Ramps!) ==="
+export_stl "longfellow_bridge.scad" "longfellow_span"            "$STL/longfellow_bridge/longfellow_bridge_span.stl"
+export_stl "longfellow_bridge.scad" "longfellow_pier"            "$STL/longfellow_bridge/longfellow_bridge_pier_x2.stl"
+export_stl "longfellow_bridge.scad" "longfellow_tower"           "$STL/longfellow_bridge/longfellow_salt_pepper_tower_x4.stl"
+export_stl "longfellow_bridge.scad" "longfellow_railing"         "$STL/longfellow_bridge/longfellow_bridge_railing_x2.stl"
+export_stl "longfellow_bridge.scad" "longfellow_ramp_up_lower"   "$STL/longfellow_bridge/longfellow_ramp_up_lower.stl"
+export_stl "longfellow_bridge.scad" "longfellow_ramp_up_upper"   "$STL/longfellow_bridge/longfellow_ramp_up_upper.stl"
+export_stl "longfellow_bridge.scad" "longfellow_ramp_down_upper" "$STL/longfellow_bridge/longfellow_ramp_down_upper.stl"
+export_stl "longfellow_bridge.scad" "longfellow_ramp_down_lower" "$STL/longfellow_bridge/longfellow_ramp_down_lower.stl"
+export_stl "longfellow_bridge.scad" "longfellow_abutment"        "$STL/longfellow_bridge/longfellow_end_abutment_optional_x2.stl"
 
 echo "=== Rendering v4.0 1:87 HO Visual Inspection Previews ==="
 xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
@@ -129,8 +133,12 @@ xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
     --camera=8,0,34,64,0,36,410 -D 'view_mode="exploded"' \
     -o "$RENDERS/13_red_line_exploded_multicolor.png" "$CAD/red_line_preview.scad"
 
-xvfb-run -a openscad -q --imgsize=1800,900 --colorscheme=Tomorrow \
-    --camera=213,0,54,66,0,26,680 -D 'view_mode="diorama"' \
+xvfb-run -a openscad -q --imgsize=1920,860 --colorscheme=Tomorrow \
+    --camera=467,0,46,68,0,20,1260 -D 'view_mode="diorama"' \
     -o "$RENDERS/14_longfellow_bridge_red_line_diorama.png" "$CAD/red_line_preview.scad"
+
+xvfb-run -a openscad -q --imgsize=1920,660 --colorscheme=Tomorrow \
+    --camera=467,0,42,86,0,4,1220 -D 'view_mode="diorama"' \
+    -o "$RENDERS/15_longfellow_bridge_side_elevation.png" "$CAD/red_line_preview.scad"
 
 echo "=== Build Complete! ==="
