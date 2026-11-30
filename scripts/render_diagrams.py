@@ -1,186 +1,212 @@
 #!/usr/bin/env python3
 """
-Generates high-resolution technical diagrams for the MBTA Green Line 1:64 project:
-  1. renders/06_track_layout_blueprints.png  (6.1ft Oval, 7.0ft Oval, 7.4ft Tree Ring + Prusa MINI bed fit)
-  2. renders/07_wiring_schematic.png         (Complete visual electrical wiring schematic)
+Generates v4.0 1:87 HO Technical Blueprints:
+  1. renders/06_track_layout_blueprints.png — Exact 38.2" Reservoir Tunnel <-> Longwood <-> Fenway Bridge
+     Credenza Track Plan with Hidden Underside Magnet Locations & Clearances!
+  2. renders/07_wiring_schematic.png — Complete QT Py SAMD21 + Charger BFF + DRV8833 + GW1812-N20
+     Auto-Reversing Shuttle + Directional LEDs + Optional Real Brass Solenoid Bell Schematic!
 """
 import os
-import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
+from matplotlib.patches import FancyBboxPatch, Rectangle, Circle
+import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RENDERS = os.path.join(ROOT, "renders")
+os.makedirs(RENDERS, exist_ok=True)
 
-MBTA_GREEN = "#00843D"
-DARK_GRAY  = "#2B2F33"
-LIGHT_BG   = "#F7F8FA"
 
-def draw_oval(ax, R, n_straights_per_side, title, subtitle, color=MBTA_GREEN):
-    # Draw centerline + inner/outer rails (gauge 22.4mm -> ±12.4mm)
-    L = n_straights_per_side * 140.0
-    theta_r = np.linspace(-np.pi/2, np.pi/2, 120)
-    theta_l = np.linspace(np.pi/2, 3*np.pi/2, 120)
-
-    for dr, lw, col in [(-19, 0.8, "#B0B7BF"), (19, 0.8, "#B0B7BF"),
-                        (-12.4, 2.0, DARK_GRAY), (12.4, 2.0, DARK_GRAY)]:
-        r = R + dr
-        xs = np.concatenate([L/2 + r*np.cos(theta_r), -L/2 + r*np.cos(theta_l), [L/2 + r*np.cos(-np.pi/2)]])
-        ys = np.concatenate([r*np.sin(theta_r), r*np.sin(theta_l), [r*np.sin(-np.pi/2)]])
-        ax.plot(xs, ys, color=col, linewidth=lw)
-
-    # Mark segment joints!
-    n_arc = 6 if R == 250 else 8
-    for i in range(n_arc + 1):
-        a = -np.pi/2 + i * np.pi / n_arc
-        ax.plot([L/2 + (R-22)*np.cos(a), L/2 + (R+22)*np.cos(a)],
-                [(R-22)*np.sin(a), (R+22)*np.sin(a)], color=color, lw=1.2, alpha=0.8)
-        a2 = np.pi/2 + i * np.pi / n_arc
-        ax.plot([-L/2 + (R-22)*np.cos(a2), -L/2 + (R+22)*np.cos(a2)],
-                [(R-22)*np.sin(a2), (R+22)*np.sin(a2)], color=color, lw=1.2, alpha=0.8)
-    for j in range(1, n_straights_per_side):
-        xj = -L/2 + j * 140.0
-        for sgn in [-1, 1]:
-            ax.plot([xj, xj], [sgn*(R-22), sgn*(R+22)], color=color, lw=1.2, alpha=0.8)
-
-    # Outer dimension callouts
-    outer_w_mm = L + 2 * (R + 19)
-    outer_h_mm = 2 * (R + 19)
-    outer_w_in = outer_w_mm / 25.4
-    outer_h_in = outer_h_mm / 25.4
-    total_len_mm = 2 * np.pi * R + 2 * L
-    total_len_ft = total_len_mm / 304.8
-
-    # Tree placeholder in center
-    tree = patches.Circle((0, 0), min(R * 0.48, 150), facecolor="#D9EFE2", edgecolor=MBTA_GREEN, ls="--", lw=1.5)
-    ax.add_patch(tree)
-    ax.text(0, 0, f"Tree / Center\nSpace\n(Clear Ø {2*(R-25)/25.4:.1f}\")", ha="center", va="center",
-            fontsize=8.5, color="#145A32", fontweight="bold")
-
+def make_track_blueprint():
+    fig, ax = plt.subplots(figsize=(16, 7.6), dpi=170, facecolor="#F8FAFC")
+    ax.set_facecolor("#FFFFFF")
+    ax.set_xlim(-35, 1005)
+    ax.set_ylim(-95, 185)
     ax.set_aspect("equal")
-    pad = 85
-    ax.set_xlim(-outer_w_mm/2 - pad, outer_w_mm/2 + pad)
-    ax.set_ylim(-outer_h_mm/2 - pad, outer_h_mm/2 + pad)
-    ax.axis("off")
 
-    ax.set_title(f"{title}\n{subtitle}", fontsize=10.5, fontweight="bold", color=DARK_GRAY, pad=6)
-    ax.text(0, -outer_h_mm/2 - 48,
-            f"Footprint: {outer_w_in:.1f}\" × {outer_h_in:.1f}\" ({outer_w_mm:.0f}×{outer_h_mm:.0f} mm)\n"
-            f"Total Track Length: {total_len_ft:.2f} ft ({total_len_mm/1000:.2f} m)",
-            ha="center", va="top", fontsize=9, fontweight="bold", color=MBTA_GREEN,
-            bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor=MBTA_GREEN, lw=1.2))
+    fig.suptitle('MBTA GREEN LINE D-BRANCH (1:87 HO) — 38.2" CREDENZA TRACK & MAGNET BLUEPRINT (v4.0)',
+                 fontsize=15, fontweight="bold", color="#0F172A", y=0.96)
+    ax.set_title('7× 135 mm 3D-Printed Plastic Straights (945 mm) + 2× Bumpers = 970 mm (38.2")  •  Zero Metal Rails!',
+                 fontsize=11, color="#065F46", fontweight="bold", pad=10)
 
-def build_track_blueprints():
-    fig, axes = plt.subplots(1, 3, figsize=(16, 6.2), facecolor=LIGHT_BG)
-    fig.suptitle("MBTA Green Line (1:64 S-Gauge) — Modular Printable Track Layouts (Prusa MINI+ Compatible)",
-                 fontsize=14, fontweight="bold", color=DARK_GRAY, y=0.97)
+    # Credenza 39" x 9" (990 x 228 mm) bounding outline
+    ax.add_patch(Rectangle((-20, -68), 990, 228, facecolor="#F5EFE6", edgecolor="#78350F", lw=2.0, ls="--", zorder=0))
+    ax.text(475, 166, 'YOUR CREDENZA FRONT STRIP (~39" × 9" / 990 × 228 mm) — Ceramic Village sits along top edge',
+            ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#78350F")
 
-    draw_oval(axes[0], 250, 1, "Option A: Starter 6.1 ft Oval (Recommended)",
-              "12× R250 Curves (30°) + 2× 140mm Straights")
-    draw_oval(axes[1], 250, 2, "Option B: Classic 7.0 ft Christmas Oval",
-              "12× R250 Curves (30°) + 4× 140mm Straights")
-    draw_oval(axes[2], 360, 0, "Option C: Full-Tree 7.4 ft Ring",
-              "16× R360 Large Curves (22.5°) — Fits Big Tree Stands!")
+    # 7x 135 mm Straight Track Segments
+    for i in range(7):
+        x0 = i * 135.0
+        col = "#334155" if i % 2 == 0 else "#475569"
+        ax.add_patch(Rectangle((x0, -14.25), 135.0, 28.5, facecolor=col, edgecolor="#0F172A", lw=0.8, zorder=2))
+        ax.plot([x0, x0 + 135], [-9.2, -9.2], color="#CBD5E1", lw=1.2, zorder=3)
+        ax.plot([x0, x0 + 135], [ 9.2,  9.2], color="#CBD5E1", lw=1.2, zorder=3)
+        ax.text(x0 + 67.5, -24, f"Track #{i+1}\n(135mm)", ha="center", va="top", fontsize=7.8, color="#334155", fontweight="bold")
 
-    plt.tight_layout(rect=[0, 0.02, 1, 0.91])
+    # Bumpers at ends
+    ax.add_patch(Rectangle((-16, -14.25), 16, 28.5, facecolor="#991B1B", edgecolor="#111", lw=0.9, zorder=3))
+    ax.add_patch(Rectangle((945, -14.25), 16, 28.5, facecolor="#991B1B", edgecolor="#111", lw=0.9, zorder=3))
+
+    # 1. RESERVOIR TUNNEL PORTAL CAVE (X = -14..98) + Platform (X = 102..227)
+    ax.add_patch(FancyBboxPatch((-14, -34), 112, 68, boxstyle="round,pad=0.3,rounding_size=2",
+                                facecolor="#D6D3CD", edgecolor="#44403C", lw=1.6, alpha=0.88, zorder=4))
+    ax.text(42, 82, "1. RESERVOIR TUNNEL CAVE\n(112 × 68 mm)\nTrain pulls partway inside!", ha="center", va="bottom",
+            fontsize=8.6, fontweight="bold", color="#1C1917",
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="#FEFCE8", edgecolor="#A8A29E"))
+    ax.add_patch(Rectangle((102, 18), 125, 30, facecolor="#94A3B8", edgecolor="#334155", lw=1.0, zorder=3))
+    ax.text(164, 54, "Reservoir Platform (125mm)", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#334155")
+
+    # 2. LONGWOOD STOP (X = 460..565)
+    ax.add_patch(Rectangle((460, 18), 105, 28, facecolor="#94A3B8", edgecolor="#334155", lw=1.0, zorder=3))
+    ax.add_patch(Rectangle((478, 30), 68, 14, facecolor="#047857", edgecolor="#064E3B", lw=1.0, zorder=4))
+    ax.add_patch(Circle((555, 28), 5.5, facecolor="#FFFFFF", edgecolor="#0F172A", lw=1.2, zorder=5))
+    ax.text(555, 28, "T", ha="center", va="center", fontsize=6.5, fontweight="bold", zorder=6)
+    ax.text(512, 54, "2. LONGWOOD STOP\n(Curved Shelter + 'T' Sign)", ha="center", va="bottom",
+            fontsize=8.6, fontweight="bold", color="#065F46")
+
+    # 3. FENWAY OVERPASS BRIDGE (X = 710..768) + CATENARY GANTRY (X = 702) + FENWAY PLATFORM (X = 782..907)
+    ax.add_patch(Rectangle((710, -48), 58, 96, facecolor="#5EEAD4", edgecolor="#0F766E", lw=1.6, alpha=0.55, zorder=5))
+    ax.add_patch(Rectangle((710, -48), 58, 26, facecolor="#A8A29E", edgecolor="#44403C", lw=1.2, zorder=6))
+    ax.add_patch(Rectangle((710,  22), 58, 26, facecolor="#A8A29E", edgecolor="#44403C", lw=1.2, zorder=6))
+    ax.plot([702, 702], [-28, 28], color="#0F172A", lw=3.2, zorder=6)
+    ax.text(739, 55, "3. FENWAY BRIDGE\n& Catenary Gantry\n(58 × 96 × 66mm H)", ha="center", va="bottom",
+            fontsize=8.6, fontweight="bold", color="#0F766E",
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="#F0FDFA", edgecolor="#5EEAD4"))
+    ax.add_patch(Rectangle((782, 18), 125, 30, facecolor="#94A3B8", edgecolor="#334155", lw=1.0, zorder=3))
+    ax.add_patch(Rectangle((802, 30), 82, 14, facecolor="#047857", edgecolor="#064E3B", lw=1.0, zorder=4))
+    ax.text(845, 55, "4. FENWAY STATION\n(125mm + Shelter)", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#334155")
+
+    # 3 HIDDEN UNDERSIDE NEODYMIUM MAGNET POSITIONS (Trigger Car A Belly Reed Switch!)
+    mags = [
+        (111.0, "MAGNET #1\n(Track #1, X=111mm)\nStops #3656 in\nReservoir Tunnel!"),
+        (472.5, "MAGNET #2 (Optional)\n(Track #4, X=67.5mm)\n3.2s Passenger Pause\nat Longwood!"),
+        (834.0, "MAGNET #3\n(Track #7, X=24mm)\nStops #3656 at\nFenway Platform!"),
+    ]
+    for mx, mlabel in mags:
+        ax.add_patch(Circle((mx, 0), 7.5, facecolor="#EF4444", edgecolor="#7F1D1D", lw=1.5, zorder=7))
+        ax.text(mx, 0, "M", ha="center", va="center", fontsize=7.5, fontweight="bold", color="white", zorder=8)
+        ax.annotate(mlabel, xy=(mx, -8), xytext=(mx, -58),
+                    ha="center", va="top", fontsize=8.0, fontweight="bold", color="#991B1B",
+                    arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.5),
+                    bbox=dict(boxstyle="round,pad=0.25", facecolor="#FEF2F2", edgecolor="#FCA5A5"))
+
+    # Show 1:87 HO #3656 Trolley footprint (229 x 30.7 mm)
+    ax.add_patch(Rectangle((230, -15.3), 109.5, 30.6, facecolor="#00843D", edgecolor="#052E16", lw=1.3, alpha=0.92, zorder=6))
+    ax.add_patch(Rectangle((349.7, -15.3), 109.5, 30.6, facecolor="#00843D", edgecolor="#052E16", lw=1.3, alpha=0.92, zorder=6))
+    ax.add_patch(Rectangle((339.5, -13.5), 10.2, 27.0, facecolor="#475569", edgecolor="#0F172A", lw=1.0, zorder=6))
+    ax.text(344.6, 0, "1:87 HO #3656 (9.0\" / 229mm)", ha="center", va="center", fontsize=8.0, fontweight="bold", color="white", zorder=7)
+
+    ax.set_xlabel("Track Position Along Credenza (mm  •  970 mm = 38.2 inches)", fontsize=10, fontweight="bold", color="#334155")
+    ax.set_ylabel("Depth (mm)", fontsize=10, fontweight="bold", color="#334155")
+    ax.grid(True, color="#E2E8F0", lw=0.6, zorder=0)
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
     out = os.path.join(RENDERS, "06_track_layout_blueprints.png")
-    fig.savefig(out, dpi=180, facecolor=LIGHT_BG)
+    plt.savefig(out, dpi=170)
     plt.close(fig)
     print(f"Generated {out}")
 
-def build_wiring_schematic():
-    fig, ax = plt.subplots(figsize=(15, 8.2), facecolor="white")
+
+def make_wiring_schematic():
+    fig, ax = plt.subplots(figsize=(16, 9.2), dpi=170, facecolor="#F8FAFC")
+    ax.set_facecolor("#FFFFFF")
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 62)
     ax.axis("off")
 
-    ax.text(50, 59.5, "MBTA Green Line Christmas Train — Tier 1 Power & Lighting Wiring Schematic",
-            ha="center", va="center", fontsize=14, fontweight="bold", color=DARK_GRAY)
-    ax.text(50, 56.8, "Single-Cell 3.7V LiPo Architecture • USB-C Rechargeable • Zero Coding Required • ~5 Hour Runtime",
-            ha="center", va="center", fontsize=10, color=MBTA_GREEN, fontweight="bold")
+    fig.suptitle('MBTA GREEN LINE #3656 (1:87 HO) — AUTO-SHUTTLE & BRASS BELL WIRING SCHEMATIC (v4.0)',
+                 fontsize=15.5, fontweight="bold", color="#0F172A", y=0.965)
+    fig.text(0.5, 0.925, 'All boards sit flat BELOW the window line!  •  Drag-and-drop CircuitPython code.py  •  1-Plug USB-C Charging in Car B Belly',
+             ha="center", fontsize=10.5, color="#065F46", fontweight="bold")
 
-    # Car B and Car A Dashed Enclosures
-    car_b = patches.FancyBboxPatch((3, 6), 54, 47, boxstyle="round,pad=0.6",
-                                   facecolor="#F4F9F6", edgecolor=MBTA_GREEN, lw=2, ls="--")
-    car_a = patches.FancyBboxPatch((64, 6), 33, 47, boxstyle="round,pad=0.6",
-                                   facecolor="#F4F6FA", edgecolor="#3B6EA5", lw=2, ls="--")
-    ax.add_patch(car_b)
-    ax.add_patch(car_a)
-    ax.text(30, 51.3, "CAR B — Power, Charging & Speed Control", ha="center", fontsize=11, fontweight="bold", color=MBTA_GREEN)
-    ax.text(80.5, 51.3, "CAR A — Motorized Bogie & Front Lights", ha="center", fontsize=11, fontweight="bold", color="#2B547E")
+    def box(x, y, w, h, title, body, fc, ec, tc="#0F172A"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
+                                    facecolor=fc, edgecolor=ec, lw=2.0, zorder=3))
+        ax.text(x + w/2, y + h - 1.5, title, ha="center", va="top", fontsize=9.8, fontweight="bold", color=tc, zorder=4)
+        ax.text(x + w/2, y + h/2 - 1.2, body, ha="center", va="center", fontsize=8.4, color="#1E293B", linespacing=1.35, zorder=4)
 
-    # Bellows bridge callout
-    bellows = patches.FancyBboxPatch((57.8, 20), 5.4, 17, boxstyle="round,pad=0.3",
-                                     facecolor="#E5E7EB", edgecolor=DARK_GRAY, lw=1.5)
-    ax.add_patch(bellows)
-    ax.text(60.5, 28.5, "Flexible\n26 AWG\nWire\nTunnel\n(Bellows)", ha="center", va="center", fontsize=7.5, fontweight="bold", color=DARK_GRAY)
+    # Car A / Car B zone boxes
+    ax.add_patch(FancyBboxPatch((2, 4), 31, 51, boxstyle="round,pad=0.3,rounding_size=1.5",
+                                facecolor="#ECFDF5", edgecolor="#10B981", lw=1.6, ls="--", zorder=1))
+    ax.text(17.5, 53.5, "CAR A (Front Motorized Section)", ha="center", va="top", fontsize=10, fontweight="bold", color="#065F46")
 
-    def draw_box(x, y, w, h, title, body, fc="#FFFFFF", ec=DARK_GRAY):
-        box = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", facecolor=fc, edgecolor=ec, lw=1.8)
-        ax.add_patch(box)
-        ax.text(x + w/2, y + h - 2.0, title, ha="center", va="top", fontsize=9.5, fontweight="bold", color=ec)
-        ax.text(x + w/2, y + h/2 - 1.3, body, ha="center", va="center", fontsize=8, color="#222222")
+    ax.add_patch(FancyBboxPatch((37, 4), 61, 51, boxstyle="round,pad=0.3,rounding_size=1.5",
+                                facecolor="#EFF6FF", edgecolor="#3B82F6", lw=1.6, ls="--", zorder=1))
+    ax.text(67.5, 53.5, "CAR B (Auto-Shuttle Brain, USB-C Hatch & Optional Brass Bell)", ha="center", va="top", fontsize=10, fontweight="bold", color="#1E40AF")
 
-    # Components in Car B
-    draw_box(5.5, 33, 18.5, 13.5, "Adafruit #4410",
-             "Micro-Lipo USB-C\nCharger (500mA)\n\nUSB-C Port at\nRear Skirt Slot", fc="#EEF4FF", ec="#1D4ED8")
-    draw_box(5.5, 11, 18.5, 14.5, "Adafruit #258",
-             "3.7V 1200mAh LiPo\n(Built-in Protection)\n\nJST-PH 2-Pin Plug\n(62 × 34 × 6.2 mm)", fc="#FFFBEB", ec="#B45309")
-    draw_box(31, 28, 22, 16, "1803BK PWM",
-             "Low-Voltage Speed\nController (1.8-12V)\n\n• Click-OFF Roof Knob\n• 2A PPTC Reset Fuse\nIN+/IN-  |  OUT+/OUT-", fc="#ECFDF5", ec=MBTA_GREEN)
-    draw_box(31, 9.5, 22, 13, "Car B LEDs",
-             "• 2× Red 3mm Taillights\n   (220Ω resistor each)\n• 2× Warm White Cabin\n   (150Ω resistor each)", fc="#FEF2F2", ec="#B91C1C")
+    # Center Bellows Wire Tunnel label
+    ax.add_patch(Rectangle((33.3, 18), 3.4, 24, facecolor="#E2E8F0", edgecolor="#64748B", lw=1.2, zorder=2))
+    ax.text(35.0, 30, "CENTER\nBELLOWS\nWIRE\nTUNNEL\n(6 flex\nwires)", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#334155", zorder=3)
 
-    # Components in Car A
-    draw_box(68, 29, 25, 15, "Adafruit #3777",
-             "Quiet Plastic TT Motor\n(1:48 Gear Ratio, 3-6V)\n\nDirect-Drive Front Bogie\n~180-220mA @ 3.7V", fc="#FEFCE8", ec="#A16207")
-    draw_box(68, 9.5, 25, 14, "Car A LEDs",
-             "• 2× Warm White 3mm\n   Headlights (100Ω each)\n• 2× Warm White Cabin\n   (150Ω each, backlit sign!)", fc="#FFF7ED", ec="#C2410C")
+    # --- CAR A BLOCKS ---
+    box(4.5, 39, 26, 11.5, "Adafruit #3898 Slim LiPo",
+        "3.7V 400 mAh (36×17×7.8 mm)\nJST-PH Plug -> Charger BFF #5397\n(~2+ hrs runtime per USB-C charge)",
+        "#FEF3C7", "#D97706", "#92400E")
 
-    # Wires: Red = +V, Black = GND, Orange = PWM+
-    # Charger <-> Battery (JST-PH)
-    ax.annotate("", xy=(14.7, 33), xytext=(14.7, 25.5), arrowprops=dict(arrowstyle="<->", color="#DC2626", lw=2.2))
-    ax.text(15.6, 29.2, "JST-PH\nBAT+/GND", fontsize=7.5, color="#DC2626", fontweight="bold")
+    box(4.5, 22, 26, 12.0, "GW1812-N20 Worm Motor",
+        "Double-Shaft Right-Angle Metal\nGearmotor (33×12×10.2 mm)\nSelf-braking worm gear!\n2 wires -> DRV8833 AOUT1/AOUT2",
+        "#E2E8F0", "#475569", "#0F172A")
 
-    # Charger BAT/GND pads -> 1803BK IN+/IN- (via master JST inline or direct)
-    ax.plot([24, 31], [41.5, 41.5], color="#DC2626", lw=2.5)
-    ax.plot([24, 31], [38.0, 38.0], color="#111827", lw=2.5)
-    ax.text(27.5, 42.3, "BAT+ (3.7V)", ha="center", fontsize=7.5, color="#DC2626", fontweight="bold")
-    ax.text(27.5, 36.4, "GND", ha="center", fontsize=7.5, color="#111827", fontweight="bold")
+    box(4.5, 6.5, 26, 11.0, "Belly Reed Switch + Car A LEDs",
+        "14mm Glass Reed -> QT Py A1 & GND\nCar A Headlights (2× 3mm Warm White)\nCar A Taillights (2× 1.8mm Red)\nInterior Glow (2× 3mm Warm White)",
+        "#FEF9C3", "#CA8A04", "#854D0E")
 
-    # Switched 3.7V tap (after 1803BK power switch or separate mini slide switch) -> LEDs
-    ax.plot([42, 42], [28, 22.5], color="#EA580C", lw=2.0)
-    ax.plot([44, 44], [28, 22.5], color="#111827", lw=2.0)
-    ax.text(36.5, 25.0, "Switched 3.7V\n(or PWM Bus)", ha="center", fontsize=7.2, color="#EA580C", fontweight="bold")
+    # --- CAR B BLOCKS ---
+    box(40, 35, 27, 15.5, "QT Py SAMD21 (#4600)\n+ LiPo Charger BFF (#5397)",
+        "Stacked 22×18×10 mm (USB-C in belly!)\n• BFF Switch = Master ON/OFF\n• 5V/BAT Rail -> DRV8833 + Bell Boost\n• A2/A3 -> DRV8833 AIN1/AIN2 (PWM)\n• A1 -> Reed  |  TX/RX -> Dir LEDs\n• MOSI -> Bell MOSFET SIG",
+        "#DBEAFE", "#2563EB", "#1E3A8A")
 
-    # 1803BK OUT+/OUT- -> through Bellows -> Car A TT Motor
-    ax.plot([53, 68], [37.5, 37.5], color="#EA580C", lw=2.6)
-    ax.plot([53, 68], [34.0, 34.0], color="#111827", lw=2.6)
-    ax.text(60.5, 39.2, "PWM Motor+", ha="center", fontsize=7.5, color="#EA580C", fontweight="bold")
-    ax.text(60.5, 32.0, "Motor-", ha="center", fontsize=7.5, color="#111827", fontweight="bold")
+    box(40, 17.5, 27, 13.0, "Adafruit DRV8833 (#3297)",
+        "Dual H-Bridge Motor Driver (26×18mm)\n• VMOT <- BAT+ (3.7V)  |  GND <- GND\n• SLP <- 3V (keeps chip awake!)\n• AIN1 <- A2  |  AIN2 <- A3\n• AOUT1 / AOUT2 -> GW1812-N20 Motor",
+        "#DCFCE7", "#16A34A", "#14532D")
 
-    # LED Bus through Bellows -> Car A LEDs (2 wires shared or separate 2-wire LED pair)
-    ax.plot([53, 68], [17.0, 17.0], color="#DC2626", lw=2.0, ls="-")
-    ax.plot([53, 68], [14.0, 14.0], color="#111827", lw=2.0, ls="-")
-    ax.text(60.5, 18.0, "LED +3.7V", ha="center", fontsize=7.2, color="#DC2626", fontweight="bold")
-    ax.text(60.5, 12.2, "LED GND", ha="center", fontsize=7.2, color="#111827", fontweight="bold")
+    box(40, 6.0, 27, 8.5, "Car B Directional + Cabin LEDs",
+        "• TX -> Car A White + Car B Red (220Ω)\n• RX -> Car B White + Car A Red (220Ω)\n• 3V -> 4× Cabin Warm-White LEDs (220Ω)",
+        "#FEF9C3", "#CA8A04", "#854D0E")
 
-    # Bottom safety & runtime callout bar
-    ax.text(50, 2.5,
-            "SAFETY NOTE: Turn 1803BK roof knob fully OFF before plugging in USB-C charger!  •  "
-            "Solder 500mA jumper on Adafruit #4410 for ~2.5hr full recharge  •  "
-            "Total Run Current: ~240mA (~5 hrs on 1200mAh LiPo)",
-            ha="center", va="center", fontsize=8.8, fontweight="bold", color=DARK_GRAY,
-            bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF3C7", edgecolor="#D97706", lw=1.2))
+    # --- OPTIONAL REAL BRASS SOLENOID BELL (CAR B REAR BAY) ---
+    ax.add_patch(FancyBboxPatch((70.5, 6.0), 25.5, 44.5, boxstyle="round,pad=0.3,rounding_size=1.2",
+                                facecolor="#FFFBEB", edgecolor="#F59E0B", lw=1.8, ls=":", zorder=2))
+    ax.text(83.25, 49.0, "OPTIONAL REAL BRASS BELL", ha="center", va="top", fontsize=9.2, fontweight="bold", color="#B45309")
 
-    plt.tight_layout()
+    box(72.5, 36.0, 21.5, 10.5, "MiniBoost 5V (#4654)",
+        "17.8×11.3 mm (IN <- BAT+)\nBoosts 3.7V -> 5.2V @ 1A\nfor crisp bell strike!",
+        "#FFEDD5", "#EA580C", "#9A3412")
+
+    box(72.5, 22.0, 21.5, 10.5, "STEMMA MOSFET (#5648)",
+        "Built-in 1N4007 flyback diode!\nSIG <- QT Py MOSI (38ms tap)\nV+ <- 5V Boost | OUT -> Solenoid",
+        "#FEE2E2", "#DC2626", "#991B1B")
+
+    box(72.5, 8.0, 21.5, 10.5, "5V Solenoid (#2776)\n+ Ø22mm Brass Bell",
+        "Spring-return plunger strikes\nsolid brass dome rim:\n'DING - DING!' on departure!",
+        "#FEF08A", "#CA8A04", "#713F12")
+
+    # Wiring arrows
+    arrow_kw = dict(arrowstyle="->", lw=2.0)
+    # LiPo -> QT Py BFF
+    ax.annotate("", xy=(40, 44.5), xytext=(30.5, 44.5), arrowprops=dict(color="#DC2626", **arrow_kw))
+    ax.text(35.0, 45.6, "JST-PH", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#DC2626")
+    # DRV8833 -> Motor
+    ax.annotate("", xy=(30.5, 26.0), xytext=(40, 24.5), arrowprops=dict(color="#16A34A", **arrow_kw))
+    # Reed -> QT Py
+    ax.annotate("", xy=(40, 38.0), xytext=(30.5, 13.0), arrowprops=dict(color="#CA8A04", lw=1.6, ls="--", arrowstyle="->"))
+    # QT Py -> DRV8833
+    ax.annotate("", xy=(53.5, 30.5), xytext=(53.5, 35.0), arrowprops=dict(color="#2563EB", **arrow_kw))
+    # QT Py -> LEDs
+    ax.annotate("", xy=(53.5, 14.5), xytext=(53.5, 17.5), arrowprops=dict(color="#CA8A04", lw=1.6, arrowstyle="->"))
+    # BAT+ -> 5V Boost -> MOSFET -> Solenoid
+    ax.annotate("", xy=(72.5, 41.2), xytext=(67, 42.5), arrowprops=dict(color="#EA580C", **arrow_kw))
+    ax.annotate("", xy=(72.5, 27.2), xytext=(67, 37.5), arrowprops=dict(color="#7C3AED", lw=1.6, ls="--", arrowstyle="->"))
+    ax.annotate("", xy=(83.25, 32.5), xytext=(83.25, 36.0), arrowprops=dict(color="#DC2626", **arrow_kw))
+    ax.annotate("", xy=(83.25, 18.5), xytext=(83.25, 22.0), arrowprops=dict(color="#B45309", **arrow_kw))
+
+    plt.tight_layout(rect=[0, 0, 1, 0.91])
     out = os.path.join(RENDERS, "07_wiring_schematic.png")
-    fig.savefig(out, dpi=180, facecolor="white")
+    plt.savefig(out, dpi=170)
     plt.close(fig)
     print(f"Generated {out}")
 
+
 if __name__ == "__main__":
-    build_track_blueprints()
-    build_wiring_schematic()
+    make_track_blueprint()
+    make_wiring_schematic()

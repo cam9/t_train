@@ -1,59 +1,37 @@
-# MBTA Green Line Type 7 (`#3656`) Christmas Train — 1:64 Hot Wheels Scale 🎄🚃
+# MBTA Green Line Christmas Trolley — `#3656` Type 7 (`v4.0` `1:87` HO Reservoir ↔ Fenway)
 
-A **motorized, illuminated, 1:64 scale (S-gauge, `22.4 mm`) MBTA Kinki Sharyo Type 7 (`#3656`) 2-section articulated Christmas train** with **6 to 7+ feet of modular snap-together printable track**, engineered for a **single-extruder Prusa MINI+ (`180 × 180 × 180 mm`)**.
+A motorized, illuminated, **auto-reversing `1:87` HO-scale ("Hot Wheels width": `9.0"` long × `1.21"` wide × `1.45"` tall)** **MBTA Kinki Sharyo Type 7 (`#3656`)** designed for a **single-extruder Prusa MINI+ (`180 × 180 × 180 mm`)** and **work laser cutter**, running on **100% 3D-printed snap-fit HO plastic track (`38.2"` long — zero metal rails!)** across a **`39" × 9"`** Christmas village credenza!
 
-![Assembled MBTA Type 7 #3656 Christmas Train](renders/01_train_assembled_iso.png)
+![Full 38-inch 1:87 HO Reservoir-to-Fenway D-Branch CAD Diorama](renders/11_d_branch_full_diorama_cad.png)
 
----
+## Highlights (`v4.0`)
+- **Goldilocks `1:87` HO Scale:** Exact Hot Wheels car width (`1.21"`), under ⅓ the height of a 12 oz soda can (`1.45"`), leaving **~29 inches (~2.4 ft)** of smooth auto-reversing glide across your credenza.
+- **Boston D-Branch 3D-Printed Landmarks (Matched to Real Reservoir & Fenway Photos!):**
+  - **Reservoir Stone Tunnel Portal Cave & Barrel-Vault Headhouse:** `#3656` pulls partway *inside* the dark granite tunnel, pauses, rings *"DING-DING!"*, and emerges!
+  - **Longwood Stop:** Fenway-style curved cantilevered canopy + MBTA `"T"` lollipop sign (optional `3.2 s` passenger pause!).
+  - **Romanticized Fenway / Park Drive Granite-and-Iron Overpass Bridge + Overhead Steel Catenary Gantry + Fenway Station.**
+- **100% Hidden Below-Window Electronics + Drag-and-Drop Firmware:** Powered by a tiny metal **`GW1812-N20` double-shaft worm gearmotor** (self-braking, only `10.2 mm` tall — invisible through the laser-cut smoked acrylic windows!), **`Adafruit #3898` slim `400 mAh` LiPo**, and **`Adafruit QT Py SAMD21 (#4600)` + `Charger BFF (#5397)` + `DRV8833 (#3297)`** running zero-IDE CircuitPython [`firmware/green_line_shuttle/code.py`](firmware/green_line_shuttle/code.py) — automatic soft-start, gentle station braking, directional headlight/taillight flipping, and optional onboard **real solenoid brass *"DING-DING!"* bell**!
+- **37/37 Verified Watertight STLs:** Every part passes `scripts/verify_stls.py` (`Failures: 0`) and fits the Prusa MINI+ with zero supports!
 
-## Project Status Dashboard (v3.1 Museum-Grade `#3656` Type 7 • Target: Dec 21, 2026)
-
-| Deliverable | Status | Link |
-|---|---|---|
-| **Project Plan, Schedule & Homework** | ✅ Complete (v3.1 `#3656` Type 7) | [`docs/01_PROJECT_PLAN.md`](docs/01_PROJECT_PLAN.md) |
-| **Master Buying Guide & 3 Budget Tiers (Adafruit + Amazon)** | ✅ Complete (Tier A \$62–\$75 / Tier B Laser / Tier C Bell) | [`docs/02_HARDWARE_BOM.md`](docs/02_HARDWARE_BOM.md) |
-| **Power, LEDs & Optional Solenoid Bell Circuit** | ✅ Complete (~5 hr runtime, USB-C) | [`docs/03_POWER_AND_ELECTRONICS.md`](docs/03_POWER_AND_ELECTRONICS.md) |
-| **3D Print Plan + 2-Min Work Laser Cutter Guide** | ✅ Complete (30 STLs + `.svg`/`.dxf`) | [`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md) & [`laser/`](laser/) |
-| **Parametric CAD + 30 Verified STLs** | ✅ Complete (30/30 Watertight & QA-Passed) | [`cad/`](cad/) & [`stl/`](stl/) |
-| **Illustrated "LEGO-Style" Build Manual** | ✅ Complete (8-Step Poster + Guide) | [`docs/05_ASSEMBLY_GUIDE.md`](docs/05_ASSEMBLY_GUIDE.md) & [`renders/10_lego_assembly_manual.png`](renders/10_lego_assembly_manual.png) |
-| **300-DPI Printable `#3656` Decals & Signs** | ✅ Complete | [`docs/06_DECALS_AND_FINISH.md`](docs/06_DECALS_AND_FINISH.md) |
+![1:87 HO Decorated #3656 CAD Render](renders/08_train_decorated_cad.png)
 
 ---
 
-## Authentic MBTA Type 7 (`#3656`) Highlights
+## Documentation & Build Guides
+1. **[`docs/01_PROJECT_PLAN.md`](docs/01_PROJECT_PLAN.md)** — Dec 1–13 Home Bench-Test → **Mon Dec 14 – Wed Dec 16 Office Print & Laser Sprint** → Dec 24 Launch!
+2. **[`docs/02_HARDWARE_BOM.md`](docs/02_HARDWARE_BOM.md)** — Verified live Adafruit & Amazon parts, budgets (Tier A/B/C), and filament savings tips.
+3. **[`docs/03_POWER_AND_ELECTRONICS.md`](docs/03_POWER_AND_ELECTRONICS.md)** — Complete `QT Py` + `DRV8833` + `GW1812-N20` + optional brass bell wiring & bench test.
+4. **[`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md)** — 3-day Prusa MINI+ batch plates + 2-minute work laser-cutter instructions.
+5. **[`docs/05_ASSEMBLY_GUIDE.md`](docs/05_ASSEMBLY_GUIDE.md)** — Step-by-step 6-Bag LEGO-style assembly manual.
+6. **[`docs/06_DECALS_AND_FINISH.md`](docs/06_DECALS_AND_FINISH.md)** — 300-DPI `#3656` decals, backlit signs & Boston station plaques.
+7. **[`firmware/green_line_shuttle/code.py`](firmware/green_line_shuttle/code.py)** — Drag-and-drop CircuitPython shuttle controller.
+8. **[`laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg`](laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg)** (`.dxf` also included) — Ready-to-cut 1:1 mm smoked acrylic windows & shelter windscreens.
 
-- **Photo-Matched 2-Section Articulated Silhouette (Zero Painting Needed!):** Click-together single-extruder kit split along the exact real-world Type 7 livery lines:
-  - **MBTA Green (`#00843D`) Lower Body** — Rounded wrap-around corners, recessed steel body-panel seam lines, double-stepped vertically stacked twin round headlights, embossed `"T"` medallions, 8-slat side intake louvers, and ribbed bi-fold door panels.
-  - **Crisp White `7.5°` Raked Upper Window Band** — Tall panoramic windows with slim `1.6 mm` mullions, big bright rounded split windshields with sleek top-mounted twin wipers & cab sash transom, and **photo-exact 180°-symmetric door & window layout**.
-  - **Sleek Arched Silver-Gray Roof** — 7-slice quarter-ellipse crown, raised brow collar around the destination sign pod, slatted front HVAC intake cowl, 4-spoke circular condenser fans, roof conduits, and snap-off toolless interior access.
-  - **Dark Charcoal Snap-In Trim & Sculpted Trucks** — Wide curved destination sign pods with 4 corner marker dimples, full-width curved anti-climber bumpers + Tomlinson couplers + under-nose TT-motor pilot mask, slanted rooftop louver panels, tall lean single-arm Z-pantograph, 8-pleat arched accordion bellows, optional snap-in cab side-view mirrors, and sculpted coil-spring bogie sideframes!
-- **True 2-Section Articulated Kinematics (`316 mm` / `12.4"`):** Two `150 mm` cars sharing a single **Center Jacobs Bogie** at `X = 0` (`±22°` cornering on `R = 250 mm` curves) rolling on `683ZZ` steel ball bearings!
-- **Quiet Direct-Drive Motor (`$2.95`):** Powered by an **Adafruit `#3777` Quiet Plastic TT Motor** at `26°` tilt inside Car A — **zero 3D-printed gears**, with `12×1.5 mm` rubber O-ring traction tires!
-- **USB-C Rechargeable & Disguised Roof Throttle:** Powered by an **Adafruit `#258` 1200 mAh LiPo** (~5 hr runtime), recharged via recessed **USB-C (`#4410`)** at the rear bumper, and controlled by a **disguised rooftop HVAC fan knob** (`1803BK` PWM controller).
-- **Warm Holiday Glow & Front Wreath:** Warm-white 3mm headlights, red taillights, glowing diffused windows, backlit slide-in destination signs (`"D RIVERSIDE"`, `"E HEATH ST"`, `"NORTH POLE EXP"`), `3656` fleet numbers, blue accessibility badges, and a removable front Christmas wreath!
-
----
-
-## Visual Tour
-
-| `#3656` Front Nose, Twin Wipers, Stacked Lights & Wreath | Single-Extruder Click-Together Exploded Kit |
-|---|---|
-| ![Front Nose](renders/03_train_front_nose_wreath.png) | ![Exploded View](renders/04_train_exploded_multicolor.png) |
-
-| 2-Section Mechanical Cutaway (TT Motor, LiPo, PWM, USB-C) | Modular Track Layouts (6.1 ft / 7.0 ft / 7.4 ft) |
-|---|---|
-| ![Cutaway](renders/05_train_mechanical_cutaway.png) | ![Track Blueprints](renders/06_track_layout_blueprints.png) |
-
----
-
-## Quickstart (Clone to Your Local `code/t_train`)
-
+## Rebuilding CAD & Verifying STLs
 ```bash
-mkdir -p ~/code
-git clone https://github.com/cam9/t_train.git ~/code/t_train
-cd ~/code/t_train
+bash cad/build_all.sh
+python3 scripts/verify_stls.py
+python3 scripts/generate_laser_files.py
+python3 scripts/generate_decals.py
+python3 scripts/render_diagrams.py
 ```
-
-1. **Start with Your Homework:** Read [`docs/01_PROJECT_PLAN.md`](docs/01_PROJECT_PLAN.md#3-your-immediate-homework-check-in-1--do-tomorrow-nov-30).
-2. **Order Parts:** Place the Adafruit + Amazon carts from [`docs/02_HARDWARE_BOM.md`](docs/02_HARDWARE_BOM.md).
-3. **Run Calibration Print (Plate 0):** Slice the 4 test STLs from [`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md) on your Prusa MINI+.

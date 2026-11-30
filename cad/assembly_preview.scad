@@ -1,26 +1,31 @@
 // =============================================================================
-// Photorealistic MBTA Kinki Sharyo Type 7 (#3656) — Full Assembly Preview (v3.0)
-// Matched directly to /home/antigravity/image.jpeg (#3656)!
+// Photorealistic MBTA Kinki Sharyo Type 7 (#3656) — 1:87 HO Assembly & D-Branch Diorama (v4.0)
+// Includes "assembled", "decorated", "exploded", "cutaway", and "diorama" (Reservoir <-> Fenway!)
 // =============================================================================
 include <params.scad>;
 use <track.scad>;
 use <chassis_and_bogies.scad>;
 use <train_body.scad>;
+use <stations_and_bridge.scad>;
 
-// Photo-Exact #3656 Palette
-col_green     = [0.04, 0.49, 0.25]; // Rich MBTA #3656 Green lower body
-col_white     = [0.95, 0.96, 0.97]; // Crisp White upper window band
-col_silver    = [0.64, 0.69, 0.74]; // Iconic Type 7 light metallic blue-silver curved roof!
-col_charcoal  = [0.20, 0.22, 0.24]; // Dark Charcoal sign pod, bumper, coupler, Z-pantograph, bellows
-col_bellows   = [0.34, 0.36, 0.39]; // Medium-dark ribbed bellows
-col_track     = [0.28, 0.29, 0.31]; // Track
+// Photo-Exact #3656 & Boston D-Branch Palette
+col_green     = [0.04, 0.49, 0.25]; // Rich MBTA #3656 Green
+col_white     = [0.95, 0.96, 0.97]; // Crisp White upper cabin
+col_silver    = [0.64, 0.69, 0.74]; // Metallic blue-silver Type 7 roof & Fenway canopies
+col_charcoal  = [0.20, 0.22, 0.24]; // Dark Charcoal trim, bogies, catenary gantry
+col_bellows   = [0.34, 0.36, 0.39]; // Medium-dark pleated bellows
+col_track     = [0.26, 0.27, 0.29]; // 3D-printed HO plastic track
+col_stone     = [0.68, 0.66, 0.61]; // Romanticized Boston Emerald Necklace granite stone!
+col_concrete  = [0.76, 0.77, 0.76]; // MBTA concrete station platforms
+col_girder    = [0.38, 0.49, 0.44]; // Iconic weathered Fenway Park Drive sage-green bridge deck!
 col_red       = [0.85, 0.12, 0.14]; // Red marker lights & holiday bow
 col_headlight = [1.00, 0.96, 0.80]; // Warm-white LED headlights
-col_yellow    = [0.95, 0.78, 0.10]; // Adafruit #3777 TT Motor
-col_lipo      = [0.78, 0.80, 0.85]; // LiPo pouch
-col_pcb       = [0.10, 0.35, 0.70]; // Electronics PCBs
+col_brass     = [0.88, 0.70, 0.22]; // Real Ø22mm spun solid brass bell dome!
+col_lipo      = [0.78, 0.80, 0.85]; // Slim #3898 LiPo pouch
+col_pcb       = [0.10, 0.35, 0.70]; // Adafruit QT Py & DRV8833 PCBs
+col_motor     = [0.82, 0.82, 0.85]; // GW1812-N20 metal worm gearmotor
 
-view_mode = "assembled"; // "assembled" | "exploded" | "cutaway"
+view_mode = "assembled"; // "assembled" | "decorated" | "exploded" | "cutaway" | "diorama"
 
 module wheelset_idler(ax_x) {
     for (sy = [-1, 1]) {
@@ -29,223 +34,170 @@ module wheelset_idler(ax_x) {
                 rotate([sy > 0 ? 90 : -90, 0, 0]) idler_wheel();
     }
     color([0.85, 0.85, 0.88])
-        translate([ax_x, 0, axle_z]) rotate([90, 0, 0]) cylinder(d=axle_d, h=axle_len, center=true);
+        translate([ax_x, 0, axle_z]) rotate([90, 0, 0]) cylinder(d=idler_axle_d, h=idler_axle_len, center=true);
 }
 
 module wheelset_drive(ax_x) {
     for (sy = [-1, 1]) {
         color(col_charcoal)
-            translate([ax_x, sy * 17.5, axle_z])
-                rotate([sy > 0 ? 90 : -90, 0, 0]) drive_wheel();
+            translate([ax_x, sy * 6.0, axle_z])
+                rotate([sy > 0 ? -90 : 90, 0, 0]) drive_wheel();
         color([0.08, 0.08, 0.08])
             translate([ax_x, sy * rail_center_half, axle_z])
                 rotate([90, 0, 0]) rotate_extrude()
-                    translate([wheel_tread_d/2, 0]) circle(r=0.75, $fn=16);
+                    translate([wheel_tread_d/2, 0]) circle(r=0.65, $fn=16);
     }
 }
 
 module car_section_body(is_car_b=false, explode=0) {
+    s = ho_scale;
     l_base = sec_len - nose_rake_x;
 
-    // 1. MBTA Green Full Lower Body (Z = 10.2 .. 28.0)
+    // 1. MBTA Green Lower Body
     color(col_green)
         translate([0, 0, explode * 0.4])
             body_green_lower(is_car_b=is_car_b);
 
-    // 2. Vertically Stacked Twin Round Light Lenses (Upper Red Marker + Lower Headlight!)
+    // 2. Vertically Stacked Twin Round Light Lenses (Upper Red Marker + Lower 3mm Headlight)
     for (sy = [-1, 1]) {
         color(col_red)
-            translate([sec_len + 0.75, sy * 15.2, 22.0 + explode * 0.4])
-                rotate([0, 90, 0]) cylinder(d=2.8, h=0.6);
+            translate([sec_len + 0.55, sy * (15.2 * s), 22.0 * s + explode * 0.4])
+                rotate([0, 90, 0]) cylinder(d=2.0, h=0.45);
         color(is_car_b ? col_red : col_headlight)
-            translate([sec_len + 0.75, sy * 15.2, 17.5 + explode * 0.4])
-                rotate([0, 90, 0]) cylinder(d=3.1, h=0.6);
+            translate([sec_len + 0.55, sy * (15.2 * s), 17.5 * s + explode * 0.4])
+                rotate([0, 90, 0]) cylinder(d=2.4, h=0.45);
     }
 
-    // 3. Snap-In Dark Charcoal Full-Width Curved Bumper + Tomlinson Coupler + Pilot Mask!
+    // 3. Snap-In Dark Charcoal Full-Width Curved Anti-Climber Bumper + Coupler
     color(col_charcoal)
-        translate([sec_len - 2.2 + explode * 1.4, 0, z_skirt_bot + 1.8 + explode * 0.4])
+        translate([sec_len - 2.2 * s + explode * 1.1, 0, z_skirt_bot + 1.8 * s + explode * 0.4])
             rotate([90, 0, 90])
                 bumper_dark_gray();
 
-    // 4. Crisp White Raked Upper Window Band (Z = 26.8 .. 43.0)
+    // 4. Crisp White Raked Upper Window Band
     color(col_white)
-        translate([0, 0, explode * 1.3])
+        translate([0, 0, explode * 1.1])
             body_white_upper();
 
-    // 4B. Optional Snap-In Dark Charcoal Operator Cab Side-View Mirrors (2 per cab!)
+    // 4B. Snap-In Operator Cab Side-View Mirrors
     for (sy = [-1, 1]) {
         color(col_charcoal)
-            translate([l_base - 3.6, sy * (car_w_roof/2 - 1.5 + explode * 0.9), 35.6 + explode * 1.3])
+            translate([l_base - 3.6 * s, sy * (car_w_roof/2 - 1.5 * s + explode * 0.7), 35.6 * s + explode * 1.1])
                 rotate([90, 0, sy > 0 ? 90 : -90])
                     mirror_dark_gray();
     }
 
-    // 5. Sleek Arched Silver-Gray Streamlined Roof & Detailed HVAC Pods (Z = 43.0 .. 50.4+)
+    // 5. Sleek Arched Silver-Gray Streamlined Roof & HVAC Pods
     color(col_silver)
-        translate([0, 0, explode * 2.4])
+        translate([0, 0, explode * 2.0])
             roof_silver_type7(is_car_b=is_car_b);
 
-    // 6. Snap-In Dark Charcoal Wide Curved Destination Sign Pod (Front Forehead Brow!)
+    // 6. Snap-In Dark Charcoal Curved Destination Sign Pod
     color(col_charcoal)
-        translate([l_base - 3.3 + explode * 1.4, 0, z_white_top + 2.5 + explode * 2.4])
+        translate([l_base - 3.3 * s + explode * 1.1, 0, z_white_top + 2.5 * s + explode * 2.0])
             rotate([90, 0, 90])
                 sign_bezel_dark_gray();
-    // Subtle corner marker dots on destination sign pod
-    for (sy = [-1, 1]) {
-        color(col_red)
-            translate([l_base + 0.4 + explode * 1.4, sy * 11.8, z_white_top + 3.75 + explode * 2.4])
-                rotate([0, 90, 0]) cylinder(d=1.05, h=0.4);
-        color([0.05, 0.85, 0.35])
-            translate([l_base + 0.4 + explode * 1.4, sy * 11.8, z_white_top + 1.25 + explode * 2.4])
-                rotate([0, 90, 0]) cylinder(d=1.05, h=0.4);
-    }
 
-    // 7. Signature Slanted Dark-Gray Roof Louver Panel!
+    // 7. Slanted Dark-Gray Roof Louver Panel
     color([0.22, 0.27, 0.36])
-        translate([is_car_b ? 74.0 : 79.0, 0, z_roof_top - 0.2 + explode * 3.1])
+        translate([(is_car_b ? 74.0 : 79.0) * s, 0, z_roof_top - 0.15 + explode * 2.4])
             roof_panel_dark_gray();
 
+    // 8. Front Car A ONLY: Tall Z-Pantograph + Holiday Wreath & Red Bow!
     if (!is_car_b) {
-        // Authentic Tall Lean #3656 Single-Arm Z-Pantograph on Car A roof!
         color(col_charcoal)
-            translate([58.0, 0, z_roof_top + 0.9 + explode * 3.3]) {
-                translate([0, 5.3, 0])
-                    rotate([90, 0, 0])
-                        pantograph_z_arm();
-                translate([2.2, 0, 22.8 + explode * 0.5])
-                    pantograph_shoe();
+            translate([96.0 * s, 0, z_roof_top + 0.35 + explode * 2.8]) {
+                rotate([90, 0, 0]) translate([0, 0, -3.5 * s]) pantograph_z_arm();
+                translate([14.0 * s, 0, 21.8 * s]) rotate([0, 0, 90]) pantograph_shoe();
             }
-        // Optional Snap-On Christmas Wreath on Front Green Nose (between stacked headlights!)
-        translate([sec_len + 1.9 + explode * 2.0, 0, 19.8 + explode * 0.4])
-            rotate([0, 90, 0]) {
-                color([0.03, 0.38, 0.14]) christmas_wreath_green();
-                color(col_red) translate([4.0, 0, 1.9]) rotate([0, 0, 90]) christmas_wreath_bow_red();
-            }
-    } else {
-        // Disguised Rooftop Circular HVAC Fan PWM Speed Knob on Car B!
-        color(col_charcoal)
-            translate([-pwm_knob_x - sec_x_start, 0, z_roof_top + 1.4 + explode * 3.3])
-                hvac_speed_knob();
+        color([0.05, 0.42, 0.14])
+            translate([sec_len + 0.9 + explode * 1.2, 0, 19.8 * s + explode * 0.4])
+                rotate([0, 90, 0]) christmas_wreath_green();
+        color(col_red)
+            translate([sec_len + 2.0 + explode * 1.3, 0, 14.8 * s + explode * 0.4])
+                rotate([90, 0, 90]) christmas_wreath_bow_red();
     }
 }
 
-// =============================================================================
-// DECORATED FINISHING OVERLAY (Laser-Cut Smoked Glowing Windows + #3656 Decals!)
-// =============================================================================
 module mbta_t_roundel_3d() {
-    // Faces +Z, Ø5.8 mm!
-    color([0.97, 0.97, 0.97]) cylinder(d=5.8, h=0.25, $fn=32);
-    color([0.08, 0.08, 0.09]) {
+    s = ho_scale;
+    color([0.97, 0.97, 0.97]) cylinder(d=5.8 * s, h=0.25, $fn=32);
+    color([0.07, 0.08, 0.09]) translate([0, 0, 0.16]) {
         difference() {
-            cylinder(d=5.6, h=0.35, $fn=32);
-            translate([0, 0, -0.1]) cylinder(d=4.6, h=0.6, $fn=32);
+            cylinder(d=5.6 * s, h=0.14, $fn=32);
+            translate([0, 0, -0.05]) cylinder(d=4.6 * s, h=0.25, $fn=32);
         }
-        // Bold Helvetica 'T'
-        translate([-1.75, 0.55, 0]) cube([3.5, 0.95, 0.35]);
-        translate([-0.55, -2.0, 0]) cube([1.1, 2.8, 0.35]);
+        translate([-1.75 * s,  0.6 * s, 0]) cube([3.5 * s, 0.8 * s, 0.15]);
+        translate([-0.42 * s, -1.9 * s, 0]) cube([0.84 * s, 2.7 * s, 0.15]);
     }
 }
 
 module decorated_overlay(is_car_b=false) {
+    s = ho_scale;
     l_base = sec_len - nose_rake_x;
+    win_cz = 35.0 * s;
 
-    // 1. Laser-Cut Smoked Acrylic Side Window Glazing (hides yellow TT motor & blue PCB!)
-    // Warm golden-smoked tint as if cabin LEDs are softly glowing behind dark smoked glass!
+    // 1. Laser-Cut 1.5mm Smoked Acrylic Windows with Warm Christmas Cabin Glow!
     for (sy = [-1, 1]) {
-        color([0.16, 0.17, 0.16])
-            translate([6.0, sy > 0 ? car_inner_w/2 - 1.4 : -(car_inner_w/2 - 0.2), z_green_top + 1.0])
-                cube([136.0, 1.2, 14.0]);
-        // Warm illuminated inner glow diffuser backing right behind the smoked glass!
-        color([0.98, 0.86, 0.56])
-            translate([7.0, sy > 0 ? car_inner_w/2 - 2.1 : -(car_inner_w/2 - 1.5), z_green_top + 1.5])
-                cube([134.0, 0.5, 13.0]);
+        color([0.22, 0.18, 0.12, 0.85])
+            translate([6.0 * s, sy * (car_w/2 - 1.65), z_green_top + 1.0])
+                cube([sec_len - 13.0 * s, 0.9, (z_white_top - z_green_top) - 2.0]);
+        // Warm glowing interior backing
+        color([1.0, 0.84, 0.45, 0.92])
+            translate([7.0 * s, sy * (car_w/2 - 2.4), z_green_top + 1.4])
+                cube([sec_len - 15.0 * s, 0.5, (z_white_top - z_green_top) - 2.8]);
     }
-    // Front Split Windshield Smoked Acrylic Glazing + Opaque Cab Bulkhead (completely masks yellow TT motor!)
-    color([0.14, 0.16, 0.18])
-        translate([sec_len - 3.6, 0, 34.8])
-            rotate([0, -7.5, 0])
-                cube([1.2, 34.0, 13.8], center=true);
 
-    // 2. Backlit Glowing Amber 'D RIVERSIDE' Destination Sign behind Sign Pod!
-    color([0.05, 0.06, 0.07])
-        translate([l_base - 2.6, -10.4, z_white_top + 0.9])
-            cube([1.0, 20.8, 3.2]);
-    color([0.98, 0.84, 0.22])
-        translate([l_base - 1.55, 0, z_white_top + 2.5])
-            rotate([90, 0, 90])
-                linear_extrude(height=0.5)
-                    text("D RIVERSIDE", size=2.1, halign="center", valign="center", font="DejaVu Sans:style=Bold");
-
-    // 3. MBTA 'T' Side Roundels on Embossed Green Medallions (both sides!)
-    translate([112.5, -car_w/2 - 0.22, 22.8]) rotate([90, 0, 0]) mbta_t_roundel_3d();
-    translate([112.5,  car_w/2 + 0.22, 22.8]) rotate([-90, 0, 0]) mbta_t_roundel_3d();
-
-    // 4. Crisp '3656' Fleet Numbers (Small black-on-white beside bellows + white on front green nose!)
-    color([0.10, 0.10, 0.11]) {
-        translate([6.2, -car_w/2 - 0.18, 29.2])
-            rotate([90, 0, 0])
-                linear_extrude(height=0.25)
-                    text("3656", size=2.3, halign="center", valign="center", font="DejaVu Sans:style=Bold");
-        translate([6.2,  car_w/2 + 0.18, 29.2])
-            rotate([90, 0, 180])
-                linear_extrude(height=0.25)
-                    text("3656", size=2.3, halign="center", valign="center", font="DejaVu Sans:style=Bold");
-    }
-    // White '3656' on upper green nose (visible cleanly above wreath or on Car B!)
-    color([0.98, 0.98, 0.98])
-        translate([sec_len + 0.05, 0, is_car_b ? 21.8 : 24.4])
-            rotate([90, 0, 90])
-                linear_extrude(height=0.25)
-                    text("3656", size=2.6, halign="center", valign="center", font="DejaVu Sans:style=Bold");
-
-    // 5. Blue Accessibility Icon Badge (lower-left front green nose + beside front boarding door!)
-    color([0.05, 0.34, 0.72])
-        translate([sec_len + 0.05, -10.8, 16.4])
-            cube([0.25, 3.4, 4.0], center=true);
-    color([0.98, 0.98, 0.98])
-        translate([sec_len + 0.22, -10.8, 16.4])
-            rotate([90, 0, 90])
-                linear_extrude(height=0.18)
-                    circle(r=1.0, $fn=16);
-
-    // 6. Iconic #3656 Thin Vertical Red Safety Stripe on Front Boarding Door Leading Edge (+Y side!)
-    color([0.82, 0.10, 0.12])
-        translate([121.6, car_w/2 - 0.15, z_skirt_bot + 4.4])
-            cube([1.6, 0.45, z_white_top - z_skirt_bot - 6.0]);
-
-    // 7. Chrome / Silver Outer Rings around Stacked Headlights!
+    // 2. Crisp MBTA "T" Roundels & "3656" Car Numbers on both flanks
     for (sy = [-1, 1]) {
-        color([0.85, 0.88, 0.91]) {
-            translate([sec_len + 0.35, sy * 15.2, 22.0])
-                rotate([0, 90, 0]) difference() { cylinder(d=4.5, h=0.45); translate([0,0,-0.1]) cylinder(d=3.3, h=0.7); }
-            translate([sec_len + 0.35, sy * 15.2, 17.5])
-                rotate([0, 90, 0]) difference() { cylinder(d=4.7, h=0.45); translate([0,0,-0.1]) cylinder(d=3.5, h=0.7); }
-        }
+        translate([112.5 * s, sy * (car_w/2 + 0.12), 22.8 * s])
+            rotate([sy > 0 ? -90 : 90, 0, 0]) mbta_t_roundel_3d();
+        color([0.96, 0.96, 0.96])
+            translate([131.0 * s, sy * (car_w/2 + 0.18), 22.8 * s])
+                rotate([90, 0, sy > 0 ? 180 : 0])
+                    linear_extrude(height=0.14)
+                        text("3656", size=2.45 * s, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+    }
+
+    // 3. Illuminated Backlit "D RIVERSIDE" / "D FENWAY" Destination Sign
+    color([0.98, 0.78, 0.18])
+        translate([l_base - 1.55 * s, 0, z_white_top + 2.5 * s])
+            rotate([90, 0, 90])
+                linear_extrude(height=0.22)
+                    text(is_car_b ? "D  FENWAY" : "D  RESERVOIR",
+                         size=2.3 * s, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+
+    // 4. Red Passenger Door Safety Trim
+    color([0.82, 0.11, 0.13]) {
+        translate([30.5 * s, -car_w/2 - 0.18, z_skirt_bot + 2.6])
+            cube([2.2 * s, 0.22, (z_green_top - z_skirt_bot) - 3.6]);
+        translate([122.0 * s, car_w/2 - 0.04, z_skirt_bot + 2.6])
+            cube([2.2 * s, 0.22, (z_green_top - z_skirt_bot) - 3.6]);
     }
 }
 
 module car_section_body_decorated(is_car_b=false, explode=0, decorated=false) {
     car_section_body(is_car_b=is_car_b, explode=explode);
-    if (decorated) decorated_overlay(is_car_b=is_car_b);
+    if (decorated && explode == 0) decorated_overlay(is_car_b=is_car_b);
 }
 
-module full_train(explode=0, cutaway=false, decorated=false) {
-    // Track underneath (3 straights)
-    color(col_track)
-        translate([-210, 0, -rail_top_z]) {
-            track_straight(straight_len);
-            translate([straight_len, 0, 0]) track_straight(straight_len);
-            translate([2*straight_len, 0, 0]) track_straight(straight_len);
-        }
+module full_train(explode=0, cutaway=false, decorated=false, show_track=true) {
+    if (show_track) {
+        color(col_track)
+            translate([-straight_len * 1.5, 0, -rail_top_z]) {
+                track_straight(straight_len);
+                translate([straight_len, 0, 0]) track_straight(straight_len);
+                translate([2*straight_len, 0, 0]) track_straight(straight_len);
+            }
+    }
 
-    // --- 3 BOGIES ---
+    // --- 3 HO BOGIES ---
     translate([bogie_pivot_x, 0, 0]) {
         color(col_charcoal) bogie_powered_half(side=-1);
         color(col_charcoal) bogie_powered_half(side=1);
         wheelset_drive(drive_axle_dx);
         wheelset_idler(trail_axle_dx);
-        if (!decorated) color(col_yellow) tt_motor_envelope(clearance=0);
+        if (!decorated) color(col_motor) n20_worm_envelope(clearance=0);
     }
     translate([0, 0, 0]) {
         color(col_charcoal) bogie_trailing();
@@ -258,25 +210,30 @@ module full_train(explode=0, cutaway=false, decorated=false) {
         wheelset_idler( bogie_wb_trail/2);
     }
 
-    // --- CHASSIS DECKS & INTERNAL ELECTRONICS ---
+    // --- HO CHASSIS DECKS & INTERNAL ELECTRONICS (All hidden BELOW window line!) ---
     color([0.36, 0.38, 0.40]) chassis_car_a();
     color([0.36, 0.38, 0.40]) chassis_car_b();
-    color([0.36, 0.38, 0.40]) translate([0, 0, explode * 0.6]) pwm_shelf_car_b();
 
     if (!decorated) {
+        // Car A: Slim Adafruit #3898 400mAh LiPo (36 x 17 x 7.8 mm)
         color(col_lipo)
-            translate([-83.0, -17.0, z_deck_top + 0.3]) cube([62.0, 34.0, 6.2]);
+            translate([15.0, -8.5, z_deck_top + 0.3]) cube([36.0, 17.0, 7.8]);
+        // Car B Front: Stacked QT Py #4600 + Charger BFF #5397 (22 x 18 x 9.5 mm)
         color(col_pcb)
-            translate([pwm_knob_x - 16.0, -16.0, 24.2 + explode * 0.6]) cube([32.0, 32.0, 14.0]);
-        color([0.85, 0.85, 0.88])
-            translate([pwm_knob_x, 0, 38.0 + explode * 0.6]) cylinder(d=6.0, h=16.5);
-        color(col_pcb)
-            translate([-153.5, -9.5, z_deck_top + 3.2]) cube([24.0, 19.0, 7.2]);
+            translate([qtpy_x - 11.0, -9.0, z_deck_top + 0.4]) cube([22.0, 18.0, 9.5]);
+        // Car B Middle: DRV8833 Motor Driver #3297 (26 x 18 x 4 mm)
+        color([0.12, 0.48, 0.28])
+            translate([drv_x - 13.0, -9.0, z_deck_top + 0.4]) cube([26.0, 18.0, 4.0]);
+        // Car B Rear: Optional Real Ø22mm Brass Bell + Adafruit #2776 5V Solenoid!
+        color([0.45, 0.47, 0.50])
+            translate([-88.0, 0, z_deck_top + 4.0]) bell_solenoid_mount_car_b();
+        color(col_brass)
+            translate([-76.2, 0, z_deck_top + 11.0]) cylinder(d=22.0, h=8.0, $fn=32);
     }
 
     // --- CENTER ARCHED ACCORDION BELLOWS ---
     color(col_bellows)
-        translate([0, 0, explode * 0.5])
+        translate([0, 0, explode * 0.4])
             articulation_bellows();
 
     // --- 2-SECTION ARTICULATED #3656 TYPE 7 BODIES ---
@@ -292,12 +249,64 @@ module full_train(explode=0, cutaway=false, decorated=false) {
                 translate([sec_x_start, 0, 0]) car_section_body(is_car_b=false, explode=0);
                 translate([-sec_x_start, 0, 0]) rotate([0, 0, 180]) car_section_body(is_car_b=true, explode=0);
             }
-            translate([-200, -40, 0]) cube([400, 40.5, 90]);
+            translate([-140, -35, -5]) cube([280, 35, 80]);
         }
     }
 }
 
-if (view_mode == "assembled") full_train(explode=0, cutaway=false, decorated=false);
-if (view_mode == "decorated") full_train(explode=0, cutaway=false, decorated=true);
-if (view_mode == "exploded")  full_train(explode=9, cutaway=false, decorated=false);
-if (view_mode == "cutaway")   full_train(explode=0, cutaway=true,  decorated=false);
+// =============================================================================
+// FULL 38" BOSTON GREEN LINE D-BRANCH DIORAMA: RESERVOIR TUNNEL <-> FENWAY BRIDGE!
+// =============================================================================
+module d_branch_full_diorama() {
+    d_plat_h = rail_top_z + 2.8;
+    // 7x 135mm HO Straight Plastic Tracks (X = 0 .. 945mm = 37.2") + Bumpers = 38.2"!
+    color(col_track) {
+        track_bumper_male();
+        for (i = [0 : 6]) {
+            translate([i * straight_len, 0, 0]) track_straight(straight_len);
+        }
+        translate([7 * straight_len, 0, 0]) track_bumper_female();
+    }
+
+    // 1. LEFT: RESERVOIR STONE TUNNEL PORTAL CAVE + BARREL-VAULT HEADHOUSE (X = -14..98)
+    color(col_stone)
+        translate([-14.0, 0, 0]) station_reservoir_tunnel_cave();
+    color(col_concrete)
+        translate([102.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false);
+
+    // 2. CENTER: LONGWOOD STOP (CURVED FENWAY-STYLE SHELTER + "T" LOLLIPOP SIGN) (X = 460..565)
+    color(col_concrete)
+        translate([460.0, 18.0, 0]) mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true);
+    color(col_silver)
+        translate([478.0, 36.5, d_plat_h]) mbta_curved_shelter(shel_l=68.0, post_count=2);
+    color(col_white)
+        translate([555.0, 28.0, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
+
+    // 3. RIGHT: ROMANTICIZED FENWAY / PARK DRIVE STONE-AND-IRON OVERPASS BRIDGE + CATENARY GANTRY! (X = 710..768)
+    color(col_stone) {
+        translate([710.0, -48.0, 0]) fenway_bridge_pier();
+        translate([710.0,  22.0, 0]) fenway_bridge_pier();
+    }
+    color(col_girder)
+        translate([710.0, -48.0, 54.0]) fenway_bridge_deck();
+    color(col_charcoal)
+        translate([702.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
+
+    // 4. FAR RIGHT: FENWAY STATION PLATFORM + CURVED SHELTER + "T" SIGN (X = 782..907)
+    color(col_concrete)
+        translate([782.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=true);
+    color(col_silver)
+        translate([802.0, 37.5, d_plat_h]) mbta_curved_shelter(shel_l=82.0, post_count=3);
+    color(col_white)
+        translate([897.0, 28.5, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
+
+    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY CRUISING FROM RESERVOIR TOWARD LONGWOOD!
+    translate([330.0, 0, rail_top_z])
+        full_train(explode=0, cutaway=false, decorated=true, show_track=false);
+}
+
+if (view_mode == "assembled") full_train(explode=0,    cutaway=false, decorated=false);
+if (view_mode == "decorated") full_train(explode=0,    cutaway=false, decorated=true);
+if (view_mode == "exploded")  full_train(explode=12.0, cutaway=false, decorated=false);
+if (view_mode == "cutaway")   full_train(explode=0,    cutaway=true,  decorated=false);
+if (view_mode == "diorama")   d_branch_full_diorama();

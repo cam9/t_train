@@ -1,125 +1,145 @@
 // =============================================================================
-// MBTA Green Line Kinki Sharyo Type 7 (#3656) — 1:64 Hot Wheels / S-Scale
-// Master Parametric Dimensions — Single Source of Truth (v3.0 Photorealistic)
-// Target Printer: Prusa MINI+ (180 x 180 x 180 mm, 0.4 mm nozzle, single color)
+// MBTA Green Line Kinki Sharyo Type 7 (#3656) — 1:87 HO-Scale ("Hot Wheels Width")
+// Master Parametric Dimensions — Single Source of Truth (v4.0 Reservoir <-> Fenway)
+// Target Printer: Prusa MINI+ (180 x 180 x 180 mm, 0.4 mm nozzle, single extruder)
 // =============================================================================
 
-$fn = 48; // Smooth fillets, curved roof arch, and rounded cab corners
+$fn = 48; // Smooth fillets, curved roof arch, stone arches, and rounded cab corners
+
+// --- Master Scale Factor Relative to v3.2 1:64 Body Geometry ---
+// Real Type 7: 74 ft (22,555 mm) long, 8 ft 8 in (2,642 mm) wide, 11 ft 10 in (3,607 mm) tall
+// At ho_scale = 0.73 (exact 1:87.7 HO Scale):
+//   Total 2-Section Length = 229.2 mm (9.02")  |  Width = 30.66 mm (1.21", Hot Wheels width!)
+//   Body Height (rail to roof crown) = 36.8 mm (1.45", < 1/3 of a 12 oz soda can!)
+ho_scale = 0.73;
 
 // --- Print Tolerances (Prusa MINI+ PLA, 0.15-0.20mm layers) ---
-tol_press = 0.15;   // Press-fit (wheels on axles / TT shaft)
-tol_snap  = 0.25;   // Interlocking color bands, track dovetails, roof tabs, snap-in bezels
-tol_loose = 0.40;   // Rotating kingpins, clearance holes
+tol_press = 0.15;   // Press-fit (wheels on GW1812-N20 3mm D-shaft, magnet pockets)
+tol_snap  = 0.22;   // Interlocking color bands, track dovetails, roof tabs, station joints
+tol_loose = 0.35;   // Rotating kingpins, idler wheel axles, clearance holes
 
-// --- Track System (True 1:64 S-Gauge: 1435mm / 64 = 22.42mm) ---
-track_gauge      = 22.4;   // Inside rail-to-rail distance
-rail_w           = 2.4;    // Railhead width
-rail_h           = 6.0;    // Rail height above ties (clears TT gearbox by +3.0mm)
-rail_center_half = (track_gauge + rail_w) / 2; // 12.4 mm
-tie_w            = 38.0;   // Tie / roadbed width
-tie_h            = 3.0;    // Tie thickness
-rail_top_z       = tie_h + rail_h; // 9.0 mm above table
+// --- Track System (True 1:87 HO-Gauge: 1435 mm / 87 = 16.49 mm -> 16.5 mm!) ---
+track_gauge      = 16.5;   // Inside rail-to-rail distance (true HO gauge!)
+rail_w           = 1.9;    // Crisp printable railhead width (4-5 perimeters on 0.4mm nozzle)
+rail_h           = 4.6;    // Rail height above ties (clears GW1812-N20 gearbox cleanly)
+rail_center_half = (track_gauge + rail_w) / 2; // 9.20 mm
+tie_w            = 28.5;   // Tie / ballast width (1.12" slim credenza footprint!)
+tie_h            = 2.8;    // Tie thickness (houses 2mm thick hidden neodymium station magnets!)
+rail_top_z       = tie_h + rail_h; // 7.4 mm above tabletop
 
-// Track Segment Geometries (all fit comfortably on 180x180mm Prusa MINI bed)
-straight_len     = 140.0;  // 140mm straight (prints 3 per bed)
-curve_r_std      = 250.0;  // Standard R=250mm centerline curve
-curve_ang_std    = 30.0;   // 30 deg -> 12 per circle (5.15 ft); +2 str = 6.07 ft; +4 str = 7.00 ft
-curve_r_large    = 360.0;  // Optional large-tree R=360mm curve
-curve_ang_large  = 22.5;   // 22.5 deg -> 16 per circle (7.42 ft)
+// Track Segment Geometries (7x 135mm straights + 2x bumpers = 970 mm = 38.2" exact!)
+straight_len     = 135.0;  // 135mm straight (fits 4 per Prusa MINI+ bed! 7x = 37.2")
+curve_r_std      = 175.0;  // Optional future-expansion R=175mm HO curve (15" wide oval)
+curve_ang_std    = 30.0;   // 30 deg -> 12 per circle
 
-// Track Dovetail Connector
-dt_neck          = 8.0;
-dt_head          = 12.0;
-dt_len           = 7.5;
+// Track Dovetail Connector (sized cleanly for 1:87 HO)
+dt_neck          = 6.0;
+dt_head          = 9.2;
+dt_len           = 6.0;
 
-// --- Wheels, Bearings & Axles ---
-wheel_tread_d    = 16.0;   // Tread diameter (O-ring brings drive wheel to ~16.6mm)
-wheel_flange_d   = 19.0;   // Flange outer diameter (1.5mm flange depth)
-wheel_flange_w   = 1.1;    // Flange thickness
-wheel_tread_w    = 4.0;    // Tread width (spans railhead 11.2..13.6mm)
-wheel_y_flange   = 9.9;    // Inner face of flange (rail inner edge is 11.2mm -> 1.3mm total play)
-axle_z           = 8.0;    // Axle centerline height above railhead (Z=0 is railhead in train coords)
+// Underside Neodymium Station Magnet Pockets (for 5x2 mm or 6x2 mm disc magnets)
+mag_pocket_d     = 6.25;
+mag_pocket_h     = 2.15;
 
-axle_d           = 3.0;    // 3mm stainless steel dowel/rod axle
-axle_len         = 32.0;   // Spans inside-frame bearings + both wheels
-bearing_od       = 7.0;    // 683ZZ bearing OD
-bearing_id       = 3.0;    // 683ZZ bearing ID
-bearing_w        = 3.0;    // 683ZZ bearing width
+// --- Wheels & Axles (1:87 HO — Prototype 28" Light-Rail Wheel = 11.6mm tread) ---
+wheel_tread_d    = 11.6;   // Tread diameter (O-ring brings drive wheel to ~12.0mm)
+wheel_flange_d   = 13.8;   // Flange outer diameter (1.1mm crisp flange depth)
+wheel_flange_w   = 0.95;   // Flange thickness
+wheel_tread_w    = 3.2;    // Tread width (spans railhead 8.25..10.15mm cleanly)
+wheel_y_flange   = 7.35;   // Inner face of flange (rail inner edge is 8.25mm -> 0.9mm play/side)
+axle_z           = 5.8;    // Axle centerline above railhead (Z=0 is railhead in train coords)
 
-// O-ring Traction Tire Groove (for 12mm ID x 1.5mm CS O-ring)
-oring_groove_w   = 1.7;
-oring_groove_d   = 0.75;
+// Drive Motor: GW1812-N20 Double-Shaft Right-Angle Metal Worm Gearmotor (3V-12V)
+//   Gearbox: 18.1 x 12.0 x 10.2 mm | N20 Motor Tail: 15.2 x 12.0 x 10.0 mm
+//   Dual D-Shaft: Ø3.0 mm (2.5 mm flat), protrudes 10 mm each side (total span ~32 mm)
+n20_gb_l         = 18.1;   // Gearbox length along X
+n20_gb_w         = 12.0;   // Gearbox width along Y (fits inside 14.5mm inner bogie!)
+n20_gb_h         = 10.2;   // Gearbox height along Z (stays 100% BELOW window sill!)
+n20_motor_l      = 16.0;   // N20 motor body length behind gearbox
+n20_shaft_d      = 3.0;    // Ø3.0 mm steel output shaft
+n20_shaft_flat   = 2.5;    // D-cut flat thickness
+n20_shaft_span   = 32.0;   // Tip-to-tip dual shaft length
 
-// --- Adafruit TT Motor (#3777 Plastic 1:48 Quiet OR #3802 All-Metal 1:90) ---
-tt_body_w        = 18.6;   // Width across gearbox housing
-tt_gearbox_h     = 22.4;   // Height of gearbox (rounded Ø22.4mm front nose around output shaft)
-tt_total_len     = 65.0;   // From output shaft center to rear motor cap
-tt_front_nose    = 11.2;   // Radius of rounded front nose around output shaft
-tt_shaft_d       = 5.4;    // Double-flat output shaft OD
-tt_shaft_flat    = 3.66;   // Distance across double flats
-tt_shaft_span    = 37.0;   // Tip-to-tip shaft span
-tt_mount_hole_d  = 3.1;    // M3 mounting holes
-tt_mount_dx      = 20.0;   // Distance from shaft center to vertical M3 mounting hole pair
-tt_mount_dz      = 17.5;   // Center-to-center spacing between upper/lower M3 holes
-tt_tilt_deg      = 26.0;   // Upward tilt angle into Car A (verified roof + trailing axle clearance)
+// Idler Axles: Simple Ø2.0 mm stainless steel dowel pins (24 mm long) or M2x25 screws
+idler_axle_d     = 2.0;
+idler_axle_len   = 24.0;
+
+// O-ring Traction Tire Groove (for 8 mm ID x 1.5 mm CS silicone O-ring)
+oring_groove_w   = 1.6;
+oring_groove_d   = 0.65;
 
 // =============================================================================
-// MBTA KINKI SHARYO TYPE 7 (#3656) — 2-SECTION ARTICULATED ARCHITECTURE
-// Real Type 7: 74ft (22,555mm) long, 8ft 8in (2,642mm) wide, 11ft 10in (3,607mm) tall
+// MBTA KINKI SHARYO TYPE 7 (#3656) — 1:87 HO 2-SECTION ARTICULATED ARCHITECTURE
 // World Coordinate Convention:
 //   Z = 0 at Railhead top
 //   X = 0 at Center Jacobs Articulation Kingpin (under central bellows!)
-//   +X forward into Car A (Motorized), -X backward into Car B (Battery/Controls)
+//   +X forward into Car A (Motorized + LiPo + Reed Switch)
+//   -X backward into Car B (QT Py Auto-Shuttle + DRV8833 + Optional Ø22mm Brass Bell)
 // =============================================================================
-car_w            = 42.0;   // Outer body width (real 2642/64 = 41.3mm)
-car_w_roof       = 40.6;   // Subtle sleek taper at upper cantrail
-wall_t           = 2.0;    // Shell wall thickness
-car_inner_w      = car_w - 2 * wall_t; // 38.0 mm
+// Reference v3.2 1:64 base values (used inside scaled body geometry)
+s64_car_w        = 42.0;
+s64_car_w_roof   = 40.6;
+s64_wall_t       = 2.0;
+s64_sec_len      = 150.0;
+s64_artic_gap    = 14.0;
+s64_nose_r       = 4.2;
+s64_nose_rake_x  = 2.8;
+s64_z_skirt_bot  = 10.2;
+s64_z_deck_top   = 12.5;
+s64_z_green_top  = 26.8;
+s64_z_white_top  = 43.0;
+s64_z_roof_top   = 50.4;
+s64_lip_h        = 1.6;
 
-sec_len          = 150.0;  // Length of each articulated section (fits 180mm Prusa MINI bed!)
-artic_gap        = 14.0;   // Central articulation gap filled by ribbed accordion bellows
-sec_x_start      = artic_gap / 2;       // ±7.0 mm from Center Jacobs Kingpin
-sec_x_end        = sec_x_start + sec_len; // ±157.0 mm (front/rear cab noses!)
+// Actual 1:87 HO Dimensions (mm)
+car_w            = s64_car_w * ho_scale;       // 30.66 mm (1.21" — Hot Wheels width!)
+car_w_roof       = s64_car_w_roof * ho_scale;  // 29.64 mm
+wall_t           = s64_wall_t * ho_scale;      // 1.46 mm (3 crisp perimeters on 0.4mm nozzle)
+car_inner_w      = car_w - 2 * wall_t;         // 27.74 mm clear lower interior width!
 
-nose_corner_r    = 4.2;    // Iconic Type 7 rounded wrap-around cab corners!
-nose_rake_x      = 2.8;    // Authentic ~7.5 deg aerodynamic windshield rake from beltline to brow!
+sec_len          = s64_sec_len * ho_scale;     // 109.50 mm (4.31" per section)
+artic_gap        = s64_artic_gap * ho_scale;   // 10.22 mm center bellows gap
+sec_x_start      = artic_gap / 2;              // ±5.11 mm from Center Jacobs Kingpin
+sec_x_end        = sec_x_start + sec_len;      // ±114.61 mm (229.2 mm = 9.02" total!)
+
+nose_corner_r    = s64_nose_r * ho_scale;      // 3.07 mm
+nose_rake_x      = s64_nose_rake_x * ho_scale; // 2.04 mm
 
 // Bogie Pivot Positions (symmetric 3-truck Jacobs layout!)
-bogie_pivot_x    = 110.0;  // Car A front pivot at +110mm, Car B rear pivot at -110mm
-bogie_wb_trail   = 28.0;   // Center Jacobs & Rear bogie wheelbase
-bogie_wb_drive   = 34.0;   // Front powered bogie wheelbase (driven axle +132, trail +98)
-drive_axle_dx    = 22.0;   // Driven axle is +22mm ahead of Front Bogie pivot (+132mm)
-trail_axle_dx    = -12.0;  // Trailing axle is -12mm behind Front Bogie pivot (+98mm)
+bogie_pivot_x    = 80.3;   // Car A front pivot at +80.3mm, Car B rear pivot at -80.3mm
+bogie_wb_trail   = 20.4;   // Center Jacobs & Rear bogie wheelbase
+bogie_wb_drive   = 22.0;   // Front powered bogie wheelbase (drive +11, trail -11)
+drive_axle_dx    = 11.0;   // Driven axle is +11mm ahead of Front Bogie pivot (+91.3mm)
+trail_axle_dx    = -11.0;  // Trailing axle is -11mm behind Front Bogie pivot (+69.3mm)
 
-// --- Vertical Color-Layer Z-Levels (Photo-Exact #3656 Proportions!) ---
-// 1. MBTA GREEN (#00843D)   : Full Lower Body & Cab Nose (Z = 10.2 .. 26.8 mm, 16.6mm = 41.3%)
-// 2. CRISP WHITE            : Tall Panoramic Window Band (Z = 26.8 .. 43.0 mm, 16.2mm = 40.3%)
-// 3. SILVER / LIGHT GRAY    : Sleek Arched Streamlined Roof (Z = 43.0 .. 50.4 mm, 7.4mm = 18.4%)
-z_skirt_bot      = 10.2;   // Bottom edge of MBTA Green lower body
-z_deck_top       = 12.5;   // Top of 2.2mm chassis floor deck
-z_green_top      = 26.8;   // Beltline seam: Green lower body -> White window band (16.6mm tall!)
-z_white_top      = 43.0;   // Cantrail seam: White window band -> Curved Silver Roof (16.2mm tall!)
-z_roof_top       = 50.4;   // Crown of sleek arched Silver-Gray roof (7.4mm arch, clears TT motor by +2.5mm!)
-lip_h            = 1.6;    // Interlocking registration lip height between color bands
+// Vertical Color-Layer Z-Levels (Photo-Exact #3656 Proportions at 1:87 HO!)
+z_skirt_bot      = s64_z_skirt_bot * ho_scale; // 7.45 mm
+z_deck_top       = s64_z_deck_top * ho_scale;  // 9.13 mm (top of 1.8mm chassis deck)
+z_green_top      = s64_z_green_top * ho_scale; // 19.56 mm (beltline: Green -> White)
+z_white_top      = s64_z_white_top * ho_scale; // 31.39 mm (cantrail: White -> Silver Roof)
+z_roof_top       = s64_z_roof_top * ho_scale;  // 36.79 mm (1.45" tall crown!)
+lip_h            = s64_lip_h * ho_scale;       // 1.17 mm
 
-// --- Electronics Dimensions (Car B: X = -7 .. -157) ---
-// Adafruit #258 1200mAh 3.7V LiPo (62 x 34 x 6.2 mm)
-lipo_len         = 66.0;   // Bay X = -18 .. -84 mm
-lipo_w           = 35.5;
-lipo_h           = 7.5;
+// --- Onboard Electronics Dimensions (Exact 1:1 Unscaled Hardware mm!) ---
+// Car A: Adafruit #3898 Slim 3.7V 400mAh LiPo (36 x 17 x 7.8 mm)
+lipo_len         = 38.0;   // Bay X = +14 .. +52 mm (flat behind GW1812-N20 motor!)
+lipo_w           = 18.0;
+lipo_h           = 8.4;
 
-// 1803BK Low-Voltage PWM Speed Controller (32 x 32 x 14 mm)
-pwm_len          = 33.5;
-pwm_w            = 33.5;
-pwm_knob_x       = -52.0;  // Centered above LiPo bay; exits through Car B's circular HVAC fan shroud!
-pwm_shaft_d      = 7.5;
+// Car B Front: Stacked Adafruit QT Py SAMD21 (#4600) + LiPo Charger BFF (#5397) (22 x 18 x 10 mm)
+qtpy_len         = 23.0;
+qtpy_w           = 18.8;
+qtpy_x           = -24.0;  // Centered at X = -24mm (USB-C accessible through belly hatch!)
 
-// Adafruit #4410 USB-C Micro-Lipo Charger (24 x 19 x 7.2 mm)
-chg_len          = 25.0;
-chg_w            = 20.5;
-chg_h            = 8.0;
-usbc_w           = 10.0;
-usbc_h           = 4.5;
+// Car B Middle: Adafruit DRV8833 Dual H-Bridge Motor Driver (#3297) (26 x 18 x 4 mm)
+drv_len          = 27.0;
+drv_w            = 18.8;
+drv_x            = -53.0;  // Centered at X = -53mm
 
-// LEDs (3mm standard T1)
-led_3mm_d        = 3.25;
+// Car B Rear Optional Bell Bay (X = -70 .. -108 mm):
+//   Adafruit #2776 5V Mini Solenoid (20 x 12 x 11 mm) + Ø22 mm solid brass mini bell dome
+bell_dome_d      = 22.5;
+
+// LEDs
+led_3mm_d        = 3.15;   // Standard 3mm warm-white lower headlight & interior LEDs
+led_18mm_d       = 2.00;   // 1.8mm mini red upper taillight/marker LEDs
