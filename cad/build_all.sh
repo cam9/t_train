@@ -134,15 +134,15 @@ xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
     -o "$RENDERS/13_red_line_exploded_multicolor.png" "$CAD/red_line_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1920,880 --colorscheme=Tomorrow \
-    --camera=487,0,66,68,0,22,1300 -D 'view_mode="diorama"' \
+    --camera=493,0,58,68,0,22,1260 -D 'view_mode="diorama"' \
     -o "$RENDERS/14_longfellow_bridge_red_line_diorama.png" "$CAD/red_line_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1920,700 --colorscheme=Tomorrow \
-    --camera=487,0,62,86,0,5,1240 -D 'view_mode="diorama"' \
+    --camera=493,0,54,88,0,4,1200 -D 'view_mode="diorama"' \
     -o "$RENDERS/15_longfellow_bridge_side_elevation.png" "$CAD/red_line_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1600,1150 --colorscheme=Tomorrow \
-    --camera=582,-36,74,56,0,8,450 -D 'view_mode="pylon_closeup"' \
+    --camera=610,-46,56,48,0,18,320 -D 'view_mode="pylon_closeup"' \
     -o "$RENDERS/16_longfellow_pylon_closeup.png" "$CAD/red_line_preview.scad"
 
 echo "=== Build Complete! ==="

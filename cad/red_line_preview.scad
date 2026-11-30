@@ -30,7 +30,7 @@ lf_deck_t    = 5.8;
 lf_track_z   = 22.0;
 lf_w         = 78.0;
 lf_span_l    = 162.0;
-lf_pier_l    = 66.0;
+lf_pier_l    = 72.0;
 lf_ramp_half = 170.0;
 
 view_mode = "diorama"; // "assembled" | "exploded" | "diorama" | "pylon_closeup"
@@ -60,7 +60,6 @@ module red_line_half_body(explode=0) {
     color(col_silver) translate([0, 0, explode * 2.8]) red_line_roof_silver();
     color(col_black)  translate([rl_half_l - 2.2 + explode * 0.9, 0, rl_z_bot + 0.2 + explode * 0.4]) red_line_bumper_black();
     if (explode == 0) {
-        // Warm glowing cabin windows & headlights
         for (sy = [-1, 1]) {
             color(col_glow)
                 translate([3.0, sy * (rl_w/2 - 2.2), rl_z_red_top + 1.5])
@@ -86,7 +85,6 @@ module red_line_full_car(explode=0, show_track=true) {
                 translate([2*straight_len, 0, 0]) track_straight(straight_len);
             }
     }
-    // 2 HO Bogies (Powered Front + Trailing Rear)
     translate([rl_bogie_x, 0, 0]) {
         color(col_black) bogie_powered_half(side=-1);
         color(col_black) bogie_powered_half(side=1);
@@ -98,37 +96,33 @@ module red_line_full_car(explode=0, show_track=true) {
         rl_wheelset_idler(-bogie_wb_trail/2);
         rl_wheelset_idler( bogie_wb_trail/2);
     }
-    // 2-Piece Interlocking Chassis
     color([0.32, 0.34, 0.36]) {
         red_line_chassis_a();
         red_line_chassis_b();
     }
-    // 2 Interlocking Multi-Color Car Halves (Full 216mm / 8.5" Red Line #1900!)
     translate([explode * 0.6, 0, 0]) red_line_half_body(explode=explode);
     translate([-explode * 0.6, 0, 0]) rotate([0, 0, 180]) red_line_half_body(explode=explode);
 }
 
 // =============================================================================
-// FULL 4-PYLON LONGFELLOW BRIDGE (v4.0) + SMOOTH APPROACH RAMPS + RED LINE #1900!
-// Total Length: 974 mm (38.35"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
+// FULL 4-PYLON LONGFELLOW BRIDGE (v6.0) + SMOOTH APPROACH RAMPS + RED LINE #1900!
+// Total Length: 986 mm (38.8"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
 // =============================================================================
 module longfellow_diorama() {
     x_ru_lo = 0.0;                                // 0
     x_ru_hi = x_ru_lo + lf_ramp_half;             // 170
     x_pier1 = x_ru_hi + lf_ramp_half;             // 340
-    x_span  = x_pier1 + lf_pier_l;                // 406
-    x_pier2 = x_span  + lf_span_l;                // 568
-    x_rd_hi = x_pier2 + lf_pier_l;                // 634
-    x_rd_lo = x_rd_hi + lf_ramp_half;             // 804
-    x_end   = x_rd_lo + lf_ramp_half;             // 974 mm (38.35"!)
+    x_span  = x_pier1 + lf_pier_l;                // 412
+    x_pier2 = x_span  + lf_span_l;                // 574
+    x_rd_hi = x_pier2 + lf_pier_l;                // 646
+    x_rd_lo = x_rd_hi + lf_ramp_half;             // 816
+    x_end   = x_rd_lo + lf_ramp_half;             // 986 mm (38.8"!)
 
-    // Optional flat tabletop Z=0 HO track connectors on both ends (showing seamless snap-in!)
     color(col_black) {
         translate([-straight_len, 0, 0]) track_straight(straight_len);
         translate([x_end, 0, 0])         track_straight(straight_len);
     }
 
-    // Left & Right 2-Piece Graded Approach Ramps + Center Ribbed Steel Arch Span (Dark Cast Iron!)
     color(col_iron) {
         translate([x_ru_lo, 0, 0]) longfellow_ramp_up_lower();
         translate([x_ru_hi, 0, 0]) longfellow_ramp_up_upper();
@@ -137,12 +131,11 @@ module longfellow_diorama() {
         translate([x_rd_lo, 0, 0]) longfellow_ramp_down_lower();
     }
 
-    // 2 Monumental Granite Cutwater Piers + ALL 4 Authentic 8-Sided Salt-and-Pepper Pylons!
     color(col_stone) {
         for (xp = [x_pier1, x_pier2]) {
             translate([xp, 0, 0]) longfellow_bridge_pier();
             for (sy = [-1, 1]) {
-                translate([xp + lf_pier_l/2, sy * 52.0, lf_deck_z + lf_deck_t])
+                translate([xp + lf_pier_l/2, sy * 49.0, lf_deck_z + lf_deck_t])
                     longfellow_salt_pepper_tower();
             }
         }
