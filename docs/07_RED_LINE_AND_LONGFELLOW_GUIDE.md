@@ -4,11 +4,13 @@
 
 ![Red Line #1900 Crossing the 4-Pylon Longfellow Bridge with Approach Ramps](../renders/14_longfellow_bridge_red_line_diorama.png)
 
+![Close-Up of Authentic 8-Sided Salt-and-Pepper Granite Pylons & Viking-Prow Piers](../renders/16_longfellow_pylon_closeup.png)
+
 ![Charles River Side Elevation — 4 Salt-and-Pepper Pylons & Graded Approach Ramps](../renders/15_longfellow_bridge_side_elevation.png)
 
 ---
 
-## 1. What Makes This Red Line `#1900` + Longfellow v2.0 Kit Special
+## 1. What Makes This Red Line `#1900` + Longfellow `v3.0` Kit Special
 - **Authentic `1:87` HO Proportions (`8.50"` / `216 mm` long × `1.34"` / `34 mm` wide × `1.54"` / `39.2 mm` tall):**
   - Splits cleanly at the center subway door into **two `108 mm` interlocking halves** so every single part fits flat on the **Prusa MINI+ (`180 × 180 × 180 mm`)** with **zero supports**!
   - **4-Color Click-Together Stack (Zero Painting!):**
@@ -19,8 +21,9 @@
 - **Motorized *OR* Static Push/Display Build:**
   - **Static Display / Push Toy (\$0 electronics!):** Print `2× bogie_trailing_x2.stl` + `8× idler_wheel_x10.stl` + `4×` `Ø2×25 mm` dowel pins → rolls silky-smooth up and over the Longfellow Bridge!
   - **Motorized Auto-Shuttle (Charles/MGH ↔ Kendall/MIT):** Drop in the **exact same** `GW1812-N20` worm motor (`bogie_powered_L/R` + `drive_wheel_x2` w/ silicone O-ring traction tires!) + `Adafruit #3898` slim LiPo + `QT Py #4600` + `Charger BFF #5397` + `DRV8833 #3297` + [`firmware/green_line_shuttle/code.py`](../firmware/green_line_shuttle/code.py)! The self-braking worm gear + O-ring tires climb the smooth `7.9%` (`4.5°`) grade effortlessly with `4×` traction margin and zero downhill coasting!
-- **Full 4-Pylon Longfellow ("Salt-and-Pepper") Bridge + Smooth Approach Ramps (`36.8"` / `934 mm` total — fits right on a `38–39"` credenza!):**
-  - **ALL 4 Iconic Granite "Salt-and-Pepper Shaker" Pylons** mounted in two matched pairs on **2 Pointed Granite Cutwater Piers** (complete with Viking-ship prow corbels!).
+- **Full 4-Pylon Longfellow ("Salt-and-Pepper") Bridge + Smooth Approach Ramps (`37.6"` / `954 mm` total — fits right on a `38–39"` credenza!):**
+  - **ALL 4 Authentic 8-Sided Granite "Salt-and-Pepper Shaker" Pylons (`40 × 40 × 112 mm` — true `1:87` HO `~3×` train height!):** Battered 8-sided chamfered-octagonal Rockport granite shafts with horizontal ashlar courses, narrow Roman-arched lancet windows + stone sills/keystones, antique lamp brackets, tight stepped octagonal belt-course, recessed 8-sided upper clerestory drum, and iconic **8-ribbed parabolic beehive Salt-and-Pepper dome** + stone urn finial!
+  - **2 Monumental Faceted Granite Cutwater Piers (`56 × 148 mm`)** featuring carved **Viking-ship prows**, framed **Boston/Cambridge City Seal cartouche medallions**, and ashlar masonry coursing!
   - **Center Ribbed Steel Arch Span (`162 mm`)** with ornate snap-in cast-iron balustrade railings (`longfellow_bridge_railing_x2.stl`).
   - **2-Piece Smoothly Lofted Approach Ramps on BOTH Ends (`340 mm` / `13.4"` per side):** Built-in stair-step-free `16.5 mm` HO rails with `45 mm` parabolic vertical easements (zero coupler/belly scraping!), flanking Charles River arches, full-height sliding dovetails at the mid-ramp seams, and standard `Z = 0` snap-fit HO track dovetails on both outer ends!
 

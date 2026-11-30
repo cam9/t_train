@@ -30,10 +30,10 @@ lf_deck_t    = 5.8;
 lf_track_z   = 22.0;
 lf_w         = 78.0;
 lf_span_l    = 162.0;
-lf_pier_l    = 46.0;
+lf_pier_l    = 56.0;
 lf_ramp_half = 170.0;
 
-view_mode = "diorama"; // "assembled" | "exploded" | "diorama"
+view_mode = "diorama"; // "assembled" | "exploded" | "diorama" | "pylon_closeup"
 
 module rl_wheelset_idler(ax_x) {
     for (sy = [-1, 1]) {
@@ -109,18 +109,18 @@ module red_line_full_car(explode=0, show_track=true) {
 }
 
 // =============================================================================
-// FULL 4-PYLON LONGFELLOW BRIDGE + SMOOTH APPROACH RAMPS + RED LINE #1900!
-// Total Length: 934 mm (36.8"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
+// FULL 4-PYLON LONGFELLOW BRIDGE (v3.0) + SMOOTH APPROACH RAMPS + RED LINE #1900!
+// Total Length: 954 mm (37.6"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
 // =============================================================================
 module longfellow_diorama() {
     x_ru_lo = 0.0;                                // 0
     x_ru_hi = x_ru_lo + lf_ramp_half;             // 170
     x_pier1 = x_ru_hi + lf_ramp_half;             // 340
-    x_span  = x_pier1 + lf_pier_l;                // 386
-    x_pier2 = x_span  + lf_span_l;                // 548
-    x_rd_hi = x_pier2 + lf_pier_l;                // 594
-    x_rd_lo = x_rd_hi + lf_ramp_half;             // 764
-    x_end   = x_rd_lo + lf_ramp_half;             // 934 mm (36.8"!)
+    x_span  = x_pier1 + lf_pier_l;                // 396
+    x_pier2 = x_span  + lf_span_l;                // 558
+    x_rd_hi = x_pier2 + lf_pier_l;                // 614
+    x_rd_lo = x_rd_hi + lf_ramp_half;             // 784
+    x_end   = x_rd_lo + lf_ramp_half;             // 954 mm (37.6"!)
 
     // Optional flat tabletop Z=0 HO track connectors on both ends (showing seamless snap-in!)
     color(col_black) {
@@ -137,12 +137,12 @@ module longfellow_diorama() {
         translate([x_rd_lo, 0, 0]) longfellow_ramp_down_lower();
     }
 
-    // 2 Granite Cutwater Piers + ALL 4 Iconic "Salt-and-Pepper Shaker" Pylons!
+    // 2 Monumental Granite Cutwater Piers + ALL 4 Authentic 8-Sided Salt-and-Pepper Pylons!
     color(col_stone) {
         for (xp = [x_pier1, x_pier2]) {
             translate([xp, 0, 0]) longfellow_bridge_pier();
             for (sy = [-1, 1]) {
-                translate([xp + lf_pier_l/2, sy * (lf_w/2 + 8.5), lf_deck_z + lf_deck_t])
+                translate([xp + lf_pier_l/2, sy * (lf_w/2 + 12.5), lf_deck_z + lf_deck_t])
                     longfellow_salt_pepper_tower();
             }
         }
@@ -161,6 +161,7 @@ module longfellow_diorama() {
         red_line_full_car(explode=0, show_track=false);
 }
 
-if (view_mode == "assembled") red_line_full_car(explode=0, show_track=true);
-if (view_mode == "exploded")  red_line_full_car(explode=11.0, show_track=true);
-if (view_mode == "diorama")   longfellow_diorama();
+if (view_mode == "assembled")     red_line_full_car(explode=0, show_track=true);
+if (view_mode == "exploded")      red_line_full_car(explode=11.0, show_track=true);
+if (view_mode == "diorama")       longfellow_diorama();
+if (view_mode == "pylon_closeup") longfellow_diorama();
