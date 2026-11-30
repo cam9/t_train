@@ -11,9 +11,15 @@ A motorized, illuminated, **auto-reversing `1:87` HO-scale ("Hot Wheels width": 
   - **Longwood Stop:** Fenway-style curved cantilevered canopy + MBTA `"T"` lollipop sign (optional `3.2 s` passenger pause!).
   - **Romanticized Fenway / Park Drive Granite-and-Iron Overpass Bridge + Overhead Steel Catenary Gantry + Fenway Station.**
 - **100% Hidden Below-Window Electronics + Drag-and-Drop Firmware:** Powered by a tiny metal **`GW1812-N20` double-shaft worm gearmotor** (self-braking, only `10.2 mm` tall — invisible through the laser-cut smoked acrylic windows!), **`Adafruit #3898` slim `400 mAh` LiPo**, and **`Adafruit QT Py SAMD21 (#4600)` + `Charger BFF (#5397)` + `DRV8833 (#3297)`** running zero-IDE CircuitPython [`firmware/green_line_shuttle/code.py`](firmware/green_line_shuttle/code.py) — automatic soft-start, gentle station braking, directional headlight/taillight flipping, and optional onboard **real solenoid brass *"DING-DING!"* bell**!
-- **37/37 Verified Watertight STLs:** Every part passes `scripts/verify_stls.py` (`Failures: 0`) and fits the Prusa MINI+ with zero supports!
+- **50/50 Verified Watertight STLs:** Every part passes `scripts/verify_stls.py` (`Failures: 0`) and fits the Prusa MINI+ with zero supports!
 
 ![1:87 HO Decorated #3656 CAD Render](renders/08_train_decorated_cad.png)
+
+## Companion Kit: MBTA Red Line `#1900` + Longfellow ("Salt-and-Pepper") Bridge
+- **100% Track-Compatible `1:87` HO Heavy-Rail Subway Car (`8.5"` long):** 4-color click-together stainless silver, bold MBTA Red stripe, matte black 3-door window band, and white diffusers — rolls static OR drops onto the exact same `GW1812-N20` + `QT Py` auto-shuttle!
+- **Modular `16.8"` Longfellow Bridge with Built-In Recessed `16.5 mm` HO Track Slots:** Graceful dark-iron ribbed arches, pointed granite river cutwater pier, paired **"Salt-and-Pepper Shaker"** towers, cast-iron balustrade railings, and snap-fit HO track dovetails straight to `track_straight_135mm`!
+
+![MBTA Red Line #1900 Crossing the Longfellow Salt-and-Pepper Bridge](renders/14_longfellow_bridge_red_line_diorama.png)
 
 ---
 
@@ -24,8 +30,10 @@ A motorized, illuminated, **auto-reversing `1:87` HO-scale ("Hot Wheels width": 
 4. **[`docs/04_3D_PRINT_PLAN.md`](docs/04_3D_PRINT_PLAN.md)** — 3-day Prusa MINI+ batch plates + 2-minute work laser-cutter instructions.
 5. **[`docs/05_ASSEMBLY_GUIDE.md`](docs/05_ASSEMBLY_GUIDE.md)** — Step-by-step 6-Bag LEGO-style assembly manual.
 6. **[`docs/06_DECALS_AND_FINISH.md`](docs/06_DECALS_AND_FINISH.md)** — 300-DPI `#3656` decals, backlit signs & Boston station plaques.
-7. **[`firmware/green_line_shuttle/code.py`](firmware/green_line_shuttle/code.py)** — Drag-and-drop CircuitPython shuttle controller.
-8. **[`laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg`](laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg)** (`.dxf` also included) — Ready-to-cut 1:1 mm smoked acrylic windows & shelter windscreens.
+7. **[`docs/07_RED_LINE_AND_LONGFELLOW_GUIDE.md`](docs/07_RED_LINE_AND_LONGFELLOW_GUIDE.md)** — Full MBTA Red Line `#1900` subway car & Longfellow ("Salt-and-Pepper") Bridge build manual!
+8. **[`docs/08_FILAMENT_POOLING_ESTIMATE.md`](docs/08_FILAMENT_POOLING_ESTIMATE.md)** — Exact sliced **grams per print** for all 50 STLs & office filament spool pooling shopping list!
+9. **[`firmware/green_line_shuttle/code.py`](firmware/green_line_shuttle/code.py)** — Drag-and-drop CircuitPython shuttle controller.
+10. **[`laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg`](laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg)** (`.dxf` also included) — Ready-to-cut 1:1 mm smoked acrylic windows & shelter windscreens.
 
 ## Rebuilding CAD & Verifying STLs
 ```bash
@@ -33,5 +41,6 @@ bash cad/build_all.sh
 python3 scripts/verify_stls.py
 python3 scripts/generate_laser_files.py
 python3 scripts/generate_decals.py
+python3 scripts/generate_red_line_decals.py
 python3 scripts/render_diagrams.py
 ```

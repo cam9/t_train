@@ -12,7 +12,7 @@ RENDERS="$ROOT/renders"
 
 echo "=== Cleaning stale STL folders & preparing v4.0 1:87 HO exports ==="
 rm -rf "$STL"/*
-mkdir -p "$STL"/{track,drivetrain_and_chassis,body_green,body_white,body_silver_roof,body_dark_charcoal,holiday_accessories,stations_and_bridge}
+mkdir -p "$STL"/{track,drivetrain_and_chassis,body_green,body_white,body_silver_roof,body_dark_charcoal,holiday_accessories,stations_and_bridge,red_line_train,longfellow_bridge}
 
 export_stl() {
     local scad="$1"
@@ -75,6 +75,23 @@ export_stl "stations_and_bridge.scad" "fenway_bridge_pier"      "$STL/stations_a
 export_stl "stations_and_bridge.scad" "fenway_bridge_deck"      "$STL/stations_and_bridge/fenway_bridge_deck.stl"
 export_stl "stations_and_bridge.scad" "fenway_catenary_gantry"  "$STL/stations_and_bridge/fenway_bridge_catenary_gantry.stl"
 
+echo "=== 9. MBTA Red Line #1900 Subway Car (1:87 HO — Click-Together Multi-Color!) ==="
+export_stl "red_line_train.scad" "red_line_lower_silver"   "$STL/red_line_train/red_line_lower_silver_x2.stl"
+export_stl "red_line_train.scad" "red_line_stripe_red"     "$STL/red_line_train/red_line_stripe_red_x2.stl"
+export_stl "red_line_train.scad" "red_line_upper_black"    "$STL/red_line_train/red_line_upper_black_x2.stl"
+export_stl "red_line_train.scad" "red_line_roof_silver"    "$STL/red_line_train/red_line_roof_silver_x2.stl"
+export_stl "red_line_train.scad" "red_line_bumper_black"   "$STL/red_line_train/red_line_bumper_black_x2.stl"
+export_stl "red_line_train.scad" "red_line_chassis_a"      "$STL/red_line_train/red_line_chassis_a.stl"
+export_stl "red_line_train.scad" "red_line_chassis_b"      "$STL/red_line_train/red_line_chassis_b.stl"
+export_stl "red_line_train.scad" "red_line_diffuser_white" "$STL/red_line_train/red_line_diffuser_white_x4.stl"
+
+echo "=== 10. Iconic Boston Longfellow ('Salt-and-Pepper') Bridge w/ Built-In HO Track Slots! ==="
+export_stl "longfellow_bridge.scad" "longfellow_span"      "$STL/longfellow_bridge/longfellow_bridge_span_x2.stl"
+export_stl "longfellow_bridge.scad" "longfellow_pier"      "$STL/longfellow_bridge/longfellow_bridge_pier.stl"
+export_stl "longfellow_bridge.scad" "longfellow_tower"     "$STL/longfellow_bridge/longfellow_salt_pepper_tower_x2.stl"
+export_stl "longfellow_bridge.scad" "longfellow_railing"   "$STL/longfellow_bridge/longfellow_bridge_railing_x4.stl"
+export_stl "longfellow_bridge.scad" "longfellow_abutment"  "$STL/longfellow_bridge/longfellow_end_abutment_x2.stl"
+
 echo "=== Rendering v4.0 1:87 HO Visual Inspection Previews ==="
 xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
     --camera=14,0,22,68,0,38,360 -D 'view_mode="assembled"' \
@@ -103,5 +120,17 @@ xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
 xvfb-run -a openscad -q --imgsize=1800,820 --colorscheme=Tomorrow \
     --camera=470,15,32,66,0,18,1240 -D 'view_mode="diorama"' \
     -o "$RENDERS/11_d_branch_full_diorama_cad.png" "$CAD/assembly_preview.scad"
+
+xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
+    --camera=10,0,22,68,0,36,345 -D 'view_mode="assembled"' \
+    -o "$RENDERS/12_red_line_assembled_iso.png" "$CAD/red_line_preview.scad"
+
+xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
+    --camera=8,0,34,64,0,36,410 -D 'view_mode="exploded"' \
+    -o "$RENDERS/13_red_line_exploded_multicolor.png" "$CAD/red_line_preview.scad"
+
+xvfb-run -a openscad -q --imgsize=1800,900 --colorscheme=Tomorrow \
+    --camera=213,0,54,66,0,26,680 -D 'view_mode="diorama"' \
+    -o "$RENDERS/14_longfellow_bridge_red_line_diorama.png" "$CAD/red_line_preview.scad"
 
 echo "=== Build Complete! ==="
