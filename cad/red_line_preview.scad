@@ -30,7 +30,7 @@ lf_deck_t    = 5.8;
 lf_track_z   = 22.0;
 lf_w         = 78.0;
 lf_span_l    = 162.0;
-lf_pier_l    = 56.0;
+lf_pier_l    = 66.0;
 lf_ramp_half = 170.0;
 
 view_mode = "diorama"; // "assembled" | "exploded" | "diorama" | "pylon_closeup"
@@ -109,18 +109,18 @@ module red_line_full_car(explode=0, show_track=true) {
 }
 
 // =============================================================================
-// FULL 4-PYLON LONGFELLOW BRIDGE (v3.0) + SMOOTH APPROACH RAMPS + RED LINE #1900!
-// Total Length: 954 mm (37.6"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
+// FULL 4-PYLON LONGFELLOW BRIDGE (v4.0) + SMOOTH APPROACH RAMPS + RED LINE #1900!
+// Total Length: 974 mm (38.35"!) — Fits right on a 38-39" Credenza or Connects to HO Track!
 // =============================================================================
 module longfellow_diorama() {
     x_ru_lo = 0.0;                                // 0
     x_ru_hi = x_ru_lo + lf_ramp_half;             // 170
     x_pier1 = x_ru_hi + lf_ramp_half;             // 340
-    x_span  = x_pier1 + lf_pier_l;                // 396
-    x_pier2 = x_span  + lf_span_l;                // 558
-    x_rd_hi = x_pier2 + lf_pier_l;                // 614
-    x_rd_lo = x_rd_hi + lf_ramp_half;             // 784
-    x_end   = x_rd_lo + lf_ramp_half;             // 954 mm (37.6"!)
+    x_span  = x_pier1 + lf_pier_l;                // 406
+    x_pier2 = x_span  + lf_span_l;                // 568
+    x_rd_hi = x_pier2 + lf_pier_l;                // 634
+    x_rd_lo = x_rd_hi + lf_ramp_half;             // 804
+    x_end   = x_rd_lo + lf_ramp_half;             // 974 mm (38.35"!)
 
     // Optional flat tabletop Z=0 HO track connectors on both ends (showing seamless snap-in!)
     color(col_black) {
@@ -142,7 +142,7 @@ module longfellow_diorama() {
         for (xp = [x_pier1, x_pier2]) {
             translate([xp, 0, 0]) longfellow_bridge_pier();
             for (sy = [-1, 1]) {
-                translate([xp + lf_pier_l/2, sy * (lf_w/2 + 12.5), lf_deck_z + lf_deck_t])
+                translate([xp + lf_pier_l/2, sy * 54.0, lf_deck_z + lf_deck_t])
                     longfellow_salt_pepper_tower();
             }
         }
