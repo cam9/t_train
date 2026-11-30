@@ -1,18 +1,18 @@
-# 07 — MBTA Red Line (`#1900`) & Longfellow ("Salt-and-Pepper") Bridge Guide (`1:87` HO `v6.2`)
+# 07 — MBTA Red Line (`#1900`) & Longfellow ("Salt-and-Pepper") Bridge Guide (`1:87` HO `v7.0`)
 
 > **100% Track-Compatible with the Green Line `#3656`!** Both the Red Line `#1900` subway car and the **4-Pylon Longfellow Bridge's built-in recessed `16.5 mm` HO track slots & smooth graded approach ramps** use the exact same snap-fit HO track & dovetails — so either train rolls straight off flat `Z = 0` tabletop track, climbs smoothly up the arched steel ramp, glides right between **all 4 iconic Salt-and-Pepper pylons**, and descends back to `Z = 0` on the other side!
 
-![Real Photos vs. Photo-Calibrated v6.2 Longfellow Bridge CAD Comparison](../renders/17_longfellow_real_vs_cad_comparison.png)
+![Real Photos vs. v7.0 Faceted-Bastion & Round-Cupola Longfellow Bridge CAD Comparison](../renders/17_longfellow_real_vs_cad_comparison.png)
 
 ![Red Line #1900 Crossing the 4-Pylon Longfellow Bridge with Approach Ramps](../renders/14_longfellow_bridge_red_line_diorama.png)
 
-![Close-Up of Authentic 8-Sided Salt-and-Pepper Granite Pylons & Viking-Prow Piers](../renders/16_longfellow_pylon_closeup.png)
+![Close-Up of Authentic 5-Faceted Granite Bastion & Smooth-Cupola Salt-and-Pepper Pylons](../renders/16_longfellow_pylon_closeup.png)
 
 ![Charles River Side Elevation — 4 Salt-and-Pepper Pylons & Graded Approach Ramps](../renders/15_longfellow_bridge_side_elevation.png)
 
 ---
 
-## 1. What Makes This Red Line `#1900` + Longfellow `v6.2` Kit Special
+## 1. What Makes This Red Line `#1900` + Longfellow `v7.0` Kit Special
 - **Authentic `1:87` HO Proportions (`8.50"` / `216 mm` long × `1.34"` / `34 mm` wide × `1.54"` / `39.2 mm` tall):**
   - Splits cleanly at the center subway door into **two `108 mm` interlocking halves** so every single part fits flat on the **Prusa MINI+ (`180 × 180 × 180 mm`)** with **zero supports**!
   - **4-Color Click-Together Stack (Zero Painting!):**
@@ -24,8 +24,8 @@
   - **Static Display / Push Toy (\$0 electronics!):** Print `2× bogie_trailing_x2.stl` + `8× idler_wheel_x10.stl` + `4×` `Ø2×25 mm` dowel pins → rolls silky-smooth up and over the Longfellow Bridge!
   - **Motorized Auto-Shuttle (Charles/MGH ↔ Kendall/MIT):** Drop in the **exact same** `GW1812-N20` worm motor (`bogie_powered_L/R` + `drive_wheel_x2` w/ silicone O-ring traction tires!) + `Adafruit #3898` slim LiPo + `QT Py #4600` + `Charger BFF #5397` + `DRV8833 #3297` + [`firmware/green_line_shuttle/code.py`](../firmware/green_line_shuttle/code.py)! The self-braking worm gear + O-ring tires climb the smooth `7.9%` (`4.5°`) grade effortlessly with `4×` traction margin and zero downhill coasting!
 - **Photo-Calibrated Full 4-Pylon Longfellow ("Salt-and-Pepper") Bridge + Smooth Approach Ramps (`38.8"` / `986 mm` total — fits edge-to-edge on a `39"` credenza!):**
-  - **ALL 4 Authentic Chamfered-Octagonal Granite "Salt-and-Pepper Shaker" Pylons (`43.2 × 45.6 × 96.5 mm` above terrace, exact `1 : 2.68` shaft-to-height ratio!):** Calibrated directly off dead-level Charles River photography and Google Earth 3D aerial views — architectural `0.255` chamfered octagon (`1.36:1` cardinal-to-diagonal face ratio), dramatically **outset stepped base (`43.2 mm`)** with **flush-integrated classical doorway pavilions & recessed transom**, **4 antique globe-lantern brackets on the `45°` diagonal faces**, monolithic battered ashlar shaft with **staggered spiral-stair slit windows**, refined classical mid-beltline cornice, set-in upper drum with **flush beveled circular oculus medallions** on the river faces & narrow vertical windows on the bridge faces, **40-step smooth ovoid shaker dome** with **8 mathematically locked `26.1°` meridian ribs** + **4 curved diagonal shoulder scroll buttresses**, and a compact granite finial knob!
-  - **2 Monumental Solid Pointed V-Prow Granite Cutwater Piers (`72 × 174.4 mm` body, `79.4 × 174.4 × 31.1 mm` w/ dovetail)** with a **raised stone-coped perimeter parapet wall**, capped sidewalk corner newel posts, a generous **`5.2 mm` open stone terrace walkway** completely around each tower base, and sculpted **Boston/Cambridge City Seal escutcheons & sweeping Viking-ship prows** integrated cleanly onto the V-prow cheeks!
+  - **ALL 4 Authentic Granite "Salt-and-Pepper Shaker" Pylons (`43.2 × 45.6 × 96.5 mm` above terrace, exact `1 : 2.68` shaft-to-height ratio!):** Architectural `0.255` chamfered-octagonal base, battered shaft & upper oculus drum (`1.36:1` cardinal-to-diagonal face ratio), dramatically **outset stepped base (`43.2 mm`)** with **flush-integrated classical doorway pavilions & transom**, **4 antique globe-lantern brackets on the `45°` diagonal faces**, staggered spiral-stair slit windows, framed circular oculus medallions with brow lintels, crowned by a **silky-smooth revolved circular cupola dome (`$fn = 64`)** with **8 slender raised meridian ribs**, **4 curved diagonal transition scrolls**, and a compact rounded granite finial!
+  - **2 Authentic 5-Faceted Half-Octagon Granite Bastion Piers (`79.2 × 175.4 × 31.1 mm`)** — featuring a **wide flat front granite facet** parallel to the tower doorway (flanked by exact `45°` angled side facets and a uniform `6–12 mm` stone terrace walkway!), a **carved Boston/Cambridge City Seal plaque** seated flat on the front facet, and a sloped granite glacis transitioning down to a **sharp triangular ice-breaker cutwater & sweeping Viking-ship prow** at the waterline!
   - **Center Ribbed Steel Arch Span (`162 mm`)** with ornate snap-in cast-iron balustrade railings (`longfellow_bridge_railing_x2.stl`).
   - **2-Piece Smoothly Lofted Approach Ramps on BOTH Ends (`340 mm` / `13.4"` per side):** Built-in stair-step-free `16.5 mm` HO rails with `45 mm` parabolic vertical easements (zero coupler/belly scraping!), flanking Charles River arches with matching vertical cast-iron spandrel ribs, full-height sliding dovetails at the mid-ramp seams, and standard `Z = 0` snap-fit HO track dovetails on both outer ends!
 

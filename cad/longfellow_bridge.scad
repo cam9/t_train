@@ -1,10 +1,10 @@
 // =============================================================================
-// Iconic Boston LONGFELLOW BRIDGE ("Salt-and-Pepper Bridge") — 1:87 HO (v6.2)
+// Iconic Boston LONGFELLOW BRIDGE ("Salt-and-Pepper Bridge") — 1:87 HO (v7.0)
 // FULL 4-PYLON EDITION + SMOOTH ARCHED APPROACH RAMPS DOWN TO Z = 0 TABLETOP TRACK!
 //
 // Features:
-//   - ALL 4 Iconic Granite "Salt-and-Pepper Shaker" Pylons on 2 Pointed Cutwater Piers!
-//   - Photo-Calibrated Exact Real Proportions (1 : 2.68 aspect ratio, 0.255 chamfered octagon!)
+//   - ALL 4 Iconic Granite "Salt-and-Pepper Shaker" Pylons on 2 Faceted-Bastion Cutwater Piers!
+//   - 5-Faceted Half-Octagon Pier Bastion over Waterline Cutwater + Smooth Circular Cupola Dome!
 //   - Central Ribbed Steel Arch Span (162 mm) with Recessed 16.5 mm HO Track Slot
 //   - 2-Piece Graded Arched Approach Ramps on BOTH Ends (340 mm/side, smooth 7.9% grade
 //     with 45 mm vertical easements -> zero nose/belly scraping, effortless for GW1812-N20!)
@@ -154,60 +154,88 @@ module longfellow_bridge_span() {
 }
 
 // =============================================================================
-// 2. MONUMENTAL LONGFELLOW GRANITE CUTWATER PIER v6.1 (Print Qty 2 -> Holds ALL 4 Pylons!)
-//    Quantitative 1:1 photo-calibrated geometry (Round 2):
-//      - Simple 6-vertex solid hexagonal V-prow cutwater pier (72 x 176mm -> fits MINI+ 180mm!)
-//      - Straight granite flank walls (Y = ±55mm) angling to a crisp pointed V-prow (Y = ±84.5mm)
-//      - Raised granite perimeter parapet wall leaving a generous 5.2mm open terrace around doorway!
-//      - Sculpted heraldic Boston/Cambridge City Seal tablet & sweeping Viking-ship prow on V-prow apex!
+// 2. MONUMENTAL LONGFELLOW GRANITE CUTWATER PIER v7.0 (Print Qty 2 -> Holds ALL 4 Pylons!)
+//    True Boston 1906 Faceted-Bastion Architecture (matched directly to 3x zoomed aerial photo):
+//      - LOWER WATERLINE STARLING (Z = 0 .. 9.5mm): Sharp pointed ice-breaker cutwater prow!
+//      - UPPER BASTION & PARAPET (Z = 9.5 .. 29.8mm): 5-FACETED HALF-OCTAGON with a WIDE FLAT
+//        FRONT FACE (28mm wide, parallel to the tower doorway!) + two 45° angled side facets!
+//      - Uniform generous open stone walkway (~6-12mm) wrapping symmetrically around the tower base!
+//      - Carved Boston/Cambridge City Seal medallion seated FLAT on the front granite facet +
+//        sweeping Viking-ship prow emerging directly over the triangular waterline cutwater nose!
+//      - Total Y = 175.6mm <= 180mm -> Prints FLAT on Prusa MINI+ with ZERO supports!
 // =============================================================================
 module longfellow_bridge_pier() {
     pier_top  = lf_deck_z + lf_deck_t; // 26.2mm roadway & terrace deck level
     parapet_h = 3.6;                   // Raised perimeter granite parapet wall
-    y_sh      = 55.0;                  // Straight flanking cutwater shoulder (Y = ±55mm, matches aerial photo!)
-    y_tip     = 84.5;                  // Pointed V-prow apex (max Y ~ 176mm w/ prow -> fits Prusa MINI+!)
-    tower_cy  = 49.0;                  // Tower centered on terrace -> 5.2mm open walkway in front of doorway!
+    y_sh      = 57.5;                  // Straight flanking cutwater shoulder (Y = ±57.5mm)
+    y_front   = 79.0;                  // WIDE FLAT FRONT FACET of the 5-faceted upper bastion (X: 22..50mm!)
+    x_chamf   = 21.5;                  // 45° facet inset (79.0 - 57.5 = 21.5mm -> EXACT 45° diagonals!)
+    y_water   = 86.2;                  // Sharp triangular ice-breaker cutwater nose at Charles River waterline!
+    tower_cy  = 49.0;                  // Tower centered on bastion terrace -> 6.0mm parallel walkway in front of doorway!
 
-    // Helper: Clean 6-Vertex CCW Pointed Cutwater Pier Plan (offset outward by pad mm)
-    module pier_plan_2d(pad=0) {
+    // Helper A: Upper 5-Faceted Half-Octagon Bastion Plan (WIDE FLAT FRONT FACE + EXACT 45° DIAGONALS!)
+    module pier_upper_2d(pad=0) {
+        p_d = pad * 0.4142; // Exact miter offset for 45° octagon corners!
         polygon([
-            [-pad,            -y_sh  - pad*0.4],
-            [lf_pier_l/2,     -y_tip - pad*1.25],
-            [lf_pier_l + pad, -y_sh  - pad*0.4],
-            [lf_pier_l + pad,  y_sh  + pad*0.4],
-            [lf_pier_l/2,      y_tip + pad*1.25],
-            [-pad,             y_sh  + pad*0.4]
+            [-pad,                  -y_sh    - p_d],
+            [x_chamf - p_d,         -y_front - pad],
+            [lf_pier_l - x_chamf + p_d, -y_front - pad],
+            [lf_pier_l + pad,       -y_sh    - p_d],
+            [lf_pier_l + pad,        y_sh    + p_d],
+            [lf_pier_l - x_chamf + p_d,  y_front + pad],
+            [x_chamf - p_d,          y_front + pad],
+            [-pad,                   y_sh    + p_d]
+        ]);
+    }
+
+    // Helper B: Lower Sharp-Nosed Waterline Ice-Breaker Cutwater Plan (Z = 0 .. 9.5mm!)
+    module pier_cutwater_2d(pad=0) {
+        polygon([
+            [-pad,            -y_sh    - pad*0.4],
+            [lf_pier_l/2,     -y_water - pad*1.25],
+            [lf_pier_l + pad, -y_sh    - pad*0.4],
+            [lf_pier_l + pad,  y_sh    + pad*0.4],
+            [lf_pier_l/2,      y_water + pad*1.25],
+            [-pad,             y_sh    + pad*0.4]
         ]);
     }
 
     difference() {
         union() {
-            // 1. Stepped Waterline Granite Footing Plinth (Z = 0 .. 4.2mm)
-            linear_extrude(height=4.2) pier_plan_2d(pad=1.4);
-            translate([0, 0, 4.2])
+            // 1. Stepped Waterline Ice-Breaker Footing Plinth (Z = 0 .. 4.0mm, sharp cutwater nose!)
+            linear_extrude(height=4.0) pier_cutwater_2d(pad=1.2);
+            translate([0, 0, 4.0])
                 hull() {
-                    linear_extrude(height=0.4) pier_plan_2d(pad=1.4);
-                    translate([0, 0, 1.4]) linear_extrude(height=0.4) pier_plan_2d(pad=0);
+                    linear_extrude(height=0.4) pier_cutwater_2d(pad=1.2);
+                    translate([0, 0, 1.4]) linear_extrude(height=0.4) pier_cutwater_2d(pad=0);
                 }
 
-            // 2. Main Solid Sharp-Nosed Cutwater Pier Body (Z = 0 .. pier_top)
-            linear_extrude(height=pier_top) pier_plan_2d(pad=0);
+            // 2. Lower Cutwater Starling Body & Sloped Granite Glacis transitioning to 5-Faceted Upper Bastion!
+            linear_extrude(height=6.2) pier_cutwater_2d(pad=0);
+            translate([0, 0, 6.0])
+                hull() {
+                    linear_extrude(height=0.4) pier_cutwater_2d(pad=0);
+                    translate([0, 0, 4.2]) linear_extrude(height=0.4) pier_upper_2d(pad=0);
+                }
 
-            // 3. Projecting Classical Granite Cornice Beltline Wrapping Pier Top (Z = 22.2 .. 26.2mm)
+            // 3. Main 5-Faceted Half-Octagon Upper Granite Bastion Body (Z = 10.0 .. pier_top)
+            translate([0, 0, 10.0])
+                linear_extrude(height=pier_top - 10.0) pier_upper_2d(pad=0);
+
+            // 4. Projecting Classical Granite Cornice Beltline Wrapping the 5-Faceted Bastion (Z = 22.2 .. 26.2mm)
             translate([0, 0, pier_top - 4.0])
                 hull() {
-                    linear_extrude(height=0.5) pier_plan_2d(pad=0);
-                    translate([0, 0, 1.6]) linear_extrude(height=2.4) pier_plan_2d(pad=1.2);
+                    linear_extrude(height=0.5) pier_upper_2d(pad=0);
+                    translate([0, 0, 1.6]) linear_extrude(height=2.4) pier_upper_2d(pad=1.15);
                 }
 
-            // 4. Stepped Stone Sidewalk Corner Newel Posts transitioning from cast-iron railings (flush X=[0, lf_pier_l]!)
+            // 5. Stepped Stone Sidewalk Corner Newel Posts transitioning from cast-iron railings (flush X=[0, lf_pier_l]!)
             for (sy = [-1, 1]) {
                 for (sx = [0, 1]) {
                     x_pil = sx == 0 ? 0.0 : lf_pier_l - 5.2;
                     y_pil = sy > 0 ? lf_w/2 - 1.4 : -lf_w/2 - 4.6;
                     translate([x_pil, y_pil, pier_top - 0.2]) {
                         cube([5.2, 6.0, parapet_h + 0.8]);
-                        // Beveled classical granite cap on top of each corner newel post
                         hull() {
                             translate([-0.3, -0.3, parapet_h + 0.5]) cube([5.8, 6.6, 0.5]);
                             translate([ 0.3,  0.3, parapet_h + 1.3]) cube([4.6, 5.4, 0.2]);
@@ -216,80 +244,79 @@ module longfellow_bridge_pier() {
                 }
             }
 
-            // 5. Raised Granite Perimeter Parapet Wall with Crisp Stone Coping Cap Wrapping BOTH V-Prow Terraces!
+            // 6. Raised Granite Perimeter Parapet Wall Wrapping BOTH 5-Faceted Bastion Terraces!
+            //    (Flat front wall parallel to the tower doorway + exact 45° diagonal walls!)
             translate([0, 0, pier_top - 0.2])
                 difference() {
                     union() {
-                        linear_extrude(height=parapet_h + 0.2) pier_plan_2d(pad=0.6);
-                        // Subtle projecting stone parapet coping rail on top edge
+                        linear_extrude(height=parapet_h + 0.2) pier_upper_2d(pad=0.6);
                         translate([0, 0, parapet_h - 0.7])
-                            linear_extrude(height=0.9) pier_plan_2d(pad=1.0);
+                            linear_extrude(height=0.9) pier_upper_2d(pad=1.0);
                     }
-                    // Carve generous open interior terrace deck + open roadway/sidewalk corridor
+                    // Carve spacious uniform open interior terrace deck + open roadway/sidewalk corridor
                     translate([0, 0, -0.5])
-                        linear_extrude(height=parapet_h + 2.0) pier_plan_2d(pad=-2.3);
+                        linear_extrude(height=parapet_h + 2.0) pier_upper_2d(pad=-2.2);
                     translate([-3.0, -lf_w/2 + 0.5, -0.5])
                         cube([lf_pier_l + 6.0, lf_w - 1.0, parapet_h + 2.0]);
                 }
 
-            // 6. Sculpted Boston/Cambridge City Seal Escutcheon & Sweeping Viking-Ship Prow (Integrated V-Prow Relief!)
+            // 7. Carved Boston/Cambridge City Seal Medallion (FLAT on Front Facet!) & Sweeping Viking-Ship Prow!
             for (sy = [-1, 1]) {
-                y_apex = sy * y_tip;
-                // Broad, flush-integrated V-angled granite escutcheon tablet hugging both prow cheeks seamlessly
-                hull() {
-                    translate([lf_pier_l/2, y_apex - sy * 1.4, 15.6])
-                        scale([1.15, 0.55, 1.0]) cylinder(d=11.0, h=9.6, center=true, $fn=24);
-                    translate([lf_pier_l/2, y_apex - sy * 5.6, 15.6])
-                        cube([16.4, 2.0, 10.6], center=true);
-                }
-                // Stepped heraldic wreath bezel + raised inner Boston/Cambridge City Seal crest on prow face
-                translate([lf_pier_l/2, y_apex + sy * 1.3, 16.0])
-                    rotate([90, 0, 0])
-                        scale([1.05, 1.18, 1.0]) {
-                            // Beveled outer carved laurel wreath ring
-                            cylinder(d1=9.2, d2=8.2, h=1.8, center=true, $fn=28);
-                            // Raised central heraldic shield boss
-                            translate([0, 0, -sy * 0.7])
-                                cylinder(d1=5.4, d2=4.4, h=1.4, center=true, $fn=24);
-                        }
-                // Flanking carved classical scroll garlands hugging the 39° V-prow cheeks
-                for (sx = [-1, 1]) {
-                    translate([lf_pier_l/2 + sx * 6.4, y_apex - sy * 4.6, 15.8])
-                        rotate([0, 0, sx * sy * 39])
-                            hull() {
-                                cube([3.6, 1.4, 8.2], center=true);
-                                translate([0, sy * 0.7, 0]) cube([2.0, 1.0, 6.2], center=true);
-                            }
-                }
-                // Sweeping Granite Viking-Ship Cutwater Prow emerging gracefully from waterline plinth below the seal
-                translate([lf_pier_l/2, y_apex - sy * 3.2, 4.4])
+                y_face = sy * y_front;
+                // Broad sculpted baroque shield plaque seated FLAT on the 29mm-wide front granite facet
+                translate([lf_pier_l/2, y_face + sy * 0.4, 16.0])
                     hull() {
-                        translate([-4.6, -1.6, 0.0]) cube([9.2, 3.2, 3.6]);
-                        translate([-2.2, sy * 3.6 - 1.2, 3.2]) cube([4.4, 2.4, 3.0]);
-                        translate([-1.0, sy * 5.0 - 0.8, 6.0]) cube([2.0, 1.6, 1.8]);
+                        cube([14.8, 1.4, 9.6], center=true);
+                        translate([0, sy * 0.7, 0]) cube([11.8, 1.0, 8.2], center=true);
+                    }
+                // Crisp beveled oval Boston/Cambridge City Seal wreath ring + raised central crest
+                translate([lf_pier_l/2, y_face + sy * 1.4, 16.2])
+                    rotate([90, 0, 0])
+                        scale([1.05, 1.16, 1.0]) {
+                            cylinder(d1=9.2, d2=8.0, h=1.8, center=true, $fn=28);
+                            translate([0, 0, -sy * 0.65])
+                                cylinder(d1=5.4, d2=4.4, h=1.3, center=true, $fn=24);
+                        }
+                // Carved classical keystone shell crowning the City Seal right below the cornice
+                translate([lf_pier_l/2, y_face + sy * 1.2, 21.4])
+                    hull() {
+                        cube([4.2, 2.2, 1.4], center=true);
+                        translate([0, sy * 0.5, 1.0]) cube([5.2, 2.4, 1.0], center=true);
+                    }
+                // Flanking carved baroque scroll ribbons on the flat front face
+                for (sx = [-1, 1]) {
+                    translate([lf_pier_l/2 + sx * 6.8, y_face + sy * 0.8, 15.6])
+                        cube([2.2, 1.8, 8.4], center=true);
+                }
+                // Sweeping Viking-Ship Prow emerging smoothly below the City Seal directly over the triangular waterline nose!
+                translate([lf_pier_l/2, y_face - sy * 0.5, 5.4])
+                    hull() {
+                        translate([-4.2, -1.6, 0.0]) cube([8.4, 3.2, 3.8]);
+                        translate([-2.0, sy * 4.8 - 1.2, 2.8]) cube([4.0, 2.4, 2.8]);
+                        translate([-1.0, sy * 6.4 - 0.8, 5.0]) cube([2.0, 1.6, 1.8]);
                     }
             }
 
-            // 7. Raised transit median curbs matching center arch span
+            // 8. Raised transit median curbs matching center arch span
             for (sy = [-1, 1]) {
                 translate([0, sy > 0 ? lf_slot_w/2 : -lf_slot_w/2 - 2.4, pier_top])
                     cube([lf_pier_l, 2.4, 2.0]);
             }
 
-            // 8. Built-in 16.5mm HO Track Slot across the pier
+            // 9. Built-in 16.5mm HO Track Slot across the pier
             translate([0, 0, lf_track_z])
                 lf_builtin_ho_track(lf_pier_l, has_male_dt=true, has_female_dt=true);
         }
 
-        // Subtle Horizontal Ashlar Granite Coursing Grooves on Pier Walls (STOP cleanly before apex seal!)
-        for (zg = [8.2, 11.8, 15.4, 19.0]) {
+        // Subtle Horizontal Ashlar Granite Coursing Grooves on Upper Bastion Walls (STOP cleanly before front City Seal!)
+        for (zg = [12.4, 15.6, 18.8]) {
             difference() {
-                translate([0, 0, zg]) linear_extrude(height=0.36) pier_plan_2d(pad=2.5);
-                translate([0, 0, zg - 0.1]) linear_extrude(height=0.60) pier_plan_2d(pad=-0.45);
-                // Keep carved City Seal & Viking prow zone cleanly un-grooved!
+                translate([0, 0, zg]) linear_extrude(height=0.35) pier_upper_2d(pad=2.5);
+                translate([0, 0, zg - 0.1]) linear_extrude(height=0.58) pier_upper_2d(pad=-0.45);
+                // Keep carved City Seal plaque cleanly un-grooved!
                 for (sy = [-1, 1]) {
-                    translate([lf_pier_l/2 - 11.0, sy * y_tip - 10.0, zg - 0.2])
-                        cube([22.0, 20.0, 0.8]);
+                    translate([lf_pier_l/2 - 10.5, sy * y_front - 5.0, zg - 0.2])
+                        cube([21.0, 10.0, 0.8]);
                 }
             }
         }
@@ -312,12 +339,13 @@ module longfellow_bridge_pier() {
 }
 
 // =============================================================================
-// 3. AUTHENTIC 1906 BOSTON "SALT-AND-PEPPER SHAKER" PYLON v6.2 (Print Qty 4!)
-//    Round 3 Museum-Grade Visual-Comparison Calibration (image.png aerial & image.jpeg elevation):
+// 3. AUTHENTIC 1906 BOSTON "SALT-AND-PEPPER SHAKER" PYLON v7.0 (Print Qty 4!)
+//    Round 4 Photo-Verified Geometry (3x zoomed image.png + dead-level image.jpeg):
 //      - EXACT Real Aspect Ratio: 36.0 mm shaft x 96.5 mm tall = 1 : 2.68 (ZERO vertical stretch!)
-//      - EXACT Architectural Chamfered Octagon (c_ratio = 0.255 -> cardinal = 1.36x diagonal!)
-//      - Ultra-smooth 40-step ovoid bell-shaker dome with 8 mathematically locked 26.105° ribs!
-//      - Deeply shadowed classical doorway pavilion with transom bar + crisp beveled oculus bezel!
+//      - Chamfered-Octagonal Base, Battered Shaft & Upper Oculus Drum (c_oct = 0.255 -> 1.36:1 faces!)
+//      - SILKY SMOOTH ROUND CIRCULAR SHAKER CUPOLA DOME (rotate_extrude $fn=64 -> ZERO polygonal facets!)
+//        with 8 slender continuous curved meridian ribs & 4 sculpted 45° diagonal transition buttresses!
+//      - Crisp recessed classical oculus niche with beveled circular ring + deep shadowed doorway!
 //      - Single clean manifold solid (Volumes: 2), prints upright flat on Z=0 with ZERO supports!
 // =============================================================================
 module longfellow_salt_pepper_tower() {
@@ -338,7 +366,6 @@ module longfellow_salt_pepper_tower() {
                 chamfered_octagon_2d(23.8, 23.8 * c_oct);
 
         // 2. TIER 1 — DRAMATICALLY OUTSET STEPPED BASE & INTEGRATED DOORWAY PAVILIONS (Z = 0 .. 18.4mm, 19.1% H)
-        //    Base = 43.2mm flat-to-flat vs 32.4mm upper drum -> 1.33x outset!
         difference() {
             union() {
                 // Broad outset lower granite plinth skirt (43.2mm flat-to-flat!)
@@ -354,18 +381,14 @@ module longfellow_salt_pepper_tower() {
                 // INTEGRATED CLASSICAL DOORWAY PAVILIONS on ±Y cardinal faces (sleek, flush to base like image.png!)
                 for (ang = [0, 180]) {
                     rotate([0, 0, ang]) {
-                        // Main doorway frame block projecting subtly (1.6mm proud of 40.0mm pedestal!)
                         translate([-5.8, -21.8, 0.0]) cube([11.6, 4.6, 13.4]);
-                        // Flanking vertical classical pilasters beside the door
                         for (px = [-4.4, 4.4]) {
                             translate([px - 0.85, -22.2, 0.0]) cube([1.7, 1.8, 13.0]);
                         }
-                        // Stepped flat classical cornice hood crowning the doorway (reaches Y = -22.8mm!)
                         hull() {
                             translate([-6.0, -22.0, 12.6]) cube([12.0, 4.4, 0.6]);
                             translate([-6.6, -22.8, 13.8]) cube([13.2, 5.2, 1.2]);
                         }
-                        // Sloped granite weather-cap blending doorway hood cleanly into main wall
                         hull() {
                             translate([-6.4, -22.6, 15.0]) cube([12.8, 5.0, 0.4]);
                             translate([-5.6, -19.2, 17.6]) cube([11.2, 2.2, 0.4]);
@@ -374,7 +397,6 @@ module longfellow_salt_pepper_tower() {
                 }
 
                 // 4 ANTIQUE GLOBE-LANTERN WALL BRACKETS on the 45° DIAGONAL FACES (Z = 18.6mm = 19.3% H!)
-                // Deeply embedded (Y = -16.0 -> -21.0) so 100% single manifold solid!
                 for (ang = [45, 135, 225, 315]) {
                     rotate([0, 0, ang])
                         translate([0, 0, 18.6]) {
@@ -387,7 +409,7 @@ module longfellow_salt_pepper_tower() {
                 }
             }
 
-            // Deeply shadowed classical doorway recesses with transom detail on both ±Y pavilions
+            // Deeply shadowed classical doorway recesses on both ±Y pavilions
             for (ang = [0, 180]) {
                 rotate([0, 0, ang]) {
                     translate([-2.8, -23.5, 0.0]) cube([5.6, 5.0, 10.4]);
@@ -398,12 +420,11 @@ module longfellow_salt_pepper_tower() {
             difference() {
                 translate([0, 0, 11.4]) cylinder(d=48.0, h=0.32, $fn=32);
                 translate([0, 0, 11.3]) linear_extrude(height=0.55) chamfered_octagon_2d(39.0, 39.0 * c_oct);
-                // Keep ±Y doorway zone un-grooved!
                 translate([-7.2, -25.0, 11.2]) cube([14.4, 50.0, 0.7]);
             }
         }
 
-        // Recessed bronze transom lintel bar inside both shadowed doorways (matches real bronze doors!)
+        // Recessed bronze transom lintel bar inside both shadowed doorways
         for (ang = [0, 180]) {
             rotate([0, 0, ang]) {
                 translate([-3.0, -20.2, 7.6]) cube([6.0, 1.8, 0.9]);
@@ -426,12 +447,10 @@ module longfellow_salt_pepper_tower() {
             }
 
             // AUTHENTIC STAGGERED SPIRAL-STAIR SLIT WINDOWS!
-            // River faces (±Y): mid-shaft narrow slit at Z = 30.0 .. 37.6mm (exact match to aerial image.png!)
             for (ang = [0, 180]) {
                 rotate([0, 0, ang])
                     translate([-1.15, -20.0, 30.0]) cube([2.3, 4.4, 7.6]);
             }
-            // Bridge-axis faces (±X): higher staggered slit at Z = 40.2 .. 47.8mm (exact match to river photo!)
             for (ang = [90, 270]) {
                 rotate([0, 0, ang])
                     translate([-1.15, -20.0, 40.2]) cube([2.3, 4.4, 7.6]);
@@ -439,7 +458,6 @@ module longfellow_salt_pepper_tower() {
         }
 
         // 4. TIER 3 — REFINED CLASSICAL 8-SIDED MID-BELTLINE CORNICE (Z = 56.0 .. 61.1mm, 5.1% H!)
-        //    Exact real projection (34.4 -> 37.2mm = 1.4mm overhang per side, stepped cyma molding!)
         arch_oct_tier(56.0, 34.4, 57.1, 35.6);
         arch_oct_tier(57.1, 35.6, 58.3, 37.2);
         arch_oct_tier(58.3, 37.2, 59.7, 37.2);
@@ -450,134 +468,131 @@ module longfellow_salt_pepper_tower() {
             union() {
                 arch_oct_tier(61.1, 33.2, 74.0, 32.4);
 
-                // Framed Classical Pilasters + Subtle Sculpted Flush Oculus Medallion on River Faces (±Y)!
+                // Framed Classical Pilasters + Brow Lintel + Bold Sculpted Oculus Medallion on River Faces (±Y)!
                 for (ang = [0, 180]) {
                     rotate([0, 0, ang]) {
-                        // Subtle framing pilasters flanking the oculus bay
-                        for (px = [-5.8, 5.8]) {
-                            translate([px - 0.85, -16.8, 61.4]) cube([1.7, 1.4, 12.6]);
+                        for (px = [-5.9, 5.9]) {
+                            translate([px - 0.85, -16.9, 61.4]) cube([1.7, 1.5, 12.6]);
                         }
-                        // Authentic Flush-Sculpted Chamfered Granite Oculus Bezel (0.75mm proud, crisp shadow!)
-                        translate([0, -16.45, 67.8])
+                        // Crisp horizontal entablature hood right above the oculus bay (matches 3x zoomed photo!)
+                        translate([-6.8, -17.3, 72.4]) cube([13.6, 1.8, 1.5]);
+                        // Bold Chamfered Circular Stone Oculus Wreath Collar (1.1mm proud, crisp sculpted shadow!)
+                        translate([0, -16.6, 67.6])
                             rotate([90, 0, 0])
-                                cylinder(d1=8.8, d2=7.7, h=1.4, center=true, $fn=32);
+                                cylinder(d1=8.8, d2=7.6, h=2.0, center=true, $fn=32);
                     }
                 }
 
                 // Flanking Classical Pilasters on Bridge-Axis Faces (±X) framing upper vertical windows!
                 for (ang = [90, 270]) {
                     rotate([0, 0, ang]) {
-                        for (px = [-5.8, 5.8]) {
-                            translate([px - 0.85, -16.8, 61.4]) cube([1.7, 1.4, 12.6]);
+                        for (px = [-5.9, 5.9]) {
+                            translate([px - 0.85, -16.9, 61.4]) cube([1.7, 1.5, 12.6]);
                         }
+                        translate([-6.8, -17.3, 72.4]) cube([13.6, 1.8, 1.5]);
                     }
                 }
 
-                // Diagonal 45° Corner Buttress Pilasters rising straight into the dome corner scrolls!
+                // Diagonal 45° Corner Buttress Pilasters bridging up to the round dome scrolls!
                 for (ang = [45, 135, 225, 315]) {
                     rotate([0, 0, ang])
-                        translate([-3.1, -17.3, 61.4]) cube([6.2, 1.8, 12.8]);
+                        translate([-3.1, -17.4, 61.4]) cube([6.2, 1.9, 12.8]);
                 }
 
-                // Crisp Upper Double-Stepped Classical Cornice Collar directly under Dome (Z = 73.8 .. 77.0mm)
-                arch_oct_tier(73.8, 32.4, 75.0, 34.2);
-                arch_oct_tier(75.0, 34.2, 76.0, 34.2);
-                arch_oct_tier(76.0, 34.2, 77.0, 32.0);
+                // Crisp Upper Double-Stepped Classical Cornice Collar directly under Round Cupola (Z = 73.8 .. 77.0mm)
+                arch_oct_tier(73.8, 32.4, 75.0, 34.4);
+                arch_oct_tier(75.0, 34.4, 76.0, 34.4);
+                arch_oct_tier(76.0, 34.4, 77.0, 32.4);
             }
 
             // Concentric Stepped Deep Dark Oculus Porthole Bore on River Faces (±Y)
             for (ang = [0, 180]) {
                 rotate([0, 0, ang]) {
-                    translate([0, -16.85, 67.8])
+                    translate([0, -17.2, 67.6])
                         rotate([90, 0, 0])
-                            cylinder(d=6.2, h=1.3, center=true, $fn=28);
-                    translate([0, -15.4, 67.8])
+                            cylinder(d=6.2, h=1.4, center=true, $fn=28);
+                    translate([0, -15.4, 67.6])
                         rotate([90, 0, 0])
-                            cylinder(d=4.8, h=5.6, center=true, $fn=28);
+                            cylinder(d=4.6, h=5.8, center=true, $fn=28);
                 }
             }
 
-            // Authentic Narrow Vertical Upper Windows on Bridge-Axis Faces (±X, visible in river photo!)
+            // Authentic Narrow Vertical Upper Windows on Bridge-Axis Faces (±X)
             for (ang = [90, 270]) {
                 rotate([0, 0, ang])
                     translate([-1.75, -18.5, 64.2]) cube([3.5, 4.6, 7.6]);
             }
         }
 
-        // 6. TIER 5 — ULTRA-SMOOTH 40-STEP OVOID BELL-SHAKER DOME (Z = 76.6 .. 91.4mm, 15.3% H!)
-        //    Exact graceful ovoid dome profile matching tower_level_4x.png & image.png (H/W = 0.462!)
-        dome_z0    = 76.6;
-        dome_h     = 14.8;
-        dome_r0    = 16.0;
-        dome_steps = 40;
-        dome_exp   = 2.10; // Graceful classical ovoid curve (slightly softer upper shoulders than 2.25!)
-        for (i = [0 : dome_steps - 1]) {
-            t0 = i / dome_steps;
-            t1 = (i + 1) / dome_steps;
-            w0 = 2 * dome_r0 * sqrt(max(0.018, 1 - pow(t0, dome_exp)));
-            w1 = 2 * dome_r0 * sqrt(max(0.018, 1 - pow(t1, dome_exp)));
-            arch_oct_tier(
-                dome_z0 + t0 * dome_h, w0,
-                dome_z0 + t1 * dome_h, w1,
-                c_ratio = c_oct
-            );
-        }
+        // 6. TIER 5 — SILKY SMOOTH ROUND CIRCULAR SALT-AND-PEPPER CUPOLA DOME (Z = 76.6 .. 91.6mm, 15.5% H!)
+        //    Revolved $fn=64 smooth hemispherical-bell dome (ZERO flat polygon facets!) matching 3x zoomed photo!
+        dome_z0  = 76.6;
+        dome_h   = 15.0;
+        dome_r0  = 15.9; // Sits flush inside the 32.4mm octagonal upper drum collar!
+        dome_exp = 2.20; // Broad, fuller smooth salt-shaker dome shoulders (never pointy!)
+        dome_pts = [
+            for (i = [0 : 32])
+                let(t = i / 32)
+                [dome_r0 * sqrt(max(0.0, 1 - pow(t, dome_exp))), t * dome_h]
+        ];
+        translate([0, 0, dome_z0])
+            rotate_extrude($fn=64)
+                polygon(concat([[0, 0]], dome_pts, [[0, dome_h]]));
 
-        // 8 Sleek Continuous Raised Granite Meridian Ribs LOCKED DEAD-ON the 26.105° Chamfered-Octagon Corners!
-        rib_ang0  = atan2(0.5 - c_oct, 0.5); // 26.10485° exact!
-        rib_rfac  = sqrt(0.5*0.5 + (0.5 - c_oct)*(0.5 - c_oct)) * 2; // 1.11359 * dome_r0!
+        // 8 Slender Continuous Curved Raised Stone Meridian Ribs Sweeping Up the Round Cupola!
+        // Aligned cleanly to the 26.1° / 63.9° framing bays of the chamfered octagon below (matches 3x zoomed photo!)
+        rib_ang0 = atan2(0.5 - c_oct, 0.5); // 26.105°
         for (k = [0 : 7]) {
-            ang_corner = floor(k / 2) * 90 + (k % 2 == 0 ? rib_ang0 : (90 - rib_ang0));
-            rotate([0, 0, ang_corner]) {
+            ang_rib = floor(k / 2) * 90 + (k % 2 == 0 ? rib_ang0 : (90 - rib_ang0));
+            rotate([0, 0, ang_rib]) {
                 for (i = [0 : 25]) {
                     t0 = i / 26;
                     t1 = (i + 1) / 26;
-                    s0 = sqrt(max(0.02, 1 - pow(t0, dome_exp)));
-                    s1 = sqrt(max(0.02, 1 - pow(t1, dome_exp)));
-                    r0 = dome_r0 * rib_rfac * s0;
-                    r1 = dome_r0 * rib_rfac * s1;
-                    rad0 = 0.54 - 0.20 * t0;
-                    rad1 = 0.54 - 0.20 * t1;
+                    r0 = dome_r0 * sqrt(max(0.005, 1 - pow(t0, dome_exp)));
+                    r1 = dome_r0 * sqrt(max(0.005, 1 - pow(t1, dome_exp)));
+                    rad0 = 0.56 - 0.22 * t0;
+                    rad1 = 0.56 - 0.22 * t1;
                     hull() {
-                        translate([r0 - 0.14, 0, dome_z0 + t0 * dome_h]) sphere(r=rad0, $fn=10);
-                        translate([r1 - 0.14, 0, dome_z0 + t1 * dome_h]) sphere(r=rad1, $fn=10);
+                        translate([r0 + 0.08, 0, dome_z0 + t0 * dome_h]) sphere(r=rad0, $fn=10);
+                        translate([r1 + 0.08, 0, dome_z0 + t1 * dome_h]) sphere(r=rad1, $fn=10);
                     }
                 }
             }
         }
 
-        // 4 Sculpted Curved Classical Diagonal Shoulder Scroll Buttresses (45°, 135°, 225°, 315°)!
-        diag_r0 = dome_r0 * (1.0 + (1.0 - 2*c_oct)) / sqrt(2); // 16.857mm exact!
+        // 4 Sculpted Curved Classical Diagonal Corner Scroll Buttresses (45°, 135°, 225°, 315°)!
+        // Bridge cleanly from the 45° octagonal upper-drum pilasters smoothly onto the round cupola!
         for (ang = [45, 135, 225, 315]) {
             rotate([0, 0, ang]) {
                 for (j = [0 : 11]) {
                     t0 = j / 12;
                     t1 = (j + 1) / 12;
-                    td0 = t0 * 0.52;
-                    td1 = t1 * 0.52;
-                    s0 = sqrt(max(0.05, 1 - pow(td0, dome_exp)));
-                    s1 = sqrt(max(0.05, 1 - pow(td1, dome_exp)));
-                    r_out0 = diag_r0 * s0 + 1.65 * pow(1 - t0, 1.30);
-                    r_out1 = diag_r0 * s1 + 1.65 * pow(1 - t1, 1.30);
-                    w_a = 5.4 * (1 - 0.62 * t0);
-                    w_b = 5.4 * (1 - 0.62 * t1);
+                    td0 = t0 * 0.54;
+                    td1 = t1 * 0.54;
+                    r_dome0 = dome_r0 * sqrt(max(0.05, 1 - pow(td0, dome_exp)));
+                    r_dome1 = dome_r0 * sqrt(max(0.05, 1 - pow(td1, dome_exp)));
+                    // Starts at 17.6mm (aligned with 45° diagonal pilaster) and curves seamlessly into round dome!
+                    r_out0 = r_dome0 + 1.85 * pow(1 - t0, 1.35);
+                    r_out1 = r_dome1 + 1.85 * pow(1 - t1, 1.35);
+                    w_a = 5.4 * (1 - 0.60 * t0);
+                    w_b = 5.4 * (1 - 0.60 * t1);
                     hull() {
-                        translate([-w_a/2, -r_out0, dome_z0 + td0 * dome_h - 0.2]) cube([w_a, 3.0, 0.5]);
-                        translate([-w_b/2, -r_out1, dome_z0 + td1 * dome_h - 0.2]) cube([w_b, 3.0, 0.5]);
+                        translate([-w_a/2, -r_out0, dome_z0 + td0 * dome_h - 0.2]) cube([w_a, 3.2, 0.5]);
+                        translate([-w_b/2, -r_out1, dome_z0 + td1 * dome_h - 0.2]) cube([w_b, 3.2, 0.5]);
                     }
                 }
-                // Classic carved volute curl boss at the foot of each diagonal scroll
-                translate([0, -diag_r0 - 0.9, dome_z0 + 1.3])
+                // Classic carved volute curl boss at the foot of each diagonal transition scroll
+                translate([0, -dome_r0 - 1.2, dome_z0 + 1.3])
                     rotate([0, 90, 0])
-                        cylinder(d=2.7, h=5.0, center=true, $fn=16);
+                        cylinder(d=2.8, h=5.0, center=true, $fn=16);
             }
         }
 
-        // 7. TIER 6 — COMPACT SCULPTED GRANITE ACORN/BALL FINIAL (Z = 91.0 .. 96.5mm, 5.7% H!)
-        arch_oct_tier(91.0, 7.6, 92.3, 6.2, c_ratio=c_oct);
-        translate([0, 0, 92.1]) {
-            cylinder(d1=5.4, d2=4.2, h=1.7, $fn=20);
-            translate([0, 0, 2.3]) scale([1.0, 1.0, 0.94]) sphere(d=4.5, $fn=20);
+        // 7. TIER 6 — COMPACT ROUNDED GRANITE CROWN CAP & FINIAL KNOB (Z = 91.0 .. 96.5mm, 5.7% H!)
+        translate([0, 0, 90.8]) {
+            cylinder(d1=8.6, d2=6.4, h=1.6, $fn=32);
+            translate([0, 0, 1.5]) cylinder(d1=5.4, d2=4.2, h=1.5, $fn=24);
+            translate([0, 0, 3.6]) scale([1.0, 1.0, 0.88]) sphere(d=4.6, $fn=24);
         }
     }
 }
