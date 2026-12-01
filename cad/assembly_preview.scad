@@ -473,19 +473,19 @@ module d_branch_full_diorama() {
     color(col_led_warm)
         translate([858.5, -19.5, 53.8]) cube([9.0, 66.0, 1.0]);
 
-    // 4B. AUTHENTIC FENWAY EAST-SIDE 180° WRAPPING PLASTIC-COVERED STAIRCASE (X = 892..944, Y = 22..66)!
-    //     Wraps down from Park Drive East Sidewalk (Z=60.5) -> Mid-Landing (Z=35.4) -> Fenway Platform (Z=10.2)!
+    // 4B. AUTHENTIC FENWAY SOUTH-EAST 180° WRAPPING PLASTIC-COVERED STAIRCASE (X = 892..946, Y = -57.5..-18.5)!
+    //     Wraps down from Park Drive South-East Sidewalk (Z=60.5) -> Mid-Landing (Z=35.4) -> Trackside Arrival (Z=10.2)!
     color(col_concrete)
-        translate([892.0, 22.0, 0]) fenway_bridge_stairs();
+        translate([892.0, -57.5, 0]) fenway_bridge_stairs();
     //     Warm interior LED glow inside the wrapping mid-landing illuminating the translucent plastic cover!
     color(col_led_warm)
-        translate([892.0 + 42.0, 22.0 + 18.0, 36.2]) cube([5.0, 8.0, 1.5]);
+        translate([892.0 + 44.0, -57.5 + 15.5, 36.2]) cube([5.0, 8.0, 1.5]);
     //     Dark Charcoal Structural Steel Arch Frame Ribs wrapping the canopy!
     color(col_charcoal)
-        translate([892.0, 22.0, 0]) fenway_stairs_canopy_ribs_only();
+        translate([892.0, -57.5, 0]) fenway_stairs_canopy_ribs_only();
     //     Iconic Translucent Curved Polycarbonate/Plastic Staircase Cover wrapping BOTH flights & turnaround!
     color([0.74, 0.86, 0.92, 0.52])
-        translate([892.0, 22.0, 0]) fenway_stairs_plastic_cover();
+        translate([892.0, -57.5, 0]) fenway_stairs_plastic_cover();
 
     // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY EMERGING STRAIGHT OUT OF EXTENDED RESERVOIR TUNNEL & OVERPASS!
     translate([252.0, 0, rail_top_z])
