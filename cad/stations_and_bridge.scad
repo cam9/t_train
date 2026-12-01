@@ -38,162 +38,86 @@ module stone_courses_front(w, h, y_face, block_w=12.0, block_h=5.8, relief=0.55)
 }
 
 // =============================================================================
-// 1. RESERVOIR STATION — RICHARDSONIAN GRANITE TUNNEL PORTAL & ILLUMINATED HEADHOUSE (v5.0!)
-//    - 11 Carved Radial Granite Arch Voussoirs + Projecting Central Keystone!
-//    - Flanking Stepped Corner Granite Buttress Piers & Vintage Portal Wall Sconces!
-//    - Illuminated Barrel-Vaulted 1888-Inspired Reservoir Headhouse w/ Arched Clerestory Windows!
-//    - Built-In Tunnel Ceiling LED Strip Channel + Hidden Rear Acoustic/Wire Chamber!
-//    - Size: 118 x 74 x 79 mm -> Prints FLAT on Z=0 on Prusa MINI+ with ZERO supports!
+// 1. RESERVOIR STATION — PHOTO-EXACT GREEN LINE TUNNEL BENEATH BUS ZONE (v6.0!)
+//    Calibrated directly to real Reservoir Station aerial reference:
+//    - Wide rectangular concrete Green Line D-Branch tunnel running directly
+//      UNDERNEATH Chestnut Hill Ave & the Reservoir Busway Plaza!
+//    - Reddish-brown Brookline brick front retaining wall (-Y) w/ pilasters & coping
+//    - Solid north embankment (+Y) supporting the curved bus loop w/ 45° weight-saving vaults
+//    - Open-top U-channel at Z=52.0mm -> ZERO supports! station_reservoir_bus_loop() snaps
+//      directly ON TOP as the tunnel roof + rooftop busway plaza + BC Shuttle Bus zone!
+//    - Built-in vertical LED wire chimney straight up into the rooftop BC Shuttle Bus
+//      + side channel feeding the tunnel ceiling LED strip!
+//    - Size: 172 x 126 x 54 mm -> Prints FLAT on Z=0 on Prusa MINI+ (<= 180mm)!
 // =============================================================================
 module station_reservoir_tunnel_cave() {
-    cave_l = 112.0;  // Train glides ~85mm deep inside tunnel cave!
-    cave_w = 68.0;   // Spans cleanly over 28.5mm HO track with thick stone piers
-    deck_z = 64.0;   // Chestnut Hill Ave overpass road/plaza deck above tunnel
-    arch_r = portal_clear_w / 2; // 21.0mm radius -> arch springs at Z=35mm, crown at Z=56mm!
+    tun_l   = 172.0; // X = 0 .. 172 (world X = -14 .. 158; train enters from +X mouth!)
+    y_south = -44.0; // Front reddish-brown brick retaining wall outer face
+    y_north =  82.0; // Rear embankment outer face supporting curved rooftop bus loop
+    bore_w  =  48.0; // Generous 48mm clear bore for 30.7mm #3656 Type 7 trolley
+    deck_z  =  52.0; // Exact height where rooftop bus zone deck snaps onto tunnel!
+    back_t  =  12.0; // Solid west tunnel back wall (X = 0 .. 12 -> leaves track X >= 14 clear!)
 
     difference() {
         union() {
-            // 1. Stepped Waterline/Ground Granite Foundation Plinth (Z = 0 .. 5.2mm)
-            translate([-1.5, -cave_w/2 - 1.5, 0])
-                cube([cave_l + 3.0, cave_w + 3.0, 5.2]);
-            translate([-1.5, -cave_w/2 - 1.5, 5.2])
-                hull() {
-                    cube([cave_l + 3.0, cave_w + 3.0, 0.4]);
-                    translate([1.5, 1.5, 1.6]) cube([cave_l, cave_w, 0.4]);
-                }
+            // 1. South Front Retaining Wall (Y = -44 .. -24, Z = 0 .. 52) — Brick Retaining Wall!
+            translate([0, y_south, 0])
+                cube([tun_l, abs(y_south) - bore_w/2, deck_z]);
+            // Subtle stepped base plinth along front retaining wall
+            translate([0, y_south - 1.0, 0])
+                cube([tun_l, 1.4, 4.6]);
+            // Vertical structural brick pilasters along south retaining wall (match real Reservoir wall!)
+            for (px = [4.0, 38.0, 72.0, 106.0, 140.0, tun_l - 8.0]) {
+                translate([px, y_south - 1.2, 0])
+                    cube([5.0, 1.8, deck_z - 1.0]);
+            }
+            // Refined brick/masonry relief courses on south retaining wall face
+            stone_courses_front(tun_l - 2.0, deck_z - 5.0, y_south - 0.5, block_w=10.0, block_h=4.6, relief=0.55);
 
-            // 2. Main Dressed Granite Tunnel Body
-            translate([0, -cave_w/2, 0])
-                cube([cave_l, cave_w, deck_z]);
+            // 2. North Embankment Wall (Y = +24 .. +82, Z = 0 .. 52) — Supports Curved Bus Loop!
+            translate([0, bore_w/2, 0])
+                cube([tun_l, y_north - bore_w/2, deck_z]);
 
-            // 3. Flanking Stepped Corner Granite Buttress Pilasters on Portal Face (X = cave_l)
+            // 3. Solid West Tunnel Back Wall (X = 0 .. 12, spans full width Y = -44 .. +82)
+            translate([0, y_south, 0])
+                cube([back_t, y_north - y_south, deck_z]);
+
+            // 4. Crisp Concrete Portal Frame Pilasters flanking East Tunnel Mouth (X = tun_l)
             for (sy = [-1, 1]) {
-                y_pil = sy > 0 ? cave_w/2 - 10.5 : -cave_w/2 - 1.5;
-                translate([cave_l - 2.0, y_pil, 0]) {
-                    cube([4.8, 12.0, deck_z - 2.0]);
-                    // Stepped lower water-table plinth on buttress
-                    translate([-0.5, -0.8, 0]) cube([5.8, 13.6, 8.0]);
-                }
-                // Vintage Brookline Portal Wall Sconce Lantern Brackets flanking the arch!
-                translate([cave_l + 2.6, sy * 27.5, 36.0]) {
-                    hull() {
-                        translate([-1.0, -1.2, -2.6]) cube([1.4, 2.4, 3.0]);
-                        translate([ 1.2, -0.9,  0.0]) cube([1.6, 1.8, 1.4]);
-                    }
-                    translate([1.8, 0, 1.8]) sphere(d=3.0, $fn=16);
-                }
+                y_p = sy > 0 ? bore_w/2 - 0.2 : -bore_w/2 - 5.2;
+                translate([tun_l - 3.0, y_p, 0])
+                    cube([4.4, 5.4, deck_z]);
             }
 
-            // 4. Sculpted Granite Portal Wall Face + Continuous Stone Arch Ring Collar + 11 Radial Voussoirs & Keystone!
-            translate([cave_l - 0.1, -cave_w/2, 0])
-                cube([2.0, cave_w, deck_z - 2.5]);
-            // Continuous stone arch molding collar eliminating wedge gaps between voussoirs!
-            translate([cave_l + 1.8, 0, 35.0])
-                rotate([0, 90, 0])
-                    difference() {
-                        cylinder(r=arch_r + 4.4, h=1.4, $fn=48);
-                        translate([0, 0, -0.2]) cylinder(r=arch_r - 0.2, h=1.8, $fn=48);
-                        translate([0, -arch_r - 6, -0.2]) cube([arch_r + 6, 2*(arch_r + 6), 1.8]);
-                    }
-            for (k = [0 : 10]) {
-                ang = -75 + k * 15; // Sweeps cleanly -75° to +75° around arch crown!
-                is_key = (k == 5);
-                v_len = is_key ? 6.8 : 4.8;
-                v_w   = is_key ? 5.6 : 4.0;
-                v_out = is_key ? 3.8 : 3.0;
-                translate([cave_l + v_out/2 + 0.9, 0, 35.0])
-                    rotate([ang, 0, 0])
-                        translate([0, 0, arch_r + v_len/2 - 0.3])
-                            cube([v_out, v_w, v_len], center=true);
+            // 5. Integrated Top Registration Bosses (lock cleanly into Rooftop Bus Zone Deck at Z=52!)
+            for (bx = [22.0, 126.0]) {
+                translate([bx, y_south + 4.5, deck_z - 0.4]) cube([22.0, 11.0, 2.2]);
+                translate([bx, bore_w/2 + 24.0, deck_z - 0.4]) cube([22.0, 18.0, 2.2]);
             }
-
-            // 5. Classical Stepped Granite Cornice Beltline Wrapping Chestnut Hill Ave Overpass Top!
-            translate([-2.0, -cave_w/2 - 1.6, deck_z - 4.2])
-                hull() {
-                    translate([1.6, 1.4, 0]) cube([cave_l + 0.8, cave_w + 0.4, 0.5]);
-                    translate([0, 0, 1.8]) cube([cave_l + 4.0, cave_w + 3.2, 2.8]);
-                }
-
-            // 6. Chestnut Hill Ave Granite Overpass Parapet Walls w/ Capped Corner Newel Posts!
-            for (sy = [-1, 1]) {
-                y_p = sy > 0 ? cave_w/2 - 2.6 : -cave_w/2 - 0.6;
-                translate([-1.5, y_p, deck_z + 0.2]) cube([cave_l + 3.0, 3.2, 5.4]);
-                // Coping cap rail on parapet
-                translate([-1.8, y_p - 0.3, deck_z + 5.2]) cube([cave_l + 3.6, 3.8, 1.0]);
-                // Corner newel piers
-                for (nx = [-1.8, cave_l - 3.0]) {
-                    translate([nx, y_p - 0.4, deck_z + 0.2]) cube([5.0, 4.0, 7.0]);
-                }
-            }
-            // Front portal parapet wall above the keystone!
-            translate([cave_l - 1.6, -cave_w/2 - 0.6, deck_z + 0.2]) cube([3.4, cave_w + 1.2, 5.4]);
-            translate([cave_l - 1.9, -cave_w/2 - 0.9, deck_z + 5.2]) cube([4.0, cave_w + 1.8, 1.0]);
-
-            // 7. Iconic 1888-Inspired Reservoir Barrel-Vaulted Headhouse Pavilion perched on Plaza!
-            //    (Hollow interior + arched clerestory windows -> GLOWS WARMLY with 1 interior LED!)
-            translate([16.0, -16.0, deck_z + 0.3]) {
-                // Stone base wainscot & wall body
-                cube([58.0, 32.0, 8.5]);
-                // Overhanging eaves cornice
-                translate([-1.4, -1.4, 8.2]) cube([60.8, 34.8, 1.3]);
-                // Smooth arched barrel-vault roof with raised structural ribs
-                translate([0, 16.0, 9.2])
-                    rotate([0, 90, 0])
-                        scale([0.46, 1.0, 1.0])
-                            cylinder(d=33.5, h=58.0, $fn=40);
-                for (rx = [4.0, 18.0, 32.0, 46.0, 54.0]) {
-                    translate([rx - 0.7, 16.0, 9.2])
-                        rotate([0, 90, 0])
-                            scale([0.47, 1.02, 1.0])
-                                cylinder(d=34.2, h=1.4, $fn=40);
-                }
-            }
-
-            // 8. Refined Carved Granite Ashlar Masonry on Visible Side Flanks (-Y and +Y)
-            stone_courses_front(cave_l - 3.0, deck_z - 12.0, -cave_w/2 - 0.5, block_w=12.5, block_h=5.8, relief=0.55);
-            stone_courses_front(cave_l - 3.0, deck_z - 12.0,  cave_w/2 - 0.05, block_w=12.5, block_h=5.8, relief=0.55);
-
-            // 9. Recessed MBTA "RESERVOIR" Station Sign Plaque Frame above the Tunnel Keystone!
-            translate([cave_l + 1.5, -19.0, 64.6])
-                difference() {
-                    cube([2.2, 38.0, 5.4]);
-                    translate([1.0, 1.2, 0.9]) cube([1.6, 35.6, 3.6]);
-                }
         }
 
-        // A. Open Arched Tunnel Bore (enters from +X = cave_l, extends 92mm deep inside!)
-        translate([20.0, 0, -0.1]) {
-            translate([0, -portal_clear_w/2, 0])
-                cube([cave_l - 12.0, portal_clear_w, 35.1]);
-            translate([0, 0, 35.0])
-                rotate([0, 90, 0])
-                    cylinder(r=arch_r, h=cave_l - 12.0, $fn=48);
-            // BUILT-IN TUNNEL CEILING LED STRIP CHANNEL (10mm wide x 3mm deep at arch crown!)
-            translate([-4.0, -5.0, portal_clear_h - 0.8])
-                cube([cave_l - 18.0, 10.0, 3.8]);
+        // A. Self-Supporting 45°-Vaulted Weight-Saving Chambers under North Embankment (saves ~45% PLA!)
+        for (cx = [18.0, 100.0]) {
+            hull() {
+                translate([cx, bore_w/2 + 12.0, -0.2])       cube([54.0, 38.0, 22.2]);
+                translate([cx + 15.0, bore_w/2 + 24.0, 39.0]) cube([24.0, 14.0,  1.0]);
+            }
         }
 
-        // B. Hollow Illuminated Interior of Reservoir Headhouse Pavilion + Arched Clerestory Windows!
-        translate([19.5, -12.5, deck_z + 0.5])
-            cube([51.0, 25.0, 11.5]);
-        // 4 Arched clerestory windows on BOTH flanks (-Y & +Y) -> warm LED glows right out!
-        for (wx = [25.0, 38.0, 51.0, 64.0]) {
-            translate([wx - 3.6, -20.0, deck_z + 2.4])
-                cube([7.2, 40.0, 4.8]);
-        }
-        // Front arched entrance transom window on +X headhouse gable
-        translate([70.0, -6.5, deck_z + 2.4])
-            cube([6.0, 13.0, 5.2]);
-        // Vertical LED Wire Feed Chimney connecting Headhouse Lantern down into Hidden Rear Cavern!
-        translate([14.0, -3.5, 42.0])
-            cube([8.0, 7.0, 26.0]);
+        // B. Built-In Vertical LED Wire Chimney feeding straight UP into the Rooftop BC Shuttle Bus!
+        //    Bus sits centered at local (X = 76.0, Y = 34.0) cleanly behind the white crosswalk!
+        translate([76.0, 34.0, -0.2])
+            cylinder(d=7.2, h=deck_z + 3.0, $fn=20);
+        // Bottom wire chase running from chimney out west back wall (flat along credenza tabletop!)
+        translate([-0.5, 30.8, -0.1])
+            cube([78.0, 6.4, 4.2]);
+        // Tunnel ceiling LED feed notch across top of west back wall (connects chimney -> Y=0 LED groove!)
+        translate([4.0, -4.0, deck_z - 3.6])
+            cube([74.0, 40.0, 4.2]);
 
-        // C. Hidden Rear Cavern (X = 2..17mm, opens out -X for optional Ø33mm bell & USB LED power hub!)
-        translate([-2.0, -21.0, 3.5])
-            cube([19.0, 42.0, 46.0]);
-        // Bottom rear wire exit notch so USB cable exits flat along the credenza tabletop!
-        translate([-2.5, -5.0, -0.1])
-            cube([22.0, 10.0, 4.2]);
+        // C. Rear Cable Exit Notch through West Tunnel Back Wall on Track Centerline (Y = 0)
+        translate([-0.5, -5.0, -0.1])
+            cube([back_t + 1.0, 10.0, 4.2]);
     }
 }
 
@@ -715,7 +639,7 @@ module fenway_bridge_catenary_gantry() {
 // =============================================================================
 part = "none";
 if (part == "reservoir_tunnel_cave")        station_reservoir_tunnel_cave();
-if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=24.0, has_lollipop_socket=false, has_shelter_sockets=false);
+if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=20.0, has_lollipop_socket=false, has_shelter_sockets=false);
 if (part == "longwood_platform")            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true,  lollipop_x=95.0, has_shelter_sockets=true, shelter_x0=18.0, shelter_l=68.0, shelter_posts=2);
 if (part == "longwood_shelter")             shelter_printable(shel_l=68.0, post_count=2);
 if (part == "longwood_shelter_diffuser")    shelter_led_diffuser_white(shel_l=68.0);

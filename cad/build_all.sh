@@ -141,7 +141,7 @@ xvfb-run -a openscad -q --imgsize=2400,1050 --colorscheme=Tomorrow \
     -o "$RENDERS/11_d_branch_full_diorama_cad.png" "$CAD/assembly_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1800,1150 --colorscheme=Tomorrow \
-    --camera=155,44,44,64,0,24,475 -D 'view_mode="diorama"' \
+    --camera=128,22,46,62,0,322,460 -D 'view_mode="diorama"' \
     -o "$RENDERS/18_reservoir_portal_and_bc_bus_closeup.png" "$CAD/assembly_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1800,1150 --colorscheme=Tomorrow \
@@ -149,7 +149,7 @@ xvfb-run -a openscad -q --imgsize=1800,1150 --colorscheme=Tomorrow \
     -o "$RENDERS/19_fenway_bridge_and_longwood_closeup.png" "$CAD/assembly_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
-    --camera=5,0,18,68,0,36,245 -D 'view_mode="bc_bus_iso"' \
+    --camera=5,0,18,70,0,38,235 -D 'view_mode="bc_bus_iso"' \
     -o "$RENDERS/20_bc_shuttle_bus_iso.png" "$CAD/assembly_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \

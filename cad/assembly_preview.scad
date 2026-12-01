@@ -260,51 +260,51 @@ module full_train(explode=0, cutaway=false, decorated=false, show_track=true) {
 }
 
 // =============================================================================
-// 1:87 HO BOSTON COLLEGE ("BC SHUTTLE") BUS — MULTI-COLOR PREVIEW w/ GLOWING CABIN!
+// 1:87 HO GILLIG LOW FLOOR BOSTON COLLEGE ("BC SHUTTLE") BUS — v6.0 PREVIEW!
 // =============================================================================
 module bc_bus_full(explode=0, lit=true) {
-    color(col_charcoal) translate([0, 0, 0])              bc_bus_chassis_black();
-    color(col_white)    translate([0, 0, explode * 0.6])  bc_bus_lower_white();
-    color(col_bc_maroon)translate([0, 0, explode * 1.25]) bc_bus_stripe_maroon();
-    color(col_charcoal) translate([0, 0, explode * 1.9])  bc_bus_upper_black();
-    color(col_white)    translate([0, 0, explode * 2.6])  bc_bus_roof_white();
+    color(col_charcoal)  translate([0, 0, 0])              bc_bus_chassis_black();
+    color(col_white)     translate([0, 0, explode * 0.6])  bc_bus_lower_white();
+    color(col_bc_maroon) translate([0, 0, explode * 1.25]) bc_bus_stripe_maroon();
+    color(col_charcoal)  translate([0, 0, explode * 1.9])  bc_bus_upper_black();
+    color(col_white)     translate([0, 0, explode * 2.6])  bc_bus_roof_white();
 
     if (lit && explode == 0) {
-        // Warm glowing translucent cabin windows & backlit amber "BC SHUTTLE" sign!
-        color(col_led_warm) translate([0, 0, 18.2]) bc_bus_diffuser_white();
+        // Warm glowing translucent cabin windows & glazed doors + backlit amber "BC SHUTTLE" sign!
+        color(col_led_warm) translate([0, 0, 14.3]) bc_bus_diffuser_white();
         for (sy = [-1, 1]) {
             color(col_headlight)
-                translate([69.2, sy * 9.8, 7.8])
-                    rotate([0, 90, 0]) scale([0.75, 1.25, 1.0]) cylinder(d=3.0, h=0.8, $fn=16);
+                translate([69.0, sy * 9.0, 7.8])
+                    rotate([0, 90, 0]) scale([0.72, 1.30, 1.0]) cylinder(d=3.0, h=0.8, $fn=16);
         }
         color([0.98, 0.78, 0.18])
-            translate([69.2, 0, 28.0])
+            translate([66.9, 0, 28.2])
                 rotate([90, 0, 90])
                     linear_extrude(0.22)
                         text("BC SHUTTLE", size=1.45, font="DejaVu Sans:style=Bold", halign="center", valign="center");
-        // Subtle BC Gold pinstripe + "BOSTON COLLEGE" flank lettering preview
+        // Subtle BC Gold pinstripe + "BOSTON COLLEGE" flank lettering cleanly on solid maroon panel!
         for (sy = [-1, 1]) {
             color(col_bc_gold)
                 translate([-58.0, sy > 0 ? 14.85 : -15.0, 13.7])
-                    cube([116.0, 0.18, 0.6]);
+                    cube([104.0, 0.18, 0.6]);
             color(col_white)
-                translate([0, sy * 14.95, 15.7])
+                translate([-28.0, sy * 14.95, 15.7])
                     rotate([90, 0, sy > 0 ? 180 : 0])
                         linear_extrude(0.15)
-                            text("BOSTON COLLEGE", size=2.1, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+                            text("BOSTON COLLEGE", size=2.0, font="DejaVu Sans:style=Bold", halign="center", valign="center");
         }
     }
 }
 
 // =============================================================================
-// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v5.2 — 100% GEOGRAPHY & ELEVATION ACCURATE!):
-//   WEST:   Reservoir Below-Grade Station + ABOVE-GRADE Reservoir Busway Terminal & BC Shuttle Bus!
+// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v6.1 — PHOTO-MATCHED RESERVOIR TUNNEL + ROOFTOP BUS ZONE!):
+//   WEST:   Reservoir Concrete/Brick Tunnel w/ BUS ZONE DIRECTLY ON TOP OF TUNNEL + Barrel-Vaulted Headhouse & Covered Stairs + Gillig BC Shuttle Bus!
 //   CENTER: Longwood Station (Glowing Shelter + Brookline Olmsted Granite Retaining Wall)
 //   EAST:   Fenway Waiting Area WEST of Park Drive Bridge (Platform stretches UNDER Bridge + Stairs!)
 // =============================================================================
 module d_branch_full_diorama() {
     d_plat_h    = rail_top_z + 2.8; // 10.2 mm
-    busway_z    = 48.0;             // Above-grade Reservoir Busway deck height (clears #3656 roof!)
+    tun_deck_z  = 52.0;             // Exact top of Reservoir Tunnel where Rooftop Bus Zone snaps on!
 
     // 7x 135mm HO Straight Plastic Tracks (X = 0 .. 945mm = 37.2") + Bumpers = 38.2"!
     color(col_track) {
@@ -315,32 +315,58 @@ module d_branch_full_diorama() {
         translate([7 * straight_len, 0, 0]) track_bumper_female();
     }
 
-    // 1. WEST: RESERVOIR RICHARDSONIAN GRANITE TUNNEL PORTAL + ILLUMINATED HEADHOUSE (X = -14..98)
-    color(col_stone)
+    // 1. WEST: PHOTO-EXACT RESERVOIR CONCRETE/BRICK TUNNEL DIRECTLY BENEATH BUS ZONE (X = -14 .. 158)
+    color([0.52, 0.30, 0.25]) // Authentic reddish-brown Brookline brick retaining wall!
         translate([-14.0, 0, 0]) station_reservoir_tunnel_cave();
-    // Glowing Warm-White Tunnel Ceiling & Headhouse Lantern LED Preview!
-    color(col_led_warm) {
-        translate([12.0, -4.2, 55.6]) cube([78.0, 8.4, 1.0]); // Tunnel ceiling LED strip
-        translate([9.0, -11.5, 65.5]) cube([46.0, 23.0, 8.0]); // Illuminated Headhouse interior glow
-        for (sy = [-1, 1]) translate([102.4, sy * 27.5, 37.8]) sphere(d=3.1, $fn=14); // Glowing portal sconces
-    }
-    // Below-Grade Reservoir Green Line Platform (X = 102..227, Y = 18..42, Z = 0..10.2mm)
-    color(col_concrete)
-        translate([102.0, 18.0, 0])
-            mbta_platform_base(plat_l=125.0, plat_w=24.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
-    // 1B. ABOVE-GRADE RESERVOIR BUSWAY TERMINAL + STAIRS & RAMP + 1:87 HO BC SHUTTLE BUS!
-    //     Granite retaining wall & descending stairs/ramp (X = 98..264, Y = 42.5..106.5, Z = 0..48.0)
-    color(col_stone)
-        translate([98.0, 42.5, 0]) station_reservoir_busway_base();
-    //     Elevated Asphalt Busway Deck + Overlook Railing snapped cleanly atop wall (Z = 48.0mm!)
+    // 1B. ROOFTOP RESERVOIR BUS ZONE DECK SNAPPED DIRECTLY ON TOP OF THE TUNNEL ROOF (Z = 52.0mm!)
     color(col_asphalt)
-        translate([98.0, 51.5, busway_z]) station_reservoir_bus_loop();
-    //     BC Shuttle / MBTA 51 & 86 Bus Stop Sign perched on elevated boarding island!
+        translate([-14.0, 0, tun_deck_z]) station_reservoir_bus_loop();
+    // Visual color accents on rooftop busway plaza (light concrete plaza + white zebra crosswalk!)
+    color(col_concrete)
+        translate([-14.0, -44.0, tun_deck_z + 5.7]) cube([172.0, 58.0, 0.65]);
+    color(col_white)
+        for (cy = [18.0 : 5.2 : 52.0]) {
+            translate([134.0, cy, tun_deck_z + 4.35]) cube([12.0, 2.8, 0.45]);
+        }
+    // Glowing Warm-White Tunnel Ceiling LED Strip illuminating #3656 inside the tunnel!
+    color(col_led_warm)
+        translate([-2.0, -4.5, tun_deck_z + 0.1]) cube([152.0, 9.0, 1.0]);
+
+    // 1C. ICONIC RESERVOIR (T) BARREL-VAULTED HEADHOUSE & COVERED DIAGONAL STAIRWAY (X = 158 .. 270)!
+    color([0.28, 0.31, 0.35]) // Dark slate-metal barrel-vaulted headhouse & enclosed stairway!
+        translate([158.0, 38.0, 0]) station_reservoir_busway_base();
+    // Crisp white/black "T Reservoir" sign plaque on headhouse!
+    color(col_white)
+        translate([163.0, 36.2, tun_deck_z + 8.3]) cube([26.0, 0.4, 2.6]);
+    color([0.10, 0.12, 0.14])
+        translate([176.0, 36.0, tun_deck_z + 9.6])
+            rotate([90, 0, 0])
+                linear_extrude(0.2)
+                    text("T  Reservoir", size=1.8, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+    // Glowing warm-white glass window bays along diagonal covered stairway & headhouse!
+    color(col_led_warm) {
+        for (i = [0 : 4]) {
+            wx = 158.0 + 38.5 + i * 12.2;
+            t  = (38.5 + i * 12.2 - 36.0) / 62.0;
+            wz = (tun_deck_z + 4.0) * (1 - t) + (d_plat_h + 11.0) * t;
+            translate([wx + 0.3, 37.8, wz - 6.2]) cube([8.6, 0.6, 8.9]);
+        }
+        for (hx = [5.0, 15.0, 25.0]) {
+            translate([158.0 + hx + 0.3, 37.8, tun_deck_z + 1.8]) cube([6.4, 0.6, 5.0]);
+        }
+    }
+
+    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 170 .. 295, Y = 18 .. 38, Z = 0 .. 10.2mm)
+    color(col_concrete)
+        translate([170.0, 18.0, 0])
+            mbta_platform_base(plat_l=125.0, plat_w=20.0, has_lollipop_socket=false, has_shelter_sockets=false);
+
+    // 1E. BC SHUTTLE BUS STOP SIGN (Clear of headhouse & bus front door!) + 1:87 HO GILLIG BC SHUTTLE BUS
+    //     PARKED DIRECTLY ON TOP OF THE GREEN LINE TUNNEL ROOF!
     color(col_bc_maroon)
-        translate([246.5, 57.3, busway_z + 5.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
-    //     1:87 HO Glowing Boston College Shuttle Bus parked ABOVE GRADE overlooking sunken tracks!
-    translate([181.0, 82.5, busway_z + 2.8])
+        translate([120.0, 8.5, tun_deck_z + 6.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
+    translate([62.0, 34.0, tun_deck_z + 4.4])
         bc_bus_full(explode=0, lit=true);
 
     // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 415..520)
@@ -390,8 +416,8 @@ module d_branch_full_diorama() {
     color(col_charcoal)
         translate([906.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
 
-    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY AT BELOW-GRADE RESERVOIR DIRECTLY UNDER BC BUS!
-    translate([270.0, 0, rail_top_z])
+    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY EMERGING STRAIGHT OUT OF RESERVOIR TUNNEL BENEATH BC BUS!
+    translate([220.0, 0, rail_top_z])
         full_train(explode=0, cutaway=false, decorated=true, show_track=false);
 }
 
