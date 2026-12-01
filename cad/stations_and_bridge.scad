@@ -105,15 +105,15 @@ module station_reservoir_tunnel_cave() {
         }
 
         // B. Built-In Vertical LED Wire Chimney feeding straight UP into the Curved Rooftop BC Shuttle Bus!
-        //    Bus sits centered at local (X = 72.0, Y = 29.0) angled +12° along the curved bus loop!
-        translate([72.0, 29.0, -0.2])
+        //    Bus sits centered at local (X = 64.0, Y = 28.0) angled +10° along the curved bus loop!
+        translate([64.0, 28.0, -0.2])
             cylinder(d=7.2, h=deck_z + 3.0, $fn=20);
         // Bottom wire chase running from chimney out west back wall (flat along credenza tabletop!)
-        translate([-0.5, 25.8, -0.1])
-            cube([74.0, 6.4, 4.2]);
+        translate([-0.5, 24.8, -0.1])
+            cube([66.0, 6.4, 4.2]);
         // Tunnel ceiling LED feed notch across top of west back wall (connects chimney -> Y=0 LED groove!)
         translate([4.0, -4.0, deck_z - 3.6])
-            cube([70.0, 35.0, 4.2]);
+            cube([62.0, 34.0, 4.2]);
 
         // C. Rear Cable Exit Notch through West Tunnel Back Wall on Track Centerline (Y = 0)
         translate([-0.5, -5.0, -0.1])

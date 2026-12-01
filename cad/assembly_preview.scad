@@ -332,10 +332,10 @@ module d_branch_full_diorama() {
     }
     // Lush green tree/grass accent inside NW teardrop island (exact match to aerial photo!)
     color([0.22, 0.50, 0.22])
-        translate([38.0, 68.0, tun_deck_z + 6.3])
+        translate([34.0, 68.0, tun_deck_z + 6.3])
             scale([1.4, 0.85, 0.5]) cylinder(r=12.0, h=2.0, $fn=24);
     color(col_white)
-        translate([108.0, 68.0, tun_deck_z + 4.35])
+        translate([101.0, 68.0, tun_deck_z + 4.35])
             rotate([0, 0, -24])
                 for (cx = [-12.0 : 5.2 : 14.0]) {
                     translate([cx, -6.0, 0]) cube([2.8, 12.0, 0.45]);
@@ -344,41 +344,43 @@ module d_branch_full_diorama() {
     color(col_led_warm)
         translate([-2.0, -4.5, tun_deck_z + 0.1]) cube([152.0, 9.0, 1.0]);
 
-    // 1C. PROUD ABOVE-GRADE RESERVOIR (T) BARREL-VAULTED HEADHOUSE & COVERED STAIRWAY (X = 158 .. 268, Y = 32 .. 76)!
-    color([0.28, 0.31, 0.35]) // Dark slate-metal barrel-vaulted headhouse & enclosed stairway!
+    // 1C. REAL 3D CONCRETE STEPPED STAIRS CLIMBING UP TO CONCRETE LANDING (X = 158 .. 268, Y = 32 .. 76)!
+    color(col_concrete)
         translate([158.0, 32.0, 0]) station_reservoir_busway_base();
-    // High, prominently visible white/black "T Reservoir" sign plaque ABOVE the plaza guardrail!
+
+    // 1C-2. OPEN-SIDED OVERHEAD STAIR CANOPY (Dark Slate — slim posts, NO walls, NO windows!)
+    color([0.24, 0.27, 0.31])
+        translate([158.0, 32.0, 0]) station_reservoir_stair_canopy();
+
+    // 1C-3. OPEN-FRONT WINDOWED BARREL-VAULTED "T RESERVOIR" SHELTER SITTING RIGHT ON THE CONCRETE (Z = 58.2)!
+    color([0.24, 0.27, 0.31])
+        translate([160.0, 35.0, plaza_top_z]) station_reservoir_plaza_shelter();
+    // Translucent glass window panes inside back (+Y) & side (+X/-X) shelter frames (OPEN FRONT -Y!)
+    color([0.62, 0.78, 0.88, 0.45]) {
+        translate([162.5, 71.8, plaza_top_z + 3.2]) cube([29.0, 0.6, 11.4]); // Back window glass
+        translate([192.8, 38.2, plaza_top_z + 3.2]) cube([0.6, 31.6, 11.4]); // East window glass
+        translate([160.6, 61.0, plaza_top_z + 3.2]) cube([0.6,  9.2, 11.4]); // Rear-west glass
+    }
+    // Crisp white/black "T Reservoir" sign plaque on the Open-Front Shelter Header Brow!
     color(col_white)
-        translate([163.0, 30.1, plaza_top_z + 12.8]) cube([26.0, 0.4, 2.8]);
+        translate([164.4, 34.1, plaza_top_z + 14.7]) cube([25.2, 0.4, 2.4]);
     color([0.10, 0.12, 0.14])
-        translate([176.0, 29.9, plaza_top_z + 14.2])
+        translate([177.0, 33.9, plaza_top_z + 15.9])
             rotate([90, 0, 0])
                 linear_extrude(0.2)
-                    text("T  Reservoir", size=1.9, font="DejaVu Sans:style=Bold", halign="center", valign="center");
-    // Glowing warm-white glass window bays climbing continuously up the covered stairway into ABOVE-GRADE headhouse!
-    color(col_led_warm) {
-        for (i = [0 : 4]) {
-            wx = 158.0 + 37.5 + i * 11.8;
-            t  = (37.5 + i * 11.8 - 36.0) / 60.0;
-            wz = (plaza_top_z + 10.5) * (1 - t) + (d_plat_h + 12.0) * t;
-            translate([wx + 0.3, 31.8, wz - 6.5]) cube([8.2, 0.6, 9.6]);
-        }
-        for (hx = [5.0, 15.0, 25.0]) {
-            translate([158.0 + hx + 0.3, 31.8, plaza_top_z + 2.5]) cube([6.4, 0.6, 7.6]);
-        }
-    }
+                    text("T  Reservoir", size=1.8, font="DejaVu Sans:style=Bold", halign="center", valign="center");
 
-    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 170 .. 295, Y = 18 .. 32, FLUSH WITH COVERED STAIRS!)
+    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 170 .. 295, Y = 18 .. 32, FLUSH WITH CONCRETE STAIRS!)
     color(col_concrete)
         translate([170.0, 18.0, 0])
             mbta_platform_base(plat_l=125.0, plat_w=14.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
     // 1E. BC SHUTTLE BUS STOP SIGN + 1:87 HO FLAT-FACE BC SHUTTLE BUS CURVING ALONG ROOFTOP BUS LOOP!
-    //     Cleanly separated from T Reservoir Headhouse by the raised concrete buffer plaza!
+    //     Cleanly separated from T Reservoir Shelter by ~28mm of raised concrete plaza!
     color(col_bc_maroon)
-        translate([130.0, 14.0, plaza_top_z - 0.2]) rotate([90, 0, 0]) bc_bus_stop_sign();
-    translate([58.0, 29.0, tun_deck_z + 4.4])
-        rotate([0, 0, 12])
+        translate([124.0, 14.0, plaza_top_z - 0.2]) rotate([90, 0, 0]) bc_bus_stop_sign();
+    translate([50.0, 28.0, tun_deck_z + 4.4])
+        rotate([0, 0, 10])
             bc_bus_full(explode=0, lit=true);
 
     // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 415..520)
