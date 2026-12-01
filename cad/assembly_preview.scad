@@ -319,55 +319,65 @@ module d_branch_full_diorama() {
     color([0.52, 0.30, 0.25]) // Authentic reddish-brown Brookline brick retaining wall!
         translate([-14.0, 0, 0]) station_reservoir_tunnel_cave();
 
-    // 1B. ROOFTOP RESERVOIR BUS ZONE DECK SNAPPED DIRECTLY ON TOP OF THE TUNNEL ROOF (Z = 52.0mm!)
+    // 1B. CURVED ROOFTOP RESERVOIR BUS ZONE DECK SNAPPED DIRECTLY ON TOP OF THE TUNNEL ROOF (Z = 52.0mm!)
     color(col_asphalt)
         translate([-14.0, 0, tun_deck_z]) station_reservoir_bus_loop();
-    // Visual color accents on rooftop busway plaza (light concrete plaza + white zebra crosswalk!)
-    color(col_concrete)
-        translate([-14.0, -44.0, tun_deck_z + 5.7]) cube([172.0, 58.0, 0.65]);
+    // Visual color accents on curved rooftop busway (slender curved concrete sidewalk + curved north island + angled zebra crosswalk!)
+    color(col_concrete) {
+        translate([-14.0, 0, tun_deck_z + 5.75])
+            linear_extrude(height=0.6) reservoir_curved_plaza_2d(172.0, -30.0);
+        translate([-14.0, 0, tun_deck_z + 5.75])
+            linear_extrude(height=0.6) reservoir_north_island_2d(172.0, 80.0);
+    }
+    // Lush green tree/grass accent inside north teardrop island (exact match to aerial photo!)
+    color([0.22, 0.50, 0.22])
+        translate([58.0, 66.0, tun_deck_z + 6.3])
+            scale([1.4, 0.85, 0.5]) cylinder(r=12.0, h=2.0, $fn=24);
     color(col_white)
-        for (cy = [18.0 : 5.2 : 52.0]) {
-            translate([134.0, cy, tun_deck_z + 4.35]) cube([12.0, 2.8, 0.45]);
-        }
+        translate([130.0, 38.0, tun_deck_z + 4.35])
+            rotate([0, 0, -10])
+                for (cy = [-14.0 : 5.2 : 16.0]) {
+                    translate([-6.0, cy, 0]) cube([12.0, 2.8, 0.45]);
+                }
     // Glowing Warm-White Tunnel Ceiling LED Strip illuminating #3656 inside the tunnel!
     color(col_led_warm)
         translate([-2.0, -4.5, tun_deck_z + 0.1]) cube([152.0, 9.0, 1.0]);
 
-    // 1C. ICONIC RESERVOIR (T) BARREL-VAULTED HEADHOUSE & COVERED DIAGONAL STAIRWAY (X = 158 .. 270)!
+    // 1C. ICONIC RESERVOIR (T) BARREL-VAULTED HEADHOUSE & CONTINUOUS COVERED STAIRWAY (X = 158 .. 268, Y = 32 .. 76)!
     color([0.28, 0.31, 0.35]) // Dark slate-metal barrel-vaulted headhouse & enclosed stairway!
-        translate([158.0, 38.0, 0]) station_reservoir_busway_base();
+        translate([158.0, 32.0, 0]) station_reservoir_busway_base();
     // Crisp white/black "T Reservoir" sign plaque on headhouse!
     color(col_white)
-        translate([163.0, 36.2, tun_deck_z + 8.3]) cube([26.0, 0.4, 2.6]);
+        translate([163.0, 30.2, tun_deck_z + 8.5]) cube([26.0, 0.4, 2.6]);
     color([0.10, 0.12, 0.14])
-        translate([176.0, 36.0, tun_deck_z + 9.6])
+        translate([176.0, 30.0, tun_deck_z + 9.8])
             rotate([90, 0, 0])
                 linear_extrude(0.2)
                     text("T  Reservoir", size=1.8, font="DejaVu Sans:style=Bold", halign="center", valign="center");
-    // Glowing warm-white glass window bays along diagonal covered stairway & headhouse!
+    // Glowing warm-white glass window bays climbing continuously up the covered stairway into the headhouse!
     color(col_led_warm) {
         for (i = [0 : 4]) {
-            wx = 158.0 + 38.5 + i * 12.2;
-            t  = (38.5 + i * 12.2 - 36.0) / 62.0;
-            wz = (tun_deck_z + 4.0) * (1 - t) + (d_plat_h + 11.0) * t;
-            translate([wx + 0.3, 37.8, wz - 6.2]) cube([8.6, 0.6, 8.9]);
+            wx = 158.0 + 37.5 + i * 11.8;
+            t  = (37.5 + i * 11.8 - 36.0) / 60.0;
+            wz = (tun_deck_z + 5.5) * (1 - t) + (d_plat_h + 11.5) * t;
+            translate([wx + 0.3, 31.8, wz - 6.2]) cube([8.2, 0.6, 9.0]);
         }
         for (hx = [5.0, 15.0, 25.0]) {
-            translate([158.0 + hx + 0.3, 37.8, tun_deck_z + 1.8]) cube([6.4, 0.6, 5.0]);
+            translate([158.0 + hx + 0.3, 31.8, tun_deck_z + 1.8]) cube([6.4, 0.6, 5.0]);
         }
     }
 
-    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 170 .. 295, Y = 18 .. 38, Z = 0 .. 10.2mm)
+    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 170 .. 295, Y = 18 .. 32, FLUSH WITH COVERED STAIRS!)
     color(col_concrete)
         translate([170.0, 18.0, 0])
-            mbta_platform_base(plat_l=125.0, plat_w=20.0, has_lollipop_socket=false, has_shelter_sockets=false);
+            mbta_platform_base(plat_l=125.0, plat_w=14.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
-    // 1E. BC SHUTTLE BUS STOP SIGN (Clear of headhouse & bus front door!) + 1:87 HO GILLIG BC SHUTTLE BUS
-    //     PARKED DIRECTLY ON TOP OF THE GREEN LINE TUNNEL ROOF!
+    // 1E. BC SHUTTLE BUS STOP SIGN + 1:87 HO GILLIG BC SHUTTLE BUS CURVING ALONG ROOFTOP BUS LOOP!
     color(col_bc_maroon)
-        translate([120.0, 8.5, tun_deck_z + 6.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
-    translate([62.0, 34.0, tun_deck_z + 4.4])
-        bc_bus_full(explode=0, lit=true);
+        translate([130.0, 6.0, tun_deck_z + 6.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
+    translate([62.0, 30.0, tun_deck_z + 4.4])
+        rotate([0, 0, 8])
+            bc_bus_full(explode=0, lit=true);
 
     // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 415..520)
     color(col_concrete)

@@ -52,15 +52,15 @@ module stone_courses_front(w, h, y_face, block_w=12.0, block_h=5.8, relief=0.55)
 // =============================================================================
 module station_reservoir_tunnel_cave() {
     tun_l   = 172.0; // X = 0 .. 172 (world X = -14 .. 158; train enters from +X mouth!)
-    y_south = -44.0; // Front reddish-brown brick retaining wall outer face
-    y_north =  82.0; // Rear embankment outer face supporting curved rooftop bus loop
-    bore_w  =  48.0; // Generous 48mm clear bore for 30.7mm #3656 Type 7 trolley
-    deck_z  =  52.0; // Exact height where rooftop bus zone deck snaps onto tunnel!
+    y_south = -30.0; // Tight reddish-brown brick retaining wall hugging the tunnel bore (NO bloated slab!)
+    y_north =  80.0; // North embankment supporting the sweeping curved rooftop bus loop
+    bore_w  =  46.0; // Clean 46mm clear bore for 30.7mm #3656 Type 7 trolley (7.6mm clearance/side!)
+    deck_z  =  52.0; // Exact height where curved rooftop bus zone deck snaps onto tunnel!
     back_t  =  12.0; // Solid west tunnel back wall (X = 0 .. 12 -> leaves track X >= 14 clear!)
 
     difference() {
         union() {
-            // 1. South Front Retaining Wall (Y = -44 .. -24, Z = 0 .. 52) — Brick Retaining Wall!
+            // 1. Tight South Front Brick Retaining Wall (Y = -30 .. -23, Z = 0 .. 52) — Zero wasted concrete!
             translate([0, y_south, 0])
                 cube([tun_l, abs(y_south) - bore_w/2, deck_z]);
             // Subtle stepped base plinth along front retaining wall
@@ -74,24 +74,24 @@ module station_reservoir_tunnel_cave() {
             // Refined brick/masonry relief courses on south retaining wall face
             stone_courses_front(tun_l - 2.0, deck_z - 5.0, y_south - 0.5, block_w=10.0, block_h=4.6, relief=0.55);
 
-            // 2. North Embankment Wall (Y = +24 .. +82, Z = 0 .. 52) — Supports Curved Bus Loop!
+            // 2. North Embankment Wall (Y = +23 .. +80, Z = 0 .. 52) — Supports Curved Bus Loop!
             translate([0, bore_w/2, 0])
                 cube([tun_l, y_north - bore_w/2, deck_z]);
 
-            // 3. Solid West Tunnel Back Wall (X = 0 .. 12, spans full width Y = -44 .. +82)
+            // 3. Solid West Tunnel Back Wall (X = 0 .. 12, spans full width Y = -30 .. +80)
             translate([0, y_south, 0])
                 cube([back_t, y_north - y_south, deck_z]);
 
             // 4. Crisp Concrete Portal Frame Pilasters flanking East Tunnel Mouth (X = tun_l)
             for (sy = [-1, 1]) {
-                y_p = sy > 0 ? bore_w/2 - 0.2 : -bore_w/2 - 5.2;
+                y_p = sy > 0 ? bore_w/2 - 0.2 : -bore_w/2 - 5.0;
                 translate([tun_l - 3.0, y_p, 0])
-                    cube([4.4, 5.4, deck_z]);
+                    cube([4.2, 5.2, deck_z]);
             }
 
-            // 5. Integrated Top Registration Bosses (lock cleanly into Rooftop Bus Zone Deck at Z=52!)
+            // 5. Integrated Top Registration Bosses (lock cleanly into Curved Rooftop Bus Zone Deck at Z=52!)
             for (bx = [22.0, 126.0]) {
-                translate([bx, y_south + 4.5, deck_z - 0.4]) cube([22.0, 11.0, 2.2]);
+                translate([bx, y_south + 1.5, deck_z - 0.4]) cube([22.0, 4.0, 2.2]);
                 translate([bx, bore_w/2 + 24.0, deck_z - 0.4]) cube([22.0, 18.0, 2.2]);
             }
         }
@@ -99,21 +99,21 @@ module station_reservoir_tunnel_cave() {
         // A. Self-Supporting 45°-Vaulted Weight-Saving Chambers under North Embankment (saves ~45% PLA!)
         for (cx = [18.0, 100.0]) {
             hull() {
-                translate([cx, bore_w/2 + 12.0, -0.2])       cube([54.0, 38.0, 22.2]);
-                translate([cx + 15.0, bore_w/2 + 24.0, 39.0]) cube([24.0, 14.0,  1.0]);
+                translate([cx, bore_w/2 + 12.0, -0.2])       cube([54.0, 36.0, 22.2]);
+                translate([cx + 15.0, bore_w/2 + 24.0, 39.0]) cube([24.0, 12.0,  1.0]);
             }
         }
 
-        // B. Built-In Vertical LED Wire Chimney feeding straight UP into the Rooftop BC Shuttle Bus!
-        //    Bus sits centered at local (X = 76.0, Y = 34.0) cleanly behind the white crosswalk!
-        translate([76.0, 34.0, -0.2])
+        // B. Built-In Vertical LED Wire Chimney feeding straight UP into the Curved Rooftop BC Shuttle Bus!
+        //    Bus sits centered at local (X = 76.0, Y = 30.0) angled along the curved bus loop!
+        translate([76.0, 30.0, -0.2])
             cylinder(d=7.2, h=deck_z + 3.0, $fn=20);
         // Bottom wire chase running from chimney out west back wall (flat along credenza tabletop!)
-        translate([-0.5, 30.8, -0.1])
+        translate([-0.5, 26.8, -0.1])
             cube([78.0, 6.4, 4.2]);
         // Tunnel ceiling LED feed notch across top of west back wall (connects chimney -> Y=0 LED groove!)
         translate([4.0, -4.0, deck_z - 3.6])
-            cube([74.0, 40.0, 4.2]);
+            cube([74.0, 36.0, 4.2]);
 
         // C. Rear Cable Exit Notch through West Tunnel Back Wall on Track Centerline (Y = 0)
         translate([-0.5, -5.0, -0.1])
@@ -639,7 +639,7 @@ module fenway_bridge_catenary_gantry() {
 // =============================================================================
 part = "none";
 if (part == "reservoir_tunnel_cave")        station_reservoir_tunnel_cave();
-if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=20.0, has_lollipop_socket=false, has_shelter_sockets=false);
+if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=14.0, has_lollipop_socket=false, has_shelter_sockets=false);
 if (part == "longwood_platform")            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true,  lollipop_x=95.0, has_shelter_sockets=true, shelter_x0=18.0, shelter_l=68.0, shelter_posts=2);
 if (part == "longwood_shelter")             shelter_printable(shel_l=68.0, post_count=2);
 if (part == "longwood_shelter_diffuser")    shelter_led_diffuser_white(shel_l=68.0);
