@@ -1,7 +1,13 @@
 // =============================================================================
-// Boston MBTA Green Line D-Branch 1:87 HO-Scale 3D-Printed Landmarks (v4.0)
-// Matched to Real Reservoir (Chestnut Hill Ave Tunnel Cave) & Fenway (Park Dr Bridge)
-// Romanticized with Carved Boston Emerald Necklace Granite Masonry!
+// Boston MBTA Green Line D-Branch 1:87 HO-Scale 3D-Printed Landmarks (v5.0)
+// Museum-Grade Boston Emerald Necklace Architecture + Built-In 5V LED Channels!
+//   - RESERVOIR: Richardsonian Granite Portal w/ 11 Radial Arch Voussoirs,
+//     Keystone, Illuminated Headhouse Pavilion, Tunnel Ceiling LED Channel & Sconces
+//   - LONGWOOD: Accessible Platform w/ Fare Validator, Glowing Curved Canopy Shelter,
+//     & Iconic Brookline Olmsted Granite Retaining Wall Backdrop
+//   - FENWAY: Carved Emerald Necklace Wing-Wall Bridge Piers, Riveted Park Drive
+//     Steel Girder Deck w/ Under-Bridge LED Pocket, & X-Braced Catenary H-Gantry
+//   - HIDDEN LED WIRE CHASES carved under every platform, pier, and shelter column!
 // All pieces <= 165 mm -> Zero-support friendly on Prusa MINI+ (180x180x180mm)!
 // =============================================================================
 include <params.scad>;
@@ -13,210 +19,399 @@ portal_clear_w = 42.0;
 portal_clear_h = 56.0;
 plat_h         = rail_top_z + 2.8; // 10.2 mm platform height (matches Type 7 low door step!)
 
-// Helper: Carved Granite Masonry Ashlar Relief Blocks on a vertical face (Y-facing)
-module stone_courses_front(w, h, y_face, block_w=12.0, block_h=6.0, relief=0.9) {
+// Helper: Subtle Carved Granite Masonry Ashlar Relief Blocks (refined 0.55mm depth -> authentic stone!)
+module stone_courses_front(w, h, y_face, block_w=12.0, block_h=5.8, relief=0.55) {
     rows = floor(h / block_h);
     for (r = [0 : rows - 1]) {
         stagger = (r % 2) * (block_w / 2);
         cols = ceil(w / block_w) + 1;
         for (c = [-1 : cols]) {
             bx = c * block_w + stagger;
-            x0 = max(0.8, bx + 0.7);
-            x1 = min(w - 0.8, bx + block_w - 0.7);
+            x0 = max(0.8, bx + 0.65);
+            x1 = min(w - 0.8, bx + block_w - 0.65);
             if (x1 > x0 + 1.5) {
-                translate([x0, y_face, r * block_h + 0.6])
-                    cube([x1 - x0, relief, block_h - 1.2]);
+                translate([x0, y_face, r * block_h + 0.55])
+                    cube([x1 - x0, relief, block_h - 1.1]);
             }
         }
     }
 }
 
 // =============================================================================
-// 1. RESERVOIR STATION — STONE TUNNEL PORTAL CAVE + BARREL-VAULT HEADHOUSE!
-//    Inspired by real Reservoir Station (Chestnut Hill Ave Tunnel Portal):
-//    - Car A/B nose pulls partway INSIDE the dark arched granite tunnel cave!
-//    - Includes hollow acoustic cavern behind tunnel back wall (optional Ø33mm bell!)
-//    - Prints flat on Z=0, zero supports (45-deg self-supporting Roman stone arch!)
-//    - Size: 112 mm long x 68 mm wide x 72 mm tall (fits Prusa MINI+ effortlessly!)
+// 1. RESERVOIR STATION — RICHARDSONIAN GRANITE TUNNEL PORTAL & ILLUMINATED HEADHOUSE (v5.0!)
+//    - 11 Carved Radial Granite Arch Voussoirs + Projecting Central Keystone!
+//    - Flanking Stepped Corner Granite Buttress Piers & Vintage Portal Wall Sconces!
+//    - Illuminated Barrel-Vaulted 1888-Inspired Reservoir Headhouse w/ Arched Clerestory Windows!
+//    - Built-In Tunnel Ceiling LED Strip Channel + Hidden Rear Acoustic/Wire Chamber!
+//    - Size: 118 x 74 x 79 mm -> Prints FLAT on Z=0 on Prusa MINI+ with ZERO supports!
 // =============================================================================
 module station_reservoir_tunnel_cave() {
     cave_l = 112.0;  // Train glides ~85mm deep inside tunnel cave!
-    cave_w = 68.0;   // Spans cleanly over 28.5mm HO track with thick stone walls
-    wall_y = (cave_w - portal_clear_w) / 2; // 13.0mm stone side piers
-    deck_z = 64.0;   // Overpass road/plaza deck above tunnel (Chestnut Hill Ave!)
-    arch_r = portal_clear_w / 2; // 21.0mm radius -> arch springs at Z = 35mm, crown at Z = 56mm!
+    cave_w = 68.0;   // Spans cleanly over 28.5mm HO track with thick stone piers
+    deck_z = 64.0;   // Chestnut Hill Ave overpass road/plaza deck above tunnel
+    arch_r = portal_clear_w / 2; // 21.0mm radius -> arch springs at Z=35mm, crown at Z=56mm!
 
     difference() {
         union() {
-            // Main stone tunnel body
+            // 1. Stepped Waterline/Ground Granite Foundation Plinth (Z = 0 .. 5.2mm)
+            translate([-1.5, -cave_w/2 - 1.5, 0])
+                cube([cave_l + 3.0, cave_w + 3.0, 5.2]);
+            translate([-1.5, -cave_w/2 - 1.5, 5.2])
+                hull() {
+                    cube([cave_l + 3.0, cave_w + 3.0, 0.4]);
+                    translate([1.5, 1.5, 1.6]) cube([cave_l, cave_w, 0.4]);
+                }
+
+            // 2. Main Dressed Granite Tunnel Body
             translate([0, -cave_w/2, 0])
                 cube([cave_l, cave_w, deck_z]);
 
-            // Stepped granite coping cornice along top of Chestnut Hill Ave overpass
-            translate([-2.0, -cave_w/2 - 1.5, deck_z - 3.0])
-                cube([cave_l + 4.0, cave_w + 3.0, 3.8]);
-
-            // Low stone parapet walls along top edges
+            // 3. Flanking Stepped Corner Granite Buttress Pilasters on Portal Face (X = cave_l)
             for (sy = [-1, 1]) {
-                translate([-1.5, sy > 0 ? cave_w/2 - 2.5 : -cave_w/2 - 0.5, deck_z + 0.8])
-                    cube([cave_l + 3.0, 3.0, 5.0]);
+                y_pil = sy > 0 ? cave_w/2 - 10.5 : -cave_w/2 - 1.5;
+                translate([cave_l - 2.0, y_pil, 0]) {
+                    cube([4.8, 12.0, deck_z - 2.0]);
+                    // Stepped lower water-table plinth on buttress
+                    translate([-0.5, -0.8, 0]) cube([5.8, 13.6, 8.0]);
+                }
+                // Vintage Brookline Portal Wall Sconce Lantern Brackets flanking the arch!
+                translate([cave_l + 2.6, sy * 27.5, 36.0]) {
+                    hull() {
+                        translate([-1.0, -1.2, -2.6]) cube([1.4, 2.4, 3.0]);
+                        translate([ 1.2, -0.9,  0.0]) cube([1.6, 1.8, 1.4]);
+                    }
+                    translate([1.8, 0, 1.8]) sphere(d=3.0, $fn=16);
+                }
             }
 
-            // Iconic Reservoir Curved Barrel-Vaulted Station Headhouse perched on top!
-            translate([18.0, -14.0, deck_z + 0.5]) {
-                cube([52.0, 28.0, 6.0]);
-                translate([0, 14.0, 6.0])
-                    rotate([0, 90, 0])
-                        scale([0.45, 1.0, 1.0])
-                            cylinder(d=28.0, h=52.0, $fn=36);
-            }
-
-            // Raised Stone Arch Voussoir Trim Collar on portal face (X = cave_l, facing +X inbound!)
+            // 4. Sculpted Granite Portal Wall Face + Continuous Stone Arch Ring Collar + 11 Radial Voussoirs & Keystone!
             translate([cave_l - 0.1, -cave_w/2, 0])
-                cube([2.2, cave_w, deck_z - 2.5]);
+                cube([2.0, cave_w, deck_z - 2.5]);
+            // Continuous stone arch molding collar eliminating wedge gaps between voussoirs!
+            translate([cave_l + 1.8, 0, 35.0])
+                rotate([0, 90, 0])
+                    difference() {
+                        cylinder(r=arch_r + 4.4, h=1.4, $fn=48);
+                        translate([0, 0, -0.2]) cylinder(r=arch_r - 0.2, h=1.8, $fn=48);
+                        translate([0, -arch_r - 6, -0.2]) cube([arch_r + 6, 2*(arch_r + 6), 1.8]);
+                    }
+            for (k = [0 : 10]) {
+                ang = -75 + k * 15; // Sweeps cleanly -75° to +75° around arch crown!
+                is_key = (k == 5);
+                v_len = is_key ? 6.8 : 4.8;
+                v_w   = is_key ? 5.6 : 4.0;
+                v_out = is_key ? 3.8 : 3.0;
+                translate([cave_l + v_out/2 + 0.9, 0, 35.0])
+                    rotate([ang, 0, 0])
+                        translate([0, 0, arch_r + v_len/2 - 0.3])
+                            cube([v_out, v_w, v_len], center=true);
+            }
 
-            // Carved stone ashlar blocks on front-facing (-Y) and rear (+Y) stone flanks
-            stone_courses_front(cave_l, deck_z - 4.0, -cave_w/2 - 0.8, block_w=13.0, block_h=6.5, relief=0.9);
-            stone_courses_front(cave_l, deck_z - 4.0,  cave_w/2 - 0.1, block_w=13.0, block_h=6.5, relief=0.9);
+            // 5. Classical Stepped Granite Cornice Beltline Wrapping Chestnut Hill Ave Overpass Top!
+            translate([-2.0, -cave_w/2 - 1.6, deck_z - 4.2])
+                hull() {
+                    translate([1.6, 1.4, 0]) cube([cave_l + 0.8, cave_w + 0.4, 0.5]);
+                    translate([0, 0, 1.8]) cube([cave_l + 4.0, cave_w + 3.2, 2.8]);
+                }
 
-            // Recessed MBTA "RESERVOIR" Sign Plaque Frame above the tunnel arch!
-            translate([cave_l + 1.5, -18.5, 57.5])
+            // 6. Chestnut Hill Ave Granite Overpass Parapet Walls w/ Capped Corner Newel Posts!
+            for (sy = [-1, 1]) {
+                y_p = sy > 0 ? cave_w/2 - 2.6 : -cave_w/2 - 0.6;
+                translate([-1.5, y_p, deck_z + 0.2]) cube([cave_l + 3.0, 3.2, 5.4]);
+                // Coping cap rail on parapet
+                translate([-1.8, y_p - 0.3, deck_z + 5.2]) cube([cave_l + 3.6, 3.8, 1.0]);
+                // Corner newel piers
+                for (nx = [-1.8, cave_l - 3.0]) {
+                    translate([nx, y_p - 0.4, deck_z + 0.2]) cube([5.0, 4.0, 7.0]);
+                }
+            }
+            // Front portal parapet wall above the keystone!
+            translate([cave_l - 1.6, -cave_w/2 - 0.6, deck_z + 0.2]) cube([3.4, cave_w + 1.2, 5.4]);
+            translate([cave_l - 1.9, -cave_w/2 - 0.9, deck_z + 5.2]) cube([4.0, cave_w + 1.8, 1.0]);
+
+            // 7. Iconic 1888-Inspired Reservoir Barrel-Vaulted Headhouse Pavilion perched on Plaza!
+            //    (Hollow interior + arched clerestory windows -> GLOWS WARMLY with 1 interior LED!)
+            translate([16.0, -16.0, deck_z + 0.3]) {
+                // Stone base wainscot & wall body
+                cube([58.0, 32.0, 8.5]);
+                // Overhanging eaves cornice
+                translate([-1.4, -1.4, 8.2]) cube([60.8, 34.8, 1.3]);
+                // Smooth arched barrel-vault roof with raised structural ribs
+                translate([0, 16.0, 9.2])
+                    rotate([0, 90, 0])
+                        scale([0.46, 1.0, 1.0])
+                            cylinder(d=33.5, h=58.0, $fn=40);
+                for (rx = [4.0, 18.0, 32.0, 46.0, 54.0]) {
+                    translate([rx - 0.7, 16.0, 9.2])
+                        rotate([0, 90, 0])
+                            scale([0.47, 1.02, 1.0])
+                                cylinder(d=34.2, h=1.4, $fn=40);
+                }
+            }
+
+            // 8. Refined Carved Granite Ashlar Masonry on Visible Side Flanks (-Y and +Y)
+            stone_courses_front(cave_l - 3.0, deck_z - 12.0, -cave_w/2 - 0.5, block_w=12.5, block_h=5.8, relief=0.55);
+            stone_courses_front(cave_l - 3.0, deck_z - 12.0,  cave_w/2 - 0.05, block_w=12.5, block_h=5.8, relief=0.55);
+
+            // 9. Recessed MBTA "RESERVOIR" Station Sign Plaque Frame above the Tunnel Keystone!
+            translate([cave_l + 1.5, -19.0, 64.6])
                 difference() {
-                    cube([2.0, 37.0, 6.2]);
-                    translate([0.9, 1.2, 1.0]) cube([1.5, 34.6, 4.2]);
+                    cube([2.2, 38.0, 5.4]);
+                    translate([1.0, 1.2, 0.9]) cube([1.6, 35.6, 3.6]);
                 }
         }
 
-        // Open Arched Tunnel Bore (enters from +X = cave_l, extends 92mm deep inside!)
-        // Leaves 20mm solid back wall + hidden hollow rear acoustic chamber!
+        // A. Open Arched Tunnel Bore (enters from +X = cave_l, extends 92mm deep inside!)
         translate([20.0, 0, -0.1]) {
-            // Rectangular lower track bore up to arch springline (Z = 35mm)
             translate([0, -portal_clear_w/2, 0])
-                cube([cave_l - 15.0, portal_clear_w, 35.1]);
-            // Semicircular self-supporting Roman stone arch (Z = 35..56mm)
+                cube([cave_l - 12.0, portal_clear_w, 35.1]);
             translate([0, 0, 35.0])
                 rotate([0, 90, 0])
-                    cylinder(r=arch_r, h=cave_l - 15.0, $fn=48);
+                    cylinder(r=arch_r, h=cave_l - 12.0, $fn=48);
+            // BUILT-IN TUNNEL CEILING LED STRIP CHANNEL (10mm wide x 3mm deep at arch crown!)
+            translate([-4.0, -5.0, portal_clear_h - 0.8])
+                cube([cave_l - 18.0, 10.0, 3.8]);
         }
 
-        // Optional Hidden Back-Wall Cavern (X = 2..17mm, opens out the back -X for hidden Ø33mm bell/wires!)
-        translate([-1.0, -20.0, 4.0])
-            cube([18.0, 40.0, 42.0]);
+        // B. Hollow Illuminated Interior of Reservoir Headhouse Pavilion + Arched Clerestory Windows!
+        translate([19.5, -12.5, deck_z + 0.5])
+            cube([51.0, 25.0, 11.5]);
+        // 4 Arched clerestory windows on BOTH flanks (-Y & +Y) -> warm LED glows right out!
+        for (wx = [25.0, 38.0, 51.0, 64.0]) {
+            translate([wx - 3.6, -20.0, deck_z + 2.4])
+                cube([7.2, 40.0, 4.8]);
+        }
+        // Front arched entrance transom window on +X headhouse gable
+        translate([70.0, -6.5, deck_z + 2.4])
+            cube([6.0, 13.0, 5.2]);
+        // Vertical LED Wire Feed Chimney connecting Headhouse Lantern down into Hidden Rear Cavern!
+        translate([14.0, -3.5, 42.0])
+            cube([8.0, 7.0, 26.0]);
+
+        // C. Hidden Rear Cavern (X = 2..17mm, opens out -X for optional Ø33mm bell & USB LED power hub!)
+        translate([-2.0, -21.0, 3.5])
+            cube([19.0, 42.0, 46.0]);
+        // Bottom rear wire exit notch so USB cable exits flat along the credenza tabletop!
+        translate([-2.5, -5.0, -0.1])
+            cube([22.0, 10.0, 4.2]);
     }
 }
 
 // =============================================================================
-// 2. RESERVOIR / LONGWOOD / FENWAY CURVED-ROOF MBTA PLATFORMS & SHELTERS
-//    Matched directly to the iconic curved cantilevered silver-gray canopies
-//    & black wrought-iron railings in the user's real Fenway photo (image.png)!
+// 2. ACCESSIBLE MBTA D-BRANCH PLATFORMS + FARE VALIDATOR + UNDER-PLATFORM LED CHASE (v5.1!)
 // =============================================================================
-
-// Reusable Platform Deck with raised tactile safety strip & recessed shelter post sockets
-module mbta_platform_base(plat_l=125.0, plat_w=32.0, has_lollipop_socket=false) {
+module mbta_platform_base(plat_l=125.0, plat_w=32.0, has_lollipop_socket=false, has_shelter_sockets=true) {
     difference() {
         union() {
-            // Main concrete platform slab
+            // 1. Stepped Masonry Platform Base Skirt + Main Concrete Deck Slab
             cube([plat_l, plat_w, plat_h]);
-            // Tactile yellow safety edge strip (front -Y edge facing track!)
-            translate([0, -0.2, plat_h])
-                cube([plat_l, 4.2, 0.7]);
-            // Decorative concrete coping lip along back edge
-            translate([0, plat_w - 2.2, plat_h])
-                cube([plat_l, 2.2, 0.6]);
-            // End pedestrian ramps (gentle 14mm wheelchair ramps on both ends, authentic MBTA!)
+            translate([0, -0.5, 0]) cube([plat_l, 0.9, 2.2]);
+
+            // 2. Beveled Tactile Yellow Safety Edge Strip along track side (-Y) w/ tactile bump texture!
+            translate([0, -0.2, plat_h - 0.2])
+                cube([plat_l, 4.2, 0.95]);
+            for (tx = [3.0 : 4.5 : plat_l - 3.0]) {
+                translate([tx, 0.6, plat_h + 0.55]) cube([1.8, 2.4, 0.45]);
+            }
+
+            // 3. Rear Concrete Coping Curb along +Y edge
+            translate([0, plat_w - 2.4, plat_h - 0.2])
+                cube([plat_l, 2.4, 0.95]);
+
+            // 4. Accessible Pedestrian End Ramps (gentle 12mm wheelchair ramps on both ends!)
             for (sx = [0, 1]) {
                 translate([sx == 0 ? -12.0 : plat_l, 0, 0])
                     hull() {
-                        translate([sx == 0 ? 11.5 : 0, 0, 0]) cube([0.5, plat_w, plat_h]);
-                        translate([sx == 0 ? 0 : 11.5, 0, 0]) cube([0.5, plat_w, 1.2]);
+                        translate([sx == 0 ? 11.5 : 0, 0, 0]) cube([0.6, plat_w, plat_h]);
+                        translate([sx == 0 ? 0 : 11.5, 0, 0]) cube([0.6, plat_w, 1.2]);
                     }
             }
+
+            // 5. Authentic MBTA CharlieCard Tap Fare Validator Pedestal near left ramp!
+            translate([11.0, plat_w * 0.42, plat_h - 0.4]) {
+                cube([3.2, 3.2, 11.9]);
+                hull() {
+                    translate([-0.4, -0.4, 10.9]) cube([4.0, 4.0, 1.2]);
+                    translate([ 0.2,  0.4, 13.4]) cube([3.0, 2.8, 0.6]);
+                }
+            }
+
+            // 6. On Reservoir Platform (open beside Bus Loop!): Standing MBTA System Map Kiosk + Bench!
+            if (!has_shelter_sockets) {
+                // Standing MBTA D-Branch Map & Transfer Kiosk (Reservoir -> Bus Loop)
+                translate([plat_l * 0.34, plat_w * 0.62, plat_h - 0.4]) {
+                    cube([16.0, 2.6, 20.4]);
+                    translate([-0.8, -0.4, 19.6]) cube([17.6, 3.4, 1.4]);
+                }
+                // Slatted transit bench waiting beside the map kiosk
+                translate([plat_l * 0.58, plat_w * 0.52, plat_h - 0.4]) {
+                    for (lx = [3.0, 23.0]) translate([lx, 0.6, 0]) cube([2.2, 3.8, 4.4]);
+                    translate([0, 0.2, 3.8]) cube([28.0, 4.6, 1.3]);
+                }
+            }
         }
-        // Shelter post sockets (3x sockets along platform centerline)
-        for (px = [plat_l * 0.22, plat_l * 0.50, plat_l * 0.78]) {
-            translate([px, plat_w * 0.66, plat_h - 4.0])
-                cylinder(d=3.8 + tol_snap, h=5.0, $fn=20);
+
+        // Shelter post sockets (ONLY on Longwood & Fenway platforms that receive curved shelters!)
+        if (has_shelter_sockets) {
+            for (px = [plat_l * 0.22, plat_l * 0.50, plat_l * 0.78]) {
+                translate([px, plat_w * 0.66, plat_h - 4.0])
+                    cylinder(d=3.8 + tol_snap, h=5.0, $fn=20);
+            }
+            // Vertical LED wire pass-through hole directly behind the center shelter column!
+            translate([plat_l * 0.50, plat_w * 0.66 + 2.4, -0.2])
+                cylinder(d=4.4, h=plat_h + 1.0, $fn=16);
         }
+
         // Optional MBTA "T" Lollipop Sign socket near right end
         if (has_lollipop_socket) {
             translate([plat_l - 10.0, plat_w * 0.35, plat_h - 4.0])
                 cylinder(d=3.0 + tol_snap, h=5.0, $fn=16);
         }
+
+        // BUILT-IN HIDDEN UNDER-PLATFORM LED CABLE CHANNEL (6.0 x 3.5 mm along entire bottom!)
+        translate([-13.0, plat_w * 0.66 - 3.0, -0.1])
+            cube([plat_l + 26.0, 6.0, 3.6]);
+        // Cross wire feeder spur running to back (+Y) edge (connects cleanly to Reservoir Bus Loop!)
+        translate([plat_l * 0.50 - 3.0, plat_w * 0.66 - 3.0, -0.1])
+            cube([6.0, plat_w * 0.34 + 4.0, 3.6]);
     }
 }
 
-// Iconic Fenway / D-Line Curved Cantilevered MBTA Shelter (prints cleanly on side — zero supports!)
+// =============================================================================
+// 3. GLOWING FENWAY / LONGWOOD CURVED CANTILEVERED MBTA SHELTER (v5.1!)
+// =============================================================================
 module mbta_curved_shelter(shel_l=82.0, post_count=3) {
-    shel_h = 31.0; // Total canopy height above platform (41mm above table)
-    post_d = 3.6;
+    shel_h = 31.5; // Total canopy height above platform (41.7mm above table)
+    post_d = 3.8;
 
-    union() {
-        // 2 or 3 round charcoal support columns (with bottom pegs that snap into platform!)
-        for (i = [0 : post_count - 1]) {
-            px = (post_count == 1) ? shel_l/2 : (6.0 + i * (shel_l - 12.0) / (post_count - 1));
-            translate([px, 0, -3.5])
-                cylinder(d=post_d, h=shel_h + 2.0, $fn=20);
-            // Curved cantilever roof rib bracket at top of each post (exact Fenway silhouette!)
-            translate([px - 1.1, -13.0, shel_h - 3.5])
-                cube([2.2, 18.0, 3.0]);
+    canopy_pts = [
+        [ 2.2, -15.2], [ 0.6, -15.2], [-0.9, -13.4], [-2.1, -10.8],
+        [-2.9,  -7.8], [-3.2,  -4.4], [-3.0,  -1.0], [-2.4,   2.2],
+        [-1.4,   5.0], [-0.2,   7.4], [ 1.6,   7.4],
+        [ 0.4,   4.8], [-0.5,   2.0], [-1.0,  -1.0], [-1.2,  -4.4],
+        [-0.9,  -7.6], [-0.2, -10.4], [ 0.9, -12.8]
+    ];
+
+    difference() {
+        union() {
+            for (i = [0 : post_count - 1]) {
+                px = (post_count == 1) ? shel_l/2 : (6.0 + i * (shel_l - 12.0) / (post_count - 1));
+                translate([px, 0, -3.5])
+                    cylinder(d=post_d, h=shel_h + 2.0, $fn=20);
+                translate([px, 0, -0.2])
+                    cylinder(d=post_d + 1.6, h=2.0, $fn=20);
+                hull() {
+                    translate([px - 1.1, -1.5, shel_h - 6.0]) cube([2.2, 3.0, 2.5]);
+                    translate([px - 1.1, -13.5, shel_h - 1.8]) cube([2.2, 19.5, 2.2]);
+                }
+            }
+
+            translate([0, 0, shel_h])
+                rotate([0, 90, 0])
+                    linear_extrude(height=shel_l)
+                        polygon(canopy_pts);
+
+            rib_n = max(3, round(shel_l / 20.0));
+            for (r = [0 : rib_n]) {
+                rx = 1.5 + r * (shel_l - 3.0) / rib_n;
+                translate([rx - 0.7, 0, shel_h + 0.5])
+                    rotate([0, 90, 0])
+                        linear_extrude(height=1.4)
+                            polygon(canopy_pts);
+            }
+
+            // Suspended MBTA Station Nameboard Fascia Sign Frame below Front Roof Edge!
+            translate([shel_l * 0.16, -13.8, shel_h - 4.4])
+                difference() {
+                    cube([shel_l * 0.68, 1.8, 3.4]);
+                    translate([1.4, -0.2, 0.5]) cube([shel_l * 0.68 - 2.8, 0.9, 2.4]);
+                }
+
+            // Classic Slatted MBTA Transit Bench w/ Armrests along Rear Posts!
+            translate([7.0, -4.4, 5.2]) cube([shel_l - 14.0, 5.6, 1.3]);
+            translate([7.0, 0.8, 7.6]) cube([shel_l - 14.0, 1.2, 2.8]);
+            for (ax = [7.5, shel_l/2 - 0.6, shel_l - 8.7]) {
+                translate([ax, -4.2, 6.2]) cube([1.2, 5.4, 2.2]);
+            }
+
+            // Refined Wrought-Iron Windscreen Back Rail w/ Frame Mullions
+            translate([5.5, 2.2, 1.2])  cube([shel_l - 11.0, 1.3, 1.6]);
+            translate([5.5, 2.2, 19.6]) cube([shel_l - 11.0, 1.3, 1.6]);
+            picket_n = floor((shel_l - 15.0) / 5.5);
+            for (k = [0 : picket_n]) {
+                translate([7.5 + k * 5.5, 2.3, 2.0])
+                    cube([1.1, 1.0, 18.2]);
+            }
         }
 
-        // Classic Fenway curved vaulted canopy roof (extruded along X!)
-        translate([0, 0, shel_h])
-            rotate([0, 90, 0])
-                linear_extrude(height=shel_l)
-                    polygon([
-                        [ 2.5, -14.5],
-                        [ 0.5, -14.5],
-                        [-1.6, -11.5],
-                        [-2.8,  -5.5],
-                        [-2.5,   3.0],
-                        [-0.8,   7.5],
-                        [ 1.2,   7.5],
-                        [-0.5,   2.8],
-                        [-0.8,  -5.2],
-                        [ 0.3, -10.5]
-                    ]);
+        // BUILT-IN RECESSED OVERHEAD LED STRIP CHANNEL UNDER CANOPY CROWN!
+        translate([3.5, -7.2, shel_h + 0.3])
+            cube([shel_l - 7.0, 6.0, 2.4]);
 
-        // Classic MBTA station bench along rear posts
-        translate([6.0, -3.6, 5.2])
-            cube([shel_l - 12.0, 5.2, 1.4]);
-        // Wrought-iron windscreen back rail (horizontal top/bottom rails + crisp pickets)
-        translate([6.0, 2.2, 1.2])  cube([shel_l - 12.0, 1.2, 1.6]);
-        translate([6.0, 2.2, 19.0]) cube([shel_l - 12.0, 1.2, 1.6]);
-        picket_n = floor((shel_l - 16.0) / 5.5);
-        for (k = [0 : picket_n]) {
-            translate([8.0 + k * 5.5, 2.3, 2.0])
-                cube([1.1, 1.0, 17.5]);
-        }
+        // HIDDEN REAR WIRE GROOVE down back of center post!
+        translate([shel_l/2 - 1.1, 1.2, -3.6])
+            cube([2.2, 2.0, shel_h + 4.5]);
     }
 }
 
-// Printable orientation for curved shelter: laid flat on its rear rail (+Y face on Z=0 -> zero supports!)
 module shelter_printable(shel_l=82.0, post_count=3) {
     rotate([-90, 0, 0])
         translate([0, -7.5, 0])
             mbta_curved_shelter(shel_l=shel_l, post_count=post_count);
 }
 
-// Iconic Boston MBTA "T" Roundel Lollipop Station Sign (prints flat on Z=0, zero supports!)
+module shelter_led_diffuser_white(shel_l=82.0) {
+    cube([shel_l - 8.0, 5.6, 0.65]);
+}
+
+// =============================================================================
+// 4. LONGWOOD STATION — ICONIC BROOKLINE OLMSTED GRANITE RETAINING WALL BACKDROP!
+// =============================================================================
+module station_longwood_stone_wall() {
+    wall_l = 120.0;
+    wall_t =  10.0;
+    wall_h =  26.0;
+
+    difference() {
+        union() {
+            translate([-1.2, -1.0, 0]) cube([wall_l + 2.4, wall_t + 2.0, 4.2]);
+            cube([wall_l, wall_t, wall_h]);
+            translate([-1.0, -1.0, wall_h - 1.6])
+                hull() {
+                    cube([wall_l + 2.0, wall_t + 2.0, 1.6]);
+                    translate([0.6, 0.6, 2.2]) cube([wall_l + 0.8, wall_t + 0.8, 0.6]);
+                }
+            for (px = [0, wall_l/2 - 4.0, wall_l - 8.0]) {
+                translate([px, -1.4, 0]) cube([8.0, wall_t + 2.8, wall_h + 4.0]);
+                translate([px - 0.6, -2.0, wall_h + 3.6]) cube([9.2, wall_t + 4.0, 1.4]);
+            }
+            translate([4.0, wall_t/2 - 0.8, wall_h + 6.4]) cube([wall_l - 8.0, 1.6, 1.4]);
+            for (fx = [11.0 : 5.5 : wall_l - 11.0]) {
+                translate([fx, wall_t/2 - 0.6, wall_h + 1.8]) cube([1.2, 1.2, 5.2]);
+            }
+            stone_courses_front(wall_l, wall_h - 5.0, -0.5, block_w=11.5, block_h=5.2, relief=0.55);
+        }
+        translate([wall_l/2 - 3.5, -1.5, -0.1]) cube([7.0, wall_t + 3.0, 3.6]);
+    }
+}
+
+// =============================================================================
+// 5. ICONIC BOSTON MBTA "T" ROUNDEL LOLLIPOP STATION SIGN (v5.1 Volumes: 2!)
+// =============================================================================
 module mbta_t_lollipop_sign() {
-    // Print flat in X-Y plane, then snap bottom peg into Longwood/Fenway platform!
     union() {
-        // Pole (32mm tall + 3.5mm peg)
-        translate([-1.3, 0, 0]) cube([2.6, 35.5, 2.2]);
-        // Circular white/black "T" roundel medallion (Ø12.5mm)
+        translate([-1.2, 0, 0]) cube([2.4, 35.5, 2.4]);
+        translate([-2.0, 3.4, -0.1]) cube([4.0, 2.6, 2.6]);
         translate([0, 40.5, 0]) {
             cylinder(d=12.6, h=2.4, $fn=36);
-            // Embossed outer ring & crisp "T" bar on both faces
-            for (sz = [-0.4, 2.4]) {
+            for (sz = [-0.35, 2.15]) {
                 translate([0, 0, sz]) {
                     difference() {
-                        cylinder(d=12.2, h=0.45, $fn=36);
-                        translate([0, 0, -0.1]) cylinder(d=10.2, h=0.65, $fn=36);
+                        cylinder(d=12.2, h=0.6, $fn=36);
+                        translate([0, 0, -0.1]) cylinder(d=10.2, h=0.8, $fn=36);
                     }
-                    translate([-3.6, 1.2, 0]) cube([7.2, 1.7, 0.45]);
-                    translate([-0.9, -4.0, 0]) cube([1.8, 5.5, 0.45]);
+                    translate([-3.6, 1.2, 0]) cube([7.2, 1.7, 0.6]);
+                    translate([-0.9, -4.0, 0]) cube([1.8, 5.5, 0.6]);
                 }
             }
         }
@@ -224,129 +419,175 @@ module mbta_t_lollipop_sign() {
 }
 
 // =============================================================================
-// 3. ROMANTICIZED FENWAY / PARK DRIVE STONE-AND-IRON OVERPASS BRIDGE (4 Modular STLs!)
-//    Combines the real Fenway Park Drive girder bridge + catenary gantry (image.png)
-//    with romanticized Boston Emerald Necklace granite stone-block abutments & arch!
-//    Total height = 66 mm (2.6") -> frames track dramatically, stays below ceramic houses!
+// 6. FENWAY / PARK DRIVE EMERALD NECKLACE STONE-AND-IRON OVERPASS BRIDGE (v5.1!)
 // =============================================================================
 
-// 3a. Carved Stone Masonry Bridge Abutment Pier (Print Qty 2: Front & Rear straddling track!)
+// 6a. Carved Emerald Necklace Granite Bridge Abutment Pier (Print Qty 2: Front & Rear!)
+//     Stepped classical wing-wall shoulders + hidden rear-only LED wire chase (solid front granite!)
 module fenway_bridge_pier() {
-    pier_x = 58.0;  // Width of Park Drive overpass roadbed (along track X)
-    pier_y = 26.0;  // Depth of stone abutment perpendicular to track
-    pier_h = 54.0;  // Deck bearing height (leaves 54mm headroom -> clears train & pantograph!)
+    pier_x = 58.0;
+    pier_y = 26.0;
+    pier_h = 54.0;
 
     difference() {
         union() {
-            // Main granite masonry pier body
+            // 1. Stepped Granite Foundation Plinth w/ Beveled Water-Table
+            translate([-2.0, -1.8, 0]) cube([pier_x + 4.0, pier_y + 3.6, 5.5]);
+            translate([-2.0, -1.8, 5.5])
+                hull() {
+                    cube([pier_x + 4.0, pier_y + 3.6, 0.4]);
+                    translate([2.0, 1.8, 1.8]) cube([pier_x, pier_y, 0.4]);
+                }
+
+            // 2. Main Granite Masonry Pier Body
             cube([pier_x, pier_y, pier_h]);
-            // Stepped granite foundation plinth
-            translate([-1.5, -1.5, 0])
-                cube([pier_x + 3.0, pier_y + 3.0, 6.0]);
-            // Projecting granite pilaster buttresses on front corners
-            for (px = [2.0, pier_x - 10.0]) {
-                translate([px, -2.0, 6.0])
-                    cube([8.0, 3.0, pier_h - 6.0]);
+
+            // 3. Classical Stepped Emerald Necklace Wing-Wall Buttress Shoulders w/ Granite Caps!
+            for (sx = [0, 1]) {
+                x_w = sx == 0 ? -6.5 : pier_x - 0.5;
+                translate([x_w, 2.2, 0]) {
+                    cube([7.0, pier_y - 4.4, 24.0]);
+                    // Stepped granite cap coping on wing buttress
+                    hull() {
+                        translate([-0.5, -0.5, 23.6]) cube([8.0, pier_y - 3.4, 1.4]);
+                        translate([ 0.3,  0.3, 25.8]) cube([6.4, pier_y - 5.0, 0.4]);
+                    }
+                    // Upper recessed granite setback shoulder
+                    translate([sx == 0 ? 2.6 : 0.0, 1.0, 24.0]) {
+                        cube([4.4, pier_y - 6.4, 15.0]);
+                        hull() {
+                            translate([-0.4, -0.4, 14.6]) cube([5.2, pier_y - 5.6, 1.2]);
+                            translate([ 0.3,  0.3, 16.4]) cube([3.8, pier_y - 7.0, 0.4]);
+                        }
+                    }
+                }
             }
-            // Top stone bridge seat cornice
-            translate([-1.2, -1.2, pier_h - 3.5])
-                cube([pier_x + 2.4, pier_y + 2.4, 3.5]);
-            // Carved granite ashlar stone blocks on visible sides
-            stone_courses_front(pier_x, pier_h - 10.0, -0.8, block_w=11.0, block_h=6.0, relief=0.85);
-            translate([0, 0, 6.0])
-                rotate([0, 0, 90])
-                    stone_courses_front(pier_y, pier_h - 12.0, -0.8, block_w=10.0, block_h=6.0, relief=0.85);
-            translate([pier_x, 0, 6.0])
-                rotate([0, 0, 90])
-                    stone_courses_front(pier_y, pier_h - 12.0, -0.1, block_w=10.0, block_h=6.0, relief=0.85);
-            // Clean flush top alignment boss (mates into fenway_bridge_deck bottom pocket!)
+
+            // 4. Classical Projecting Corner Pilasters on Front & Back Faces
+            for (px = [1.5, pier_x - 9.5]) {
+                translate([px, -1.8, 6.0]) cube([8.0, pier_y + 3.6, pier_h - 6.0]);
+            }
+
+            // 5. Curved 45°-Self-Supporting Granite Arch Corbel Haunches under Bridge Seat!
+            for (sy = [0, 1]) {
+                hull() {
+                    translate([4.0, sy == 0 ? 0 : pier_y - 1.0, pier_h - 10.5])
+                        cube([pier_x - 8.0, 1.0, 2.0]);
+                    translate([4.0, sy == 0 ? -3.6 : pier_y - 0.4, pier_h - 3.2])
+                        cube([pier_x - 8.0, 4.0, 3.2]);
+                }
+            }
+
+            // 6. Stepped Classical Granite Bridge-Seat Cornice
+            translate([-1.6, -1.8, pier_h - 4.2])
+                hull() {
+                    translate([1.4, 1.4, 0]) cube([pier_x + 0.4, pier_y + 0.8, 0.5]);
+                    translate([0, 0, 1.6]) cube([pier_x + 3.2, pier_y + 3.6, 2.6]);
+                }
+
+            // 7. Refined Carved Granite Ashlar Masonry on Visible Faces
+            stone_courses_front(pier_x, pier_h - 11.0, -0.5, block_w=11.2, block_h=5.6, relief=0.55);
+            stone_courses_front(pier_x, pier_h - 11.0, pier_y - 0.05, block_w=11.2, block_h=5.6, relief=0.55);
+
+            // 8. Clean Flush Top Alignment Boss (mates into fenway_bridge_deck bottom pocket!)
             translate([5.6, 4.8, pier_h])
                 cube([pier_x - 11.2, pier_y - 9.6, 2.0]);
         }
+
+        // BUILT-IN HIDDEN LED WIRE CHASE on REAR (+Y) face ONLY (front -Y granite stays 100% solid!)
+        translate([pier_x/2 - 2.4, pier_y - 3.6, -0.1])
+            cube([4.8, 5.5, pier_h + 2.5]);
+        translate([pier_x/2 - 3.0, pier_y/2, -0.1])
+            cube([6.0, pier_y/2 + 3.0, 3.6]);
     }
 }
 
-// 3b. Fenway Overpass Girder Deck with Classic Boston Iron Railings (100% Flat Z=0, Zero Supports!)
-//     Spans Y = 0..96 mm across both piers (straddling the 44mm clear center HO track corridor!)
+// 6b. Park Drive Riveted Plate-Girder Overpass Deck w/ Built-In Underpass LED Pocket!
 module fenway_bridge_deck() {
-    deck_x = 58.0;   // Roadway width along X
-    span_y = 96.0;   // Spans both 26mm piers + 44mm clear center span over track!
-    deck_t = 5.6;    // Solid riveted girder + stone fascia thickness
-    rail_h_b = 10.5; // Classic Boston iron balustrade railings (total height above table = 66mm!)
+    deck_x   = 58.0;
+    span_y   = 96.0;
+    deck_t   = 6.0;
+    rail_h_b = 11.0;
 
     difference() {
         union() {
-            // Main bridge deck slab sitting 100% flat on Z=0!
             cube([deck_x, span_y, deck_t]);
-
-            // Raised stone sidewalks on both edges of Park Drive
-            for (sx = [0, deck_x - 9.0]) {
-                translate([sx, 0, deck_t])
-                    cube([9.0, span_y, 1.4]);
+            for (sx = [0, deck_x - 9.5]) {
+                translate([sx, 0, deck_t]) cube([9.5, span_y, 1.5]);
             }
-
-            // Iconic Fenway Riveted Steel Side Girders along both X faces (flat at Z=0!)
-            for (sx = [-1.4, deck_x - 0.1]) {
-                translate([sx, 0, 0])
-                    cube([1.5, span_y, deck_t + 1.8]);
-                // Horizontal riveted flange ribs (exact Park Drive bridge look from image.png!)
-                for (rz = [0.4, 2.8, 5.2]) {
-                    translate([sx - (sx < 0 ? 0.6 : -0.6), 0, rz])
-                        cube([1.5, span_y, 1.0]);
+            for (sx = [-1.6, deck_x - 0.1]) {
+                translate([sx, 0, 0]) cube([1.7, span_y, deck_t + 2.0]);
+                for (rz = [0.2, deck_t + 0.9]) {
+                    translate([sx - (sx < 0 ? 0.7 : -0.7), 0, rz])
+                        cube([1.8, span_y, 1.1]);
+                }
+                for (wy = [5.0 : 9.0 : span_y - 5.0]) {
+                    translate([sx - (sx < 0 ? 0.55 : -0.55), wy - 0.75, 0.5])
+                        cube([1.6, 1.5, deck_t + 1.2]);
                 }
             }
-
-            // Classic Boston Iron Parapet Railings along both X edges (X = 1.5 & X = deck_x - 3.3)
             for (sx = [1.5, deck_x - 3.3]) {
-                // Solid stone newel piers at corners & track opening
-                for (sy = [1.0, 24.0, 68.0, span_y - 5.0]) {
-                    translate([sx - 0.8, sy, deck_t + 1.2])
-                        cube([3.4, 4.0, rail_h_b + 1.5]);
+                for (sy = [0.8, 23.5, 68.5, span_y - 5.0]) {
+                    translate([sx - 0.9, sy, deck_t + 1.2]) {
+                        cube([3.6, 4.2, rail_h_b + 1.2]);
+                        hull() {
+                            translate([-0.3, -0.3, rail_h_b + 1.0]) cube([4.2, 4.8, 0.5]);
+                            translate([ 0.3,  0.3, rail_h_b + 1.8]) cube([3.0, 3.6, 0.2]);
+                        }
+                    }
                 }
-                // Bottom & top handrails (crisp self-supporting horizontal bridge spans!)
-                translate([sx, 2.0, deck_t + 2.2])           cube([1.8, span_y - 4.0, 1.6]);
-                translate([sx, 2.0, deck_t + rail_h_b - 0.4]) cube([1.8, span_y - 4.0, 1.8]);
-                // Crisp vertical iron balusters (1.5mm thick, 4mm spacing -> bridges cleanly!)
-                for (by = [8.0 : 5.5 : span_y - 8.0]) {
-                    translate([sx + 0.15, by, deck_t + 2.8])
-                        cube([1.5, 1.5, rail_h_b - 2.6]);
+                translate([sx, 2.0, deck_t + 2.4])           cube([1.8, span_y - 4.0, 1.5]);
+                translate([sx, 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, span_y - 4.0, 1.8]);
+                for (by = [7.5 : 5.2 : span_y - 7.5]) {
+                    translate([sx + 0.15, by, deck_t + 3.0])
+                        cube([1.5, 1.4, rail_h_b - 2.6]);
                 }
             }
         }
-        // Bottom alignment pockets at Y=4.5..21.5 and Y=74.5..91.5 (drop onto pier alignment bosses!)
         for (sy = [4.5, span_y - 21.5]) {
             translate([5.2, sy, -0.1])
                 cube([deck_x - 10.4, 17.0, 2.4]);
         }
+        // BUILT-IN OVERHEAD UNDERPASS LED STRIP POCKET directly over the HO tracks (Y=26..70mm)!
+        translate([deck_x/2 - 5.2, 26.5, -0.1])
+            cube([10.4, 43.0, 2.6]);
+        translate([deck_x/2 - 2.6, 68.0, -0.1])
+            cube([5.2, 29.0, 2.6]);
     }
 }
 
-// 3c. Iconic Fenway Overhead Steel Catenary H-Frame Gantry (from image.png!)
-//     Prints flat on Z=0 in 12 minutes, stands dramatically right beside Fenway Bridge!
+// 6c. Refined Fenway Overhead Steel Catenary H-Frame Gantry (v5.1!)
 module fenway_bridge_catenary_gantry() {
-    g_w = 56.0; // Straddles track cleanly (inner clear width = 46mm)
-    g_h = 68.0; // Rises just above bridge railing (just like image.png!)
+    g_w  = 56.0;
+    g_h  = 68.0;
     post = 4.2;
 
-    // Printed flat in X-Y plane (stand upright along Z when assembling!)
     union() {
-        // Left & right steel H-frame columns with base feet
         for (sx = [-g_w/2, g_w/2 - post]) {
             translate([sx, 0, 0]) cube([post, g_h, 3.2]);
-            translate([sx - 2.0, 0, 0]) cube([post + 4.0, 3.0, 7.0]); // Wide stable base foot!
-        }
-        // Double overhead truss crossbeam (exact Fenway catenary bridge!)
-        translate([-g_w/2, g_h - 9.0, 0]) cube([g_w, 2.4, 3.2]);
-        translate([-g_w/2, g_h - 2.4, 0]) cube([g_w, 2.4, 3.2]);
-        // Diagonal truss bracing struts
-        for (kx = [-20, -10, 0, 10]) {
+            translate([sx - 0.4, 4.0, 0]) cube([0.9, g_h - 6.0, 3.8]);
+            translate([sx + post - 0.5, 4.0, 0]) cube([0.9, g_h - 6.0, 3.8]);
             hull() {
-                translate([kx, g_h - 8.5, 0]) cube([1.6, 1.6, 3.2]);
-                translate([kx + 8.5, g_h - 2.4, 0]) cube([1.6, 1.6, 3.2]);
+                translate([sx - 2.2, 0, 0]) cube([post + 4.4, 3.2, 7.2]);
+                translate([sx - 1.2, 5.0, 0]) cube([post + 2.4, 1.0, 5.4]);
             }
         }
-        // Center overhead wire insulator hanger stub
-        translate([-1.5, g_h - 14.0, 0]) cube([3.0, 5.5, 3.2]);
+        translate([-g_w/2, g_h - 9.2, 0]) cube([g_w, 2.2, 3.4]);
+        translate([-g_w/2, g_h - 2.2, 0]) cube([g_w, 2.2, 3.4]);
+        for (kx = [-20, -10, 0, 10]) {
+            hull() {
+                translate([kx,       g_h - 8.6, 0]) cube([1.4, 1.4, 3.2]);
+                translate([kx + 8.6, g_h - 2.2, 0]) cube([1.4, 1.4, 3.2]);
+            }
+            hull() {
+                translate([kx + 8.6, g_h - 8.6, 0]) cube([1.4, 1.4, 3.2]);
+                translate([kx,       g_h - 2.2, 0]) cube([1.4, 1.4, 3.2]);
+            }
+        }
+        for (ix = [-4.5, 4.5]) {
+            translate([ix - 1.2, g_h - 14.2, 0]) cube([2.4, 5.5, 3.2]);
+            translate([ix - 2.0, g_h - 12.6, 0]) cube([4.0, 1.4, 3.4]);
+        }
     }
 }
 
@@ -354,13 +595,16 @@ module fenway_bridge_catenary_gantry() {
 // CLI EXPORT SELECTOR
 // =============================================================================
 part = "none";
-if (part == "reservoir_tunnel_cave")    station_reservoir_tunnel_cave();
-if (part == "reservoir_platform")       mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false);
-if (part == "longwood_platform")        mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true);
-if (part == "longwood_shelter")         shelter_printable(shel_l=68.0, post_count=2);
-if (part == "mbta_t_lollipop_sign")     mbta_t_lollipop_sign();
-if (part == "fenway_platform")          mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=true);
-if (part == "fenway_shelter")           shelter_printable(shel_l=82.0, post_count=3);
-if (part == "fenway_bridge_pier")       fenway_bridge_pier();
-if (part == "fenway_bridge_deck")       fenway_bridge_deck();
-if (part == "fenway_catenary_gantry")   fenway_bridge_catenary_gantry();
+if (part == "reservoir_tunnel_cave")        station_reservoir_tunnel_cave();
+if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false, has_shelter_sockets=false);
+if (part == "longwood_platform")            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true,  has_shelter_sockets=true);
+if (part == "longwood_shelter")             shelter_printable(shel_l=68.0, post_count=2);
+if (part == "longwood_shelter_diffuser")    shelter_led_diffuser_white(shel_l=68.0);
+if (part == "longwood_stone_wall")          station_longwood_stone_wall();
+if (part == "mbta_t_lollipop_sign")         mbta_t_lollipop_sign();
+if (part == "fenway_platform")              mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=true,  has_shelter_sockets=true);
+if (part == "fenway_shelter")               shelter_printable(shel_l=82.0, post_count=3);
+if (part == "fenway_shelter_diffuser")      shelter_led_diffuser_white(shel_l=82.0);
+if (part == "fenway_bridge_pier")           fenway_bridge_pier();
+if (part == "fenway_bridge_deck")           fenway_bridge_deck();
+if (part == "fenway_catenary_gantry")       fenway_bridge_catenary_gantry();

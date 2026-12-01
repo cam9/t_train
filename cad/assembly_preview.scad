@@ -7,25 +7,30 @@ use <track.scad>;
 use <chassis_and_bogies.scad>;
 use <train_body.scad>;
 use <stations_and_bridge.scad>;
+use <bc_bus.scad>;
 
-// Photo-Exact #3656 & Boston D-Branch Palette
+// Photo-Exact #3656, BC Shuttle & Boston D-Branch Palette
 col_green     = [0.04, 0.49, 0.25]; // Rich MBTA #3656 Green
-col_white     = [0.95, 0.96, 0.97]; // Crisp White upper cabin
+col_white     = [0.95, 0.96, 0.97]; // Crisp White upper cabin & BC Bus body
 col_silver    = [0.64, 0.69, 0.74]; // Metallic blue-silver Type 7 roof & Fenway canopies
-col_charcoal  = [0.20, 0.22, 0.24]; // Dark Charcoal trim, bogies, catenary gantry
+col_charcoal  = [0.20, 0.22, 0.24]; // Dark Charcoal trim, bogies, catenary gantry, bus windows
 col_bellows   = [0.34, 0.36, 0.39]; // Medium-dark pleated bellows
 col_track     = [0.26, 0.27, 0.29]; // 3D-printed HO plastic track
 col_stone     = [0.68, 0.66, 0.61]; // Romanticized Boston Emerald Necklace granite stone!
 col_concrete  = [0.76, 0.77, 0.76]; // MBTA concrete station platforms
+col_asphalt   = [0.30, 0.31, 0.33]; // Reservoir Busway asphalt & curb island
 col_girder    = [0.38, 0.49, 0.44]; // Iconic weathered Fenway Park Drive sage-green bridge deck!
 col_red       = [0.85, 0.12, 0.14]; // Red marker lights & holiday bow
+col_bc_maroon = [0.54, 0.08, 0.11]; // Boston College Eagles Maroon (#8A100B)!
+col_bc_gold   = [0.76, 0.62, 0.30]; // Boston College Eagles Gold accent!
+col_led_warm  = [1.00, 0.88, 0.48]; // Warm 2700K 5V Diorama LED glow!
 col_headlight = [1.00, 0.96, 0.80]; // Warm-white LED headlights
 col_brass     = [0.88, 0.70, 0.22]; // Real Ø22mm spun solid brass bell dome!
 col_lipo      = [0.78, 0.80, 0.85]; // Slim #3898 LiPo pouch
 col_pcb       = [0.10, 0.35, 0.70]; // Adafruit QT Py & DRV8833 PCBs
 col_motor     = [0.82, 0.82, 0.85]; // GW1812-N20 metal worm gearmotor
 
-view_mode = "assembled"; // "assembled" | "decorated" | "exploded" | "cutaway" | "diorama"
+view_mode = "assembled"; // "assembled" | "decorated" | "exploded" | "cutaway" | "diorama" | "bc_bus_iso" | "bc_bus_exploded"
 
 module wheelset_idler(ax_x) {
     for (sy = [-1, 1]) {
@@ -255,7 +260,45 @@ module full_train(explode=0, cutaway=false, decorated=false, show_track=true) {
 }
 
 // =============================================================================
-// FULL 38" BOSTON GREEN LINE D-BRANCH DIORAMA: RESERVOIR TUNNEL <-> FENWAY BRIDGE!
+// 1:87 HO BOSTON COLLEGE ("BC SHUTTLE") BUS — MULTI-COLOR PREVIEW w/ GLOWING CABIN!
+// =============================================================================
+module bc_bus_full(explode=0, lit=true) {
+    color(col_charcoal) translate([0, 0, 0])              bc_bus_chassis_black();
+    color(col_white)    translate([0, 0, explode * 0.6])  bc_bus_lower_white();
+    color(col_bc_maroon)translate([0, 0, explode * 1.25]) bc_bus_stripe_maroon();
+    color(col_charcoal) translate([0, 0, explode * 1.9])  bc_bus_upper_black();
+    color(col_white)    translate([0, 0, explode * 2.6])  bc_bus_roof_white();
+
+    if (lit && explode == 0) {
+        // Warm glowing translucent cabin windows & backlit amber "BC SHUTTLE" sign!
+        color(col_led_warm) translate([0, 0, 18.2]) bc_bus_diffuser_white();
+        for (sy = [-1, 1]) {
+            color(col_headlight)
+                translate([69.2, sy * 9.8, 7.8])
+                    rotate([0, 90, 0]) scale([0.75, 1.25, 1.0]) cylinder(d=3.0, h=0.8, $fn=16);
+        }
+        color([0.98, 0.78, 0.18])
+            translate([69.2, 0, 28.0])
+                rotate([90, 0, 90])
+                    linear_extrude(0.22)
+                        text("BC SHUTTLE", size=1.45, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+        // Subtle BC Gold pinstripe + "BOSTON COLLEGE" flank lettering preview
+        for (sy = [-1, 1]) {
+            color(col_bc_gold)
+                translate([-58.0, sy > 0 ? 14.85 : -15.0, 13.7])
+                    cube([116.0, 0.18, 0.6]);
+            color(col_white)
+                translate([0, sy * 14.95, 15.7])
+                    rotate([90, 0, sy > 0 ? 180 : 0])
+                        linear_extrude(0.15)
+                            text("BOSTON COLLEGE", size=2.1, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+        }
+    }
+}
+
+// =============================================================================
+// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v5.0):
+// RESERVOIR TUNNEL + BUS LOOP w/ BC SHUTTLE <-> LONGWOOD <-> FENWAY BRIDGE + GLOWING LEDS!
 // =============================================================================
 module d_branch_full_diorama() {
     d_plat_h = rail_top_z + 2.8;
@@ -268,35 +311,58 @@ module d_branch_full_diorama() {
         translate([7 * straight_len, 0, 0]) track_bumper_female();
     }
 
-    // 1. LEFT: RESERVOIR STONE TUNNEL PORTAL CAVE + BARREL-VAULT HEADHOUSE (X = -14..98)
+    // 1. LEFT: RESERVOIR RICHARDSONIAN GRANITE TUNNEL PORTAL + ILLUMINATED HEADHOUSE (X = -14..98)
     color(col_stone)
         translate([-14.0, 0, 0]) station_reservoir_tunnel_cave();
+    // Glowing Warm-White Tunnel Ceiling & Headhouse Lantern LED Preview!
+    color(col_led_warm) {
+        translate([12.0, -4.2, 55.6]) cube([78.0, 8.4, 1.0]); // Tunnel ceiling LED strip
+        translate([9.0, -11.5, 65.5]) cube([46.0, 23.0, 8.0]); // Illuminated Headhouse interior glow
+        for (sy = [-1, 1]) translate([102.4, sy * 27.5, 37.8]) sphere(d=3.1, $fn=14); // Glowing portal sconces
+    }
     color(col_concrete)
-        translate([102.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false);
+        translate([102.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
-    // 2. CENTER: LONGWOOD STOP (CURVED FENWAY-STYLE SHELTER + "T" LOLLIPOP SIGN) (X = 460..565)
+    // 1B. BONUS CREDIT: RESERVOIR BUS LOOP + 1:87 HO BOSTON COLLEGE ("BC SHUTTLE") BUS!
+    color(col_asphalt)
+        translate([100.0, 49.0, 0]) station_reservoir_bus_loop();
+    color(col_bc_maroon)
+        translate([248.5, 54.8, 5.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
+    translate([183.0, 80.0, 2.8])
+        bc_bus_full(explode=0, lit=true);
+
+    // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 460..565)
     color(col_concrete)
         translate([460.0, 18.0, 0]) mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true);
     color(col_silver)
         translate([478.0, 36.5, d_plat_h]) mbta_curved_shelter(shel_l=68.0, post_count=2);
+    color(col_led_warm)
+        translate([482.0, 30.0, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=68.0);
     color(col_white)
         translate([555.0, 28.0, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
+    color(col_stone)
+        translate([452.0, 48.0, 0]) station_longwood_stone_wall();
 
-    // 3. RIGHT: ROMANTICIZED FENWAY / PARK DRIVE STONE-AND-IRON OVERPASS BRIDGE + CATENARY GANTRY! (X = 710..768)
+    // 3. RIGHT: FENWAY / PARK DRIVE EMERALD NECKLACE STONE-AND-IRON OVERPASS + UNDERPASS LEDS!
     color(col_stone) {
         translate([710.0, -48.0, 0]) fenway_bridge_pier();
         translate([710.0,  22.0, 0]) fenway_bridge_pier();
     }
     color(col_girder)
         translate([710.0, -48.0, 54.0]) fenway_bridge_deck();
+    // Glowing Overhead Underpass LED Strip under Park Drive Bridge!
+    color(col_led_warm)
+        translate([734.5, -20.5, 53.8]) cube([9.0, 41.0, 1.0]);
     color(col_charcoal)
-        translate([702.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
+        translate([700.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
 
-    // 4. FAR RIGHT: FENWAY STATION PLATFORM + CURVED SHELTER + "T" SIGN (X = 782..907)
+    // 4. FAR RIGHT: FENWAY STATION PLATFORM + GLOWING CURVED SHELTER + "T" SIGN (X = 782..907)
     color(col_concrete)
         translate([782.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=true);
     color(col_silver)
         translate([802.0, 37.5, d_plat_h]) mbta_curved_shelter(shel_l=82.0, post_count=3);
+    color(col_led_warm)
+        translate([806.0, 31.0, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=82.0);
     color(col_white)
         translate([897.0, 28.5, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
 
@@ -305,8 +371,10 @@ module d_branch_full_diorama() {
         full_train(explode=0, cutaway=false, decorated=true, show_track=false);
 }
 
-if (view_mode == "assembled") full_train(explode=0,    cutaway=false, decorated=false);
-if (view_mode == "decorated") full_train(explode=0,    cutaway=false, decorated=true);
-if (view_mode == "exploded")  full_train(explode=12.0, cutaway=false, decorated=false);
-if (view_mode == "cutaway")   full_train(explode=0,    cutaway=true,  decorated=false);
-if (view_mode == "diorama")   d_branch_full_diorama();
+if (view_mode == "assembled")       full_train(explode=0,    cutaway=false, decorated=false);
+if (view_mode == "decorated")       full_train(explode=0,    cutaway=false, decorated=true);
+if (view_mode == "exploded")        full_train(explode=12.0, cutaway=false, decorated=false);
+if (view_mode == "cutaway")         full_train(explode=0,    cutaway=true,  decorated=false);
+if (view_mode == "diorama")         d_branch_full_diorama();
+if (view_mode == "bc_bus_iso")      bc_bus_full(explode=0,   lit=true);
+if (view_mode == "bc_bus_exploded") bc_bus_full(explode=9.0, lit=false);

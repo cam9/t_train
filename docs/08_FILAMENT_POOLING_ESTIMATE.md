@@ -130,5 +130,6 @@ You already have **Green PLA** at work, and a coworker is sharing **Matte White*
 ## 4. Printing Multiples for Coworkers? (Quick Scaling Formula)
 - **Each extra Green Line `#3656` train (car only):** `10.8 g` Green + `5.8 g` White + `11.4 g` Silver + `37.4 g` Black = **`~65 g` total** (~`\$1.30` of filament!)
 - **Each extra Red Line `#1900` subway car (car only):** `5.2 g` Red + `21.2 g` Silver + `32.3 g` Black + `2.4 g` White = **`~61 g` total** (~`\$1.25` of filament!)
+- **Bonus `1:87` HO Boston College ("BC Shuttle") Bus + Reservoir Bus Loop (`v5.1`):** `19.4 g` White + `40.9 g` Black (bus + busway loop!) + `5.0 g` Red/Maroon (stripe + stop sign) = **`~65.3 g` total** (~`\$1.30` of filament — uses your existing pooled colors!)
 - **Each full `38.8"` `v7.0` 4-Pylon Longfellow Bridge + Both Ramps:** `201.0 g` Marble + `303.4 g` Black = **`~504 g` total** (~`\$10.10` of filament!)
-- **Each `38.2"` Reservoir ↔ Fenway D-Branch Diorama + Track:** `77.5 g` Black (track) + `146.9 g` Marble + `12.9 g` Silver + `15.6 g` Green/Marble (deck) + `3.3 g` Black (gantry) + `1.4 g` White = **`~258 g` total** (~`\$5.15` of filament!)
+- **Each `38.2"` `v5.1` Reservoir ↔ Longwood ↔ Fenway D-Branch Diorama + Track (w/ Longwood Stone Wall & LED Diffusers):** `78.2 g` Black (track + gantry) + `173.7 g` Marble + `14.3 g` Silver + `16.3 g` Green/Marble (deck) + `2.1 g` White = **`~285 g` total** (~`\$5.70` of filament!)
