@@ -92,6 +92,15 @@ export_stl "bc_bus.scad" "bc_bus_upper_black"    "$STL/bc_shuttle_bus/bc_bus_upp
 export_stl "bc_bus.scad" "bc_bus_roof_white"     "$STL/bc_shuttle_bus/bc_bus_roof_white.stl"
 export_stl "bc_bus.scad" "bc_bus_diffuser"       "$STL/bc_shuttle_bus/bc_bus_diffuser_white.stl"
 
+echo "=== 8c. 1:87 HO Yellow MBTA New Flyer Xcelsior XDE40 Bus (#2085 — Sits Atop Fenway Bridge!) ==="
+mkdir -p "$STL/mbta_yellow_bus"
+export_stl "mbta_bus.scad" "mbta_bus_chassis"       "$STL/mbta_yellow_bus/mbta_bus_chassis_black.stl"
+export_stl "mbta_bus.scad" "mbta_bus_lower_white"   "$STL/mbta_yellow_bus/mbta_bus_lower_white.stl"
+export_stl "mbta_bus.scad" "mbta_bus_stripe_yellow" "$STL/mbta_yellow_bus/mbta_bus_stripe_yellow.stl"
+export_stl "mbta_bus.scad" "mbta_bus_upper_black"   "$STL/mbta_yellow_bus/mbta_bus_upper_black.stl"
+export_stl "mbta_bus.scad" "mbta_bus_roof_white"    "$STL/mbta_yellow_bus/mbta_bus_roof_white.stl"
+export_stl "mbta_bus.scad" "mbta_bus_diffuser"      "$STL/mbta_yellow_bus/mbta_bus_diffuser_white.stl"
+
 echo "=== 9. MBTA Red Line #1900 Subway Car (1:87 HO — Click-Together Multi-Color!) ==="
 export_stl "red_line_train.scad" "red_line_lower_silver"   "$STL/red_line_train/red_line_lower_silver_x2.stl"
 export_stl "red_line_train.scad" "red_line_stripe_red"     "$STL/red_line_train/red_line_stripe_red_x2.stl"

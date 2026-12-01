@@ -444,17 +444,17 @@ module fenway_bridge_pier() {
 // 6b. Park Drive Riveted Plate-Girder Overpass Deck w/ Full Track+Platform Span & Stair Entry!
 module fenway_bridge_deck() {
     deck_x   = 58.0;
-    span_y   = 116.5; // Spans Y=-44.0..+72.5mm -> clears BOTH track & full Fenway platform under bridge!
+    span_y   = 152.0; // Extended to 152mm (world Y=-62..+90) so full 140mm 1:87 HO MBTA Yellow Bus fits cleanly atop!
     deck_t   = 6.0;
     rail_h_b = 11.0;
 
-    // West (-X) sidewalk pedestrian staircase gateway opening: Y_local = 92.0 .. 110.0 (world Y = 48..66!)
-    stair_y0 = 92.0;
-    stair_y1 = 110.0;
+    // West (-X) sidewalk pedestrian staircase gateway opening: Y_local = 110.0 .. 128.0 (exact world Y = 48..66!)
+    stair_y0 = 110.0;
+    stair_y1 = 128.0;
 
     difference() {
         union() {
-            // Main roadway deck slab
+            // Main Park Drive roadway deck slab (clear 39mm roadway between 9.5mm sidewalks -> fits 29.8mm MBTA bus!)
             cube([deck_x, span_y, deck_t]);
             // Raised Park Drive pedestrian sidewalks on West (-X) & East (+X) sides
             for (sx = [0, deck_x - 9.5]) {
@@ -474,7 +474,7 @@ module fenway_bridge_deck() {
             }
 
             // EAST (+X) Full Continuous Bridge Balustrade Railing
-            for (sy = [0.8, 23.5, 58.0, 91.0, span_y - 5.0]) {
+            for (sy = [0.8, 36.0, 74.0, 112.0, span_y - 5.0]) {
                 translate([deck_x - 4.2, sy, deck_t + 1.2]) {
                     cube([3.6, 4.2, rail_h_b + 1.2]);
                     hull() {
@@ -490,8 +490,8 @@ module fenway_bridge_deck() {
                     cube([1.5, 1.4, rail_h_b - 2.6]);
             }
 
-            // WEST (-X) Bridge Balustrade Railing w/ OPEN PEDESTRIAN STAIR GATEWAY (Y = 92..110)!
-            for (sy = [0.8, 23.5, 58.0, stair_y0 - 4.2, stair_y1 + 0.4, span_y - 5.0]) {
+            // WEST (-X) Bridge Balustrade Railing w/ OPEN PEDESTRIAN STAIR GATEWAY (Y = 110..128)!
+            for (sy = [0.8, 36.0, 74.0, stair_y0 - 4.2, stair_y1 + 0.4, span_y - 5.0]) {
                 translate([0.6, sy, deck_t + 1.2]) {
                     cube([3.6, 4.2, rail_h_b + 1.2]);
                     hull() {
@@ -507,23 +507,39 @@ module fenway_bridge_deck() {
                 translate([1.65, by, deck_t + 3.0])
                     cube([1.5, 1.4, rail_h_b - 2.6]);
             }
-            // Short north end west rail beyond stair gate (Y = stair_y1 + 2.0 .. span_y - 2.0)
+            // North end west rail beyond stair gate (Y = stair_y1 + 2.0 .. span_y - 2.0)
             translate([1.5, stair_y1 + 2.0, deck_t + 2.4])           cube([1.8, span_y - stair_y1 - 4.0, 1.5]);
             translate([1.5, stair_y1 + 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, span_y - stair_y1 - 4.0, 1.8]);
+            for (by = [stair_y1 + 5.5 : 5.2 : span_y - 6.5]) {
+                translate([1.65, by, deck_t + 3.0])
+                    cube([1.5, 1.4, rail_h_b - 2.6]);
+            }
         }
 
-        // Underside Pier Registration Pockets (mate cleanly onto front & rear fenway_bridge_pier bosses!)
-        for (sy = [4.2, span_y - 19.8]) {
+        // Underside Pier Registration Pockets (mate cleanly onto front Y=-44 & rear Y=+48.5 fenway_bridge_pier bosses!)
+        for (sy = [22.2, 114.7]) {
             translate([5.2, sy, -0.1])
                 cube([deck_x - 10.4, 15.6, 2.4]);
         }
 
         // BUILT-IN OVERHEAD UNDERPASS LED STRIP POCKET directly over Track + Under-Bridge Fenway Platform!
-        translate([deck_x/2 - 5.2, 24.0, -0.1])
+        translate([deck_x/2 - 5.2, 42.0, -0.1])
             cube([10.4, 68.0, 2.6]);
         // Wire feeder channel exiting rear (+Y) into Rear Pier vertical wire chase!
-        translate([deck_x/2 - 2.6, 90.0, -0.1])
+        translate([deck_x/2 - 2.6, 108.0, -0.1])
             cube([5.2, 27.0, 2.6]);
+
+        // Coaxial LED Wire Pass-Through Hole straight UP into the Rooftop MBTA Yellow Bus (centered Y=76)!
+        translate([deck_x/2, 76.0, -0.2])
+            cylinder(d=6.2, h=deck_t + 0.6, $fn=20);
+
+        // Subtle Tire Alignment Dimples for the 1:87 HO MBTA Yellow Bus (facing South -Y toward viewer!)
+        for (ay = [76.0 - 42.0, 76.0 + 38.0]) {
+            for (sx = [-1, 1]) {
+                translate([deck_x/2 + sx * (29.8/2 - 2.8) - 3.0, ay - 3.5, deck_t - 0.45])
+                    cube([6.0, 7.0, 0.6]);
+            }
+        }
     }
 }
 

@@ -8,29 +8,32 @@ use <chassis_and_bogies.scad>;
 use <train_body.scad>;
 use <stations_and_bridge.scad>;
 use <bc_bus.scad>;
+use <mbta_bus.scad>;
 
-// Photo-Exact #3656, BC Shuttle & Boston D-Branch Palette
-col_green     = [0.04, 0.49, 0.25]; // Rich MBTA #3656 Green
-col_white     = [0.95, 0.96, 0.97]; // Crisp White upper cabin & BC Bus body
-col_silver    = [0.64, 0.69, 0.74]; // Metallic blue-silver Type 7 roof & Fenway canopies
-col_charcoal  = [0.20, 0.22, 0.24]; // Dark Charcoal trim, bogies, catenary gantry, bus windows
-col_bellows   = [0.34, 0.36, 0.39]; // Medium-dark pleated bellows
-col_track     = [0.26, 0.27, 0.29]; // 3D-printed HO plastic track
-col_stone     = [0.68, 0.66, 0.61]; // Romanticized Boston Emerald Necklace granite stone!
-col_concrete  = [0.76, 0.77, 0.76]; // MBTA concrete station platforms
-col_asphalt   = [0.30, 0.31, 0.33]; // Reservoir Busway asphalt & curb island
-col_girder    = [0.38, 0.49, 0.44]; // Iconic weathered Fenway Park Drive sage-green bridge deck!
-col_red       = [0.85, 0.12, 0.14]; // Red marker lights & holiday bow
-col_bc_maroon = [0.54, 0.08, 0.11]; // Boston College Eagles Maroon (#8A100B)!
-col_bc_gold   = [0.76, 0.62, 0.30]; // Boston College Eagles Gold accent!
-col_led_warm  = [1.00, 0.88, 0.48]; // Warm 2700K 5V Diorama LED glow!
-col_headlight = [1.00, 0.96, 0.80]; // Warm-white LED headlights
-col_brass     = [0.88, 0.70, 0.22]; // Real Ø22mm spun solid brass bell dome!
-col_lipo      = [0.78, 0.80, 0.85]; // Slim #3898 LiPo pouch
-col_pcb       = [0.10, 0.35, 0.70]; // Adafruit QT Py & DRV8833 PCBs
-col_motor     = [0.82, 0.82, 0.85]; // GW1812-N20 metal worm gearmotor
+// Photo-Exact #3656, BC Shuttle, MBTA Yellow Bus & Boston D-Branch Palette
+col_green       = [0.04, 0.49, 0.25]; // Rich MBTA #3656 Green
+col_white       = [0.95, 0.96, 0.97]; // Crisp White upper cabin & bus bodies
+col_silver      = [0.64, 0.69, 0.74]; // Metallic blue-silver Type 7 roof & Fenway canopies
+col_charcoal    = [0.20, 0.22, 0.24]; // Dark Charcoal trim, bogies, catenary gantry, bus windows
+col_bellows     = [0.34, 0.36, 0.39]; // Medium-dark pleated bellows
+col_track       = [0.26, 0.27, 0.29]; // 3D-printed HO plastic track
+col_stone       = [0.68, 0.66, 0.61]; // Romanticized Boston Emerald Necklace granite stone!
+col_concrete    = [0.76, 0.77, 0.76]; // MBTA concrete station platforms
+col_asphalt     = [0.30, 0.31, 0.33]; // Reservoir Busway asphalt & curb island
+col_girder      = [0.38, 0.49, 0.44]; // Iconic weathered Fenway Park Drive sage-green bridge deck!
+col_red         = [0.85, 0.12, 0.14]; // Red marker lights & holiday bow
+col_bc_maroon   = [0.54, 0.08, 0.11]; // Boston College Eagles Maroon (#8A100B)!
+col_bc_gold     = [0.76, 0.62, 0.30]; // Boston College Eagles Gold accent!
+col_mbta_yellow = [0.97, 0.75, 0.07]; // Iconic MBTA Bus Yellow (#FFC72C)!
+col_mbta_blue   = [0.05, 0.36, 0.68]; // Crisp MBTA nose hairline accent blue!
+col_led_warm    = [1.00, 0.88, 0.48]; // Warm 2700K 5V Diorama LED glow!
+col_headlight   = [1.00, 0.96, 0.80]; // Warm-white LED headlights
+col_brass       = [0.88, 0.70, 0.22]; // Real Ø22mm spun solid brass bell dome!
+col_lipo        = [0.78, 0.80, 0.85]; // Slim #3898 LiPo pouch
+col_pcb         = [0.10, 0.35, 0.70]; // Adafruit QT Py & DRV8833 PCBs
+col_motor       = [0.82, 0.82, 0.85]; // GW1812-N20 metal worm gearmotor
 
-view_mode = "assembled"; // "assembled" | "decorated" | "exploded" | "cutaway" | "diorama" | "bc_bus_iso" | "bc_bus_exploded"
+view_mode = "assembled"; // "assembled" | "decorated" | "exploded" | "cutaway" | "diorama" | "bc_bus_iso" | "bc_bus_exploded" | "mbta_bus_iso" | "mbta_bus_exploded"
 
 module wheelset_idler(ax_x) {
     for (sy = [-1, 1]) {
@@ -416,13 +419,20 @@ module d_branch_full_diorama() {
     color(col_stone)
         translate([774.0, 48.5, 0]) fenway_bridge_stairs();
 
-    // 4. FAR EAST BOOKEND: FENWAY / PARK DRIVE OVERPASS BRIDGE (X = 834..892, Y = -44..+72.5)!
+    // 4. FAR EAST BOOKEND: FENWAY / PARK DRIVE OVERPASS BRIDGE + YELLOW MBTA XCELSIOR BUS ATOP!
     color(col_stone) {
         translate([834.0, -44.0, 0]) fenway_bridge_pier();
         translate([834.0,  48.5, 0]) fenway_bridge_pier();
     }
     color(col_girder)
-        translate([834.0, -44.0, 54.0]) fenway_bridge_deck();
+        translate([834.0, -62.0, 54.0]) fenway_bridge_deck();
+    //    Dark asphalt roadway strip on top of Fenway Park Drive Bridge
+    color(col_asphalt)
+        translate([843.6, -61.8, 59.85]) cube([38.8, 151.6, 0.3]);
+    //    1:87 HO Glowing Yellow MBTA New Flyer Xcelsior Bus (#2085 — Route 47) ATOP FENWAY BRIDGE!
+    translate([863.0, 14.0, 60.0])
+        rotate([0, 0, -90])
+            mbta_bus_full(explode=0, lit=true);
     //    Glowing Overhead Underpass LED Strip illuminating Track + Under-Bridge Fenway Platform!
     color(col_led_warm)
         translate([858.5, -19.5, 53.8]) cube([9.0, 66.0, 1.0]);
@@ -435,10 +445,63 @@ module d_branch_full_diorama() {
         full_train(explode=0, cutaway=false, decorated=true, show_track=false);
 }
 
-if (view_mode == "assembled")       full_train(explode=0,    cutaway=false, decorated=false);
-if (view_mode == "decorated")       full_train(explode=0,    cutaway=false, decorated=true);
-if (view_mode == "exploded")        full_train(explode=12.0, cutaway=false, decorated=false);
-if (view_mode == "cutaway")         full_train(explode=0,    cutaway=true,  decorated=false);
-if (view_mode == "diorama")         d_branch_full_diorama();
-if (view_mode == "bc_bus_iso")      bc_bus_full(explode=0,   lit=true);
-if (view_mode == "bc_bus_exploded") bc_bus_full(explode=9.0, lit=false);
+// =============================================================================
+// 1:87 HO MBTA YELLOW NEW FLYER XCELSIOR XDE40 HYBRID BUS (#2085) — MULTI-COLOR PREVIEW!
+// =============================================================================
+module mbta_bus_full(explode=0, lit=true) {
+    color(col_charcoal)    translate([0, 0, 0])              mbta_bus_chassis_black();
+    color(col_white)       translate([0, 0, explode * 0.6])  mbta_bus_lower_white();
+    color(col_mbta_yellow) translate([0, 0, explode * 1.25]) mbta_bus_stripe_yellow();
+    color(col_charcoal)    translate([0, 0, explode * 1.9])  mbta_bus_upper_black();
+    color(col_white)       translate([0, 0, explode * 2.6])  mbta_bus_roof_white();
+
+    if (lit && explode == 0) {
+        // Warm glowing cabin windows & glazed doors + backlit amber "47 CENTRAL SQ" destination sign!
+        color(col_led_warm) translate([0, 0, 9.8]) mbta_bus_diffuser_white();
+        // Slanted Xcelsior LED headlights!
+        for (sy = [-1, 1]) {
+            color(col_headlight)
+                translate([69.2, sy * 9.8, 11.0])
+                    rotate([sy * -12, 90, 0]) scale([0.55, 1.38, 1.0]) cylinder(d=3.3, h=0.8, $fn=20);
+        }
+        // Bright Amber LED Front Destination Sign ("47 CENTRAL SQ" — runs right across Fenway Bridge!)
+        color([0.98, 0.78, 0.12])
+            translate([67.4, 0, 26.8])
+                rotate([90, 0, 90])
+                    linear_extrude(0.22)
+                        text("47 CENTRAL SQ", size=1.65, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+        // Iconic Black lower accent pinstripe + MBTA Blue top accent + "(T)" roundels + "2085" fleet number!
+        for (sy = [-1, 1]) {
+            // Crisp black accent stripe right beneath yellow band (signature MBTA Xcelsior livery!)
+            color(col_charcoal)
+                translate([-62.0, sy > 0 ? 14.9 : -15.1, 8.9])
+                    cube([94.0, 0.22, 0.8]);
+            // Subtle MBTA blue hairline along top of yellow wrap
+            color(col_mbta_blue)
+                translate([-62.0, sy > 0 ? 14.88 : -15.08, 15.2])
+                    cube([94.0, 0.20, 0.45]);
+            // Crisp MBTA "(T)" Roundel on both yellow flanks (just behind front wheel like photo #2085!)
+            translate([26.0, sy * 15.02, 12.4])
+                rotate([sy > 0 ? -90 : 90, 0, 0]) mbta_t_roundel_3d();
+            // Fleet number "2085" on white upper frieze above front passenger window!
+            color([0.12, 0.14, 0.16])
+                translate([34.0, sy * 14.45, 30.2])
+                    rotate([90, 0, sy > 0 ? 180 : 0])
+                        linear_extrude(0.15)
+                            text("2085", size=1.65, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+        }
+        // Iconic Front Nose MBTA "(T)" Roundel right behind bike rack!
+        translate([70.22, 0, 12.2])
+            rotate([90, 0, 90]) mbta_t_roundel_3d();
+    }
+}
+
+if (view_mode == "assembled")         full_train(explode=0,    cutaway=false, decorated=false);
+if (view_mode == "decorated")         full_train(explode=0,    cutaway=false, decorated=true);
+if (view_mode == "exploded")          full_train(explode=12.0, cutaway=false, decorated=false);
+if (view_mode == "cutaway")           full_train(explode=0,    cutaway=true,  decorated=false);
+if (view_mode == "diorama")           d_branch_full_diorama();
+if (view_mode == "bc_bus_iso")        bc_bus_full(explode=0,   lit=true);
+if (view_mode == "bc_bus_exploded")   bc_bus_full(explode=9.0, lit=false);
+if (view_mode == "mbta_bus_iso")      mbta_bus_full(explode=0,   lit=true);
+if (view_mode == "mbta_bus_exploded") mbta_bus_full(explode=9.0, lit=false);
