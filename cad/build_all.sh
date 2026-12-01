@@ -76,9 +76,10 @@ export_stl "stations_and_bridge.scad" "fenway_platform"           "$STL/stations
 export_stl "stations_and_bridge.scad" "fenway_shelter"            "$STL/stations_and_bridge/station_fenway_shelter.stl"
 export_stl "stations_and_bridge.scad" "fenway_shelter_diffuser"   "$STL/stations_and_bridge/shelter_led_diffuser_fenway_white.stl"
 export_stl "stations_and_bridge.scad" "fenway_bridge_pier"        "$STL/stations_and_bridge/fenway_bridge_pier_x2.stl"
-export_stl "stations_and_bridge.scad" "fenway_bridge_deck"        "$STL/stations_and_bridge/fenway_bridge_deck.stl"
-export_stl "stations_and_bridge.scad" "fenway_bridge_stairs"      "$STL/stations_and_bridge/fenway_bridge_stairs.stl"
-export_stl "stations_and_bridge.scad" "fenway_catenary_gantry"    "$STL/stations_and_bridge/fenway_bridge_catenary_gantry.stl"
+export_stl "stations_and_bridge.scad" "fenway_bridge_deck"          "$STL/stations_and_bridge/fenway_bridge_deck.stl"
+export_stl "stations_and_bridge.scad" "fenway_bridge_stairs"        "$STL/stations_and_bridge/fenway_bridge_stairs.stl"
+export_stl "stations_and_bridge.scad" "fenway_stairs_plastic_cover" "$STL/stations_and_bridge/fenway_stairs_plastic_cover_clear.stl"
+export_stl "stations_and_bridge.scad" "fenway_catenary_gantry"      "$STL/stations_and_bridge/fenway_bridge_catenary_gantry.stl"
 
 echo "=== 8b. Bonus Credit: 1:87 HO Boston College (BC) Shuttle Bus & Reservoir Rooftop Bus Zone + Over-Track Plaza! ==="
 export_stl "bc_bus.scad" "reservoir_busway_base"    "$STL/stations_and_bridge/station_reservoir_busway_base.stl"

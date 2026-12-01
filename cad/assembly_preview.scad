@@ -436,26 +436,26 @@ module d_branch_full_diorama() {
     color(col_stone)
         translate([407.0, 48.0, 0]) station_longwood_stone_wall();
 
-    // 3. EAST: FENWAY WAITING AREA WEST OF PARK DRIVE BRIDGE + PLATFORM EXTENDING UNDER BRIDGE!
-    //    Fenway Platform (X = 696..856, Y = 18..48): waiting area WEST of bridge, continues 22mm UNDER bridge!
+    // 3. EAST: FENWAY STATION — WAITING AREA WEST OF PARK DRIVE BRIDGE + PLATFORM EXTENDING UNDER BRIDGE TO EAST STAIRS!
+    //    Fenway Platform (X = 732..896, Y = 18..48): waiting area WEST of bridge, runs all the way UNDER Park Drive to meet East wrapping stairs!
     color(col_concrete)
-        translate([696.0, 18.0, 0])
-            mbta_platform_base(plat_l=160.0, plat_w=30.0, has_lollipop_socket=true, lollipop_x=118.0,
+        translate([732.0, 18.0, 0])
+            mbta_platform_base(plat_l=164.0, plat_w=30.0, has_lollipop_socket=true, lollipop_x=92.0,
                                has_shelter_sockets=true, shelter_x0=12.0, shelter_l=72.0, shelter_posts=3,
                                has_east_ramp=false);
-    //    Fenway Glowing Curved Waiting Shelter WEST of Park Drive Bridge (X = 708..780)!
+    //    Fenway Glowing Curved Waiting Shelter WEST of Park Drive Bridge (X = 744..816)!
     color(col_silver)
-        translate([708.0, 37.8, d_plat_h]) mbta_curved_shelter(shel_l=72.0, post_count=3);
+        translate([744.0, 37.8, d_plat_h]) mbta_curved_shelter(shel_l=72.0, post_count=3);
     color(col_led_warm)
-        translate([712.0, 31.3, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=72.0);
-    //    Fenway MBTA "T" Lollipop Sign standing right beside West Bridge Entrance & Stairs!
+        translate([748.0, 31.3, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=72.0);
+    //    Fenway MBTA "T" Lollipop Sign standing right beside West Bridge Entrance!
     color(col_white)
-        translate([814.0, 28.5, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
-    //    Authentic Fenway Pedestrian Staircase climbing from West Platform UP to Park Drive (X = 774..834)!
-    color(col_stone)
-        translate([774.0, 48.5, 0]) fenway_bridge_stairs();
+        translate([824.0, 28.5, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
+    //    Overhead Catenary H-Gantry framing West Approach into Fenway Station (X = 696 — completely clear of platform & East stairs!)
+    color(col_charcoal)
+        translate([696.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
 
-    // 4. FAR EAST BOOKEND: FENWAY / PARK DRIVE OVERPASS BRIDGE + YELLOW MBTA XCELSIOR BUS ATOP!
+    // 4. FAR EAST BOOKEND: FENWAY / PARK DRIVE OVERPASS BRIDGE + YELLOW MBTA XCELSIOR BUS + EAST WRAPPING PLASTIC STAIRS!
     color(col_stone) {
         translate([834.0, -44.0, 0]) fenway_bridge_pier();
         translate([834.0,  48.5, 0]) fenway_bridge_pier();
@@ -472,9 +472,20 @@ module d_branch_full_diorama() {
     //    Glowing Overhead Underpass LED Strip illuminating Track + Under-Bridge Fenway Platform!
     color(col_led_warm)
         translate([858.5, -19.5, 53.8]) cube([9.0, 66.0, 1.0]);
-    //    Overhead Catenary H-Gantry framing East Exit toward Kenmore Tunnel (X = 906)!
+
+    // 4B. AUTHENTIC FENWAY EAST-SIDE 180° WRAPPING PLASTIC-COVERED STAIRCASE (X = 892..944, Y = 22..66)!
+    //     Wraps down from Park Drive East Sidewalk (Z=60.5) -> Mid-Landing (Z=35.4) -> Fenway Platform (Z=10.2)!
+    color(col_concrete)
+        translate([892.0, 22.0, 0]) fenway_bridge_stairs();
+    //     Warm interior LED glow inside the wrapping mid-landing illuminating the translucent plastic cover!
+    color(col_led_warm)
+        translate([892.0 + 42.0, 22.0 + 18.0, 36.2]) cube([5.0, 8.0, 1.5]);
+    //     Dark Charcoal Structural Steel Arch Frame Ribs wrapping the canopy!
     color(col_charcoal)
-        translate([906.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
+        translate([892.0, 22.0, 0]) fenway_stairs_canopy_ribs_only();
+    //     Iconic Translucent Curved Polycarbonate/Plastic Staircase Cover wrapping BOTH flights & turnaround!
+    color([0.74, 0.86, 0.92, 0.52])
+        translate([892.0, 22.0, 0]) fenway_stairs_plastic_cover();
 
     // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY EMERGING STRAIGHT OUT OF EXTENDED RESERVOIR TUNNEL & OVERPASS!
     translate([252.0, 0, rail_top_z])
