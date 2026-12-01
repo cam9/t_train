@@ -1,31 +1,34 @@
-# 09 — Green Line D-Branch Diorama (`v5.1`) LED Lighting & `1:87` HO BC Shuttle Bus Guide
+# 09 — Green Line D-Branch Diorama (`v5.2`) LED Lighting & `1:87` HO BC Shuttle Bus Guide
 
-> **Plug-and-Play Warm-White Diorama Glow (~\$10–\$14 total, ZERO soldering required!) + Bonus `1:87` HO Boston College ("BC Shuttle") Bus parked right at the Reservoir Bus Loop!**
+> **Geographically & Elevation-Accurate Boston D-Branch (`v5.2`) + Plug-and-Play Warm-White Diorama Glow (~\$10–\$14 total, ZERO soldering required!) + Bonus `1:87` HO Boston College ("BC Shuttle") Bus perched ABOVE GRADE at the Reservoir Busway Terminal!**
 
-![Upgraded v5.1 38.2" Boston Green Line D-Branch Diorama with Reservoir Bus Loop, BC Shuttle Bus, and Glowing LEDs](../renders/11_d_branch_full_diorama_cad.png)
+![Upgraded v5.2 38.2" Boston Green Line D-Branch Diorama with Above-Grade Reservoir Busway Terminal, BC Shuttle Bus, and Fenway West Waiting Area](../renders/11_d_branch_full_diorama_cad.png)
 
-![Close-Up: Reservoir Richardsonian Stone Portal, Illuminated Headhouse, Map Kiosk, Bus Loop & BC Shuttle Bus](../renders/18_reservoir_portal_and_bc_bus_closeup.png)
+![Close-Up: Above-Grade Reservoir Busway Terminal, Granite Retaining Wall, Stairs & Accessible Ramp, Portal & BC Shuttle Bus](../renders/18_reservoir_portal_and_bc_bus_closeup.png)
 
-![Close-Up: Fenway Park Drive Riveted Steel Bridge, Stepped Granite Wing Piers, Catenary Gantry & Glowing Shelter](../renders/19_fenway_bridge_and_longwood_closeup.png)
+![Close-Up: Fenway West Waiting Area, Pedestrian Staircase & Park Drive Overpass Bridge with Platform Extending Underneath](../renders/19_fenway_bridge_and_longwood_closeup.png)
 
 ---
 
-## 1. What's New in the `v5.1` D-Branch Diorama Upgrade
-1. **Reservoir Richardsonian Stone Portal (`station_reservoir_tunnel_cave.stl`):**
+## 1. What's New in the `v5.2` Geography & Elevation Overhaul
+1. **Above-Grade Reservoir Busway Terminal (`station_reservoir_busway_base.stl` + `station_reservoir_bus_loop.stl`):**
+   - Matches real Brookline elevation! The **Reservoir Busway Terminal** now sits **ABOVE GRADE (`Z = 50.8 mm` road / `53.2 mm` curb)** atop a carved Brookline dressed-granite retaining wall overlooking the sunken Green Line D-Branch tracks (`#3656` glides right beneath the busway!).
+   - Features an authentic **13-step granite pedestrian staircase** descending west and a **sloping accessible sidewalk ramp** descending east directly down to the below-grade Reservoir platform (`Z = 10.2 mm`), a protective front overlook railing with an open center gateway, open west Chestnut Hill Ave driveway entry, and snap-in **`BC SHUTTLE / 51 · 86`** stop sign (`bc_bus_stop_sign.stl`)!
+   - **Built-in LED routing & weight-saving chambers:** Vertical `Ø7.0 mm` LED wire chimney runs straight from the bottom tabletop chase up through the retaining wall into the glowing BC Shuttle Bus floor; two `45°`-vaulted underside cavities print with zero supports and conceal LED wiring!
+2. **Reservoir Richardsonian Stone Portal (`station_reservoir_tunnel_cave.stl`):**
    - Continuous carved stone arch collar + **11 radial granite voussoirs + projecting central keystone**, flanking stepped corner buttress pilasters, **vintage portal wall sconce lanterns**, Chestnut Hill Ave parapet walls, and a **hollow illuminated 1888-inspired barrel-vaulted headhouse** with arched clerestory windows!
    - **Built-in LED pockets:** Full-length `10 × 3.8 mm` tunnel ceiling LED channel + vertical wire chimney to the illuminated headhouse + rear hidden cavern (`X = 2..17 mm`) with flat bottom USB cable exit!
-2. **Reservoir Platform + Standing Map Kiosk + Reservoir Bus Loop (`station_reservoir_bus_loop.stl`):**
-   - Clean Reservoir platform with beveled tactile warning strip, **MBTA CharlieCard Tap Fare Validator pedestal**, **standing MBTA D-Branch Map & Transfer Kiosk**, and bench — seamlessly meeting the **curved-curb Reservoir Busway Loop** with asphalt pull-in bay, boarding bench, tire alignment dimples, and snap-in **`BC SHUTTLE / 51 · 86`** bus stop sign (`bc_bus_stop_sign.stl`)!
 3. **Longwood Station + Iconic Brookline Olmsted Stone Retaining Wall (`station_longwood_stone_wall.stl`):**
    - Smooth 24-point sweeping curved cantilevered canopy shelter with external structural arch ribs, suspended `"LONGWOOD"` station nameboard frame, slatted transit bench w/ armrests, CharlieCard fare validator, refined `"T"` lollipop sign, and Brookline's signature dressed-granite retaining wall with wrought-iron park fence!
-4. **Fenway / Park Drive Emerald Necklace Bridge (`fenway_bridge_pier_x2.stl` + `fenway_bridge_deck.stl` + `fenway_bridge_catenary_gantry.stl`):**
-   - **Stepped granite wing-wall buttress shoulders** with beveled stone caps, curved `45°` stone arch corbels, authentic **Park Drive riveted steel plate-girder fascia** with vertical web stiffeners & beveled granite corner newel posts, X-braced steel catenary H-gantry with ceramic insulators, and an **overhead underpass LED strip pocket** directly over the tracks!
+4. **Fenway Waiting Area WEST of Park Drive Bridge (`station_fenway_platform.stl` + `fenway_bridge_stairs.stl` + `fenway_bridge_deck.stl`):**
+   - Matches real Boston geography! The **Fenway platform (`172 mm`), glowing curved waiting shelter, CharlieCard fare validator, and `"T"` lollipop sign** now sit **WEST (left) of the Park Drive Bridge**, with the full `30 mm`-wide platform stretching continuously **UNDERNEATH** the widened Park Drive overpass (`116.5 mm` span)!
+   - Added the real **Fenway Granite Pedestrian Staircase (`fenway_bridge_stairs.stl`)** climbing from the west platform directly through an open railing gateway onto the Park Drive bridge sidewalk (with a `45°` self-supporting east clearance pocket that slides snugly over the rear pier wing-wall with zero collision!), plus the X-braced steel catenary H-gantry framing the east exit toward Kenmore!
 
 ---
 
 ## 2. Built-In Diorama `5V` Warm-White LED Lighting (Zero-Solder Option!)
 
-Every single platform, curved shelter, bridge pier, tunnel cave, and the BC Shuttle Bus now has **hidden `3.5–6.0 mm` cable channels and recessed LED pockets built directly into the STLs** — so zero wires are visible from the front!
+Every single platform, curved shelter, bridge pier, tunnel cave, elevated busway retaining wall, and the BC Shuttle Bus now has **hidden `3.5–7.0 mm` cable channels and recessed LED pockets built directly into the STLs** — so zero wires are visible from the front!
 
 ### Option A — Easiest Zero-Solder Setup (~\$7–\$10 Total!)
 - **1× `5V` USB Warm-White (`2700K`) Micro Copper-Wire Fairy LED String (`3 m` / `30 LEDs`, ~\$7 on Amazon)**
@@ -38,10 +41,10 @@ Every single platform, curved shelter, bridge pier, tunnel cave, and the BC Shut
 | Landmark | Built-In LED Pocket / Diffuser | Hidden Cable Route |
 | :--- | :--- | :--- |
 | **1. Reservoir Tunnel & Headhouse** | `10 × 3.8 mm` arch ceiling channel + hollow arched-window headhouse | Drops straight down the internal vertical chimney into the hidden rear cavern (`-X` back exit) |
-| **2. BC Shuttle Bus (at Bus Loop)** | Hollow cabin + `bc_bus_diffuser_white.stl` + `Ø5.8 mm` floor port | Threads up through `station_reservoir_bus_loop.stl`'s bottom `6 mm` channel straight into bus center! |
+| **2. BC Shuttle Bus (Above-Grade Busway)** | Hollow cabin + `bc_bus_diffuser_white.stl` + `Ø5.8 mm` floor port | Threads straight up the `Ø7.0 mm` vertical chimney inside `station_reservoir_busway_base.stl` & `station_reservoir_bus_loop.stl` into the bus floor! |
 | **3. Longwood Curved Shelter** | `6.0 × 2.4 mm` under-canopy channel + `shelter_led_diffuser_longwood_white.stl` | Drops down rear `2.2 mm` column groove → `Ø4.4 mm` platform hole → `6 × 3.6 mm` under-platform chase! |
-| **4. Fenway Park Drive Underpass** | `10.4 × 43 × 2.6 mm` under-deck pocket directly over HO track | Routes cleanly down the **REAR (`+Y`)** `4.8 mm` vertical pier wire chase (front granite stays 100% solid!) |
-| **5. Fenway Curved Shelter** | `6.0 × 2.4 mm` under-canopy channel + `shelter_led_diffuser_fenway_white.stl` | Drops down rear column groove → platform wire hole → under-platform cable chase! |
+| **4. Fenway Curved Shelter (West of Bridge)** | `6.0 × 2.4 mm` under-canopy channel + `shelter_led_diffuser_fenway_white.stl` | Drops down rear column groove → platform wire hole → under-platform cable chase! |
+| **5. Fenway Park Drive Underpass** | `10.4 × 68 × 2.6 mm` under-deck pocket spanning Track + Under-Bridge Platform! | Routes cleanly down the **REAR (`+Y`)** `4.8 mm` vertical pier wire chase (front granite stays 100% solid!) |
 
 ---
 

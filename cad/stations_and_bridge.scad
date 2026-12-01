@@ -198,9 +198,22 @@ module station_reservoir_tunnel_cave() {
 }
 
 // =============================================================================
-// 2. ACCESSIBLE MBTA D-BRANCH PLATFORMS + FARE VALIDATOR + UNDER-PLATFORM LED CHASE (v5.1!)
+// 2. ACCESSIBLE MBTA D-BRANCH PLATFORMS + FARE VALIDATOR + UNDER-PLATFORM LED CHASE (v5.2!)
 // =============================================================================
-module mbta_platform_base(plat_l=125.0, plat_w=32.0, has_lollipop_socket=false, has_shelter_sockets=true) {
+module mbta_platform_base(
+    plat_l=125.0,
+    plat_w=30.0,
+    has_lollipop_socket=false,
+    lollipop_x=-1,
+    has_shelter_sockets=true,
+    shelter_x0=-1,
+    shelter_l=82.0,
+    shelter_posts=3,
+    has_east_ramp=true
+) {
+    sx0 = (shelter_x0 >= 0) ? shelter_x0 : (plat_l - shelter_l) / 2;
+    lx_sign = (lollipop_x >= 0) ? lollipop_x : (plat_l - 10.0);
+
     difference() {
         union() {
             // 1. Stepped Masonry Platform Base Skirt + Main Concrete Deck Slab
@@ -218,17 +231,22 @@ module mbta_platform_base(plat_l=125.0, plat_w=32.0, has_lollipop_socket=false, 
             translate([0, plat_w - 2.4, plat_h - 0.2])
                 cube([plat_l, 2.4, 0.95]);
 
-            // 4. Accessible Pedestrian End Ramps (gentle 12mm wheelchair ramps on both ends!)
-            for (sx = [0, 1]) {
-                translate([sx == 0 ? -12.0 : plat_l, 0, 0])
+            // 4. Accessible Pedestrian End Ramps (west ramp always; optional east ramp omitted under Fenway bridge!)
+            translate([-12.0, 0, 0])
+                hull() {
+                    translate([11.5, 0, 0]) cube([0.6, plat_w, plat_h]);
+                    translate([ 0.0, 0, 0]) cube([0.6, plat_w, 1.2]);
+                }
+            if (has_east_ramp) {
+                translate([plat_l, 0, 0])
                     hull() {
-                        translate([sx == 0 ? 11.5 : 0, 0, 0]) cube([0.6, plat_w, plat_h]);
-                        translate([sx == 0 ? 0 : 11.5, 0, 0]) cube([0.6, plat_w, 1.2]);
+                        translate([ 0.0, 0, 0]) cube([0.6, plat_w, plat_h]);
+                        translate([11.5, 0, 0]) cube([0.6, plat_w, 1.2]);
                     }
             }
 
-            // 5. Authentic MBTA CharlieCard Tap Fare Validator Pedestal near left ramp!
-            translate([11.0, plat_w * 0.42, plat_h - 0.4]) {
+            // 5. Authentic MBTA CharlieCard Tap Fare Validator Pedestal near west entrance!
+            translate([9.0, plat_w * 0.42, plat_h - 0.4]) {
                 cube([3.2, 3.2, 11.9]);
                 hull() {
                     translate([-0.4, -0.4, 10.9]) cube([4.0, 4.0, 1.2]);
@@ -236,42 +254,38 @@ module mbta_platform_base(plat_l=125.0, plat_w=32.0, has_lollipop_socket=false, 
                 }
             }
 
-            // 6. On Reservoir Platform (open beside Bus Loop!): Standing MBTA System Map Kiosk + Bench!
+            // 6. On Reservoir Platform (below-grade beside elevated Busway stairs & ramp!):
+            //    Compact waiting bench placed cleanly in front of stairs without blocking granite masonry!
             if (!has_shelter_sockets) {
-                // Standing MBTA D-Branch Map & Transfer Kiosk (Reservoir -> Bus Loop)
-                translate([plat_l * 0.34, plat_w * 0.62, plat_h - 0.4]) {
-                    cube([16.0, 2.6, 20.4]);
-                    translate([-0.8, -0.4, 19.6]) cube([17.6, 3.4, 1.4]);
-                }
-                // Slatted transit bench waiting beside the map kiosk
-                translate([plat_l * 0.58, plat_w * 0.52, plat_h - 0.4]) {
-                    for (lx = [3.0, 23.0]) translate([lx, 0.6, 0]) cube([2.2, 3.8, 4.4]);
-                    translate([0, 0.2, 3.8]) cube([28.0, 4.6, 1.3]);
+                translate([plat_l * 0.40, plat_w * 0.44, plat_h - 0.4]) {
+                    for (lx = [3.0, 25.0]) translate([lx, 0.6, 0]) cube([2.2, 3.6, 4.2]);
+                    translate([0, 0.2, 3.6]) cube([30.0, 4.4, 1.3]);
                 }
             }
         }
 
-        // Shelter post sockets (ONLY on Longwood & Fenway platforms that receive curved shelters!)
+        // Shelter post sockets (EXACT alignment to mbta_curved_shelter post locations!)
         if (has_shelter_sockets) {
-            for (px = [plat_l * 0.22, plat_l * 0.50, plat_l * 0.78]) {
+            for (i = [0 : shelter_posts - 1]) {
+                px = sx0 + ((shelter_posts == 1) ? shelter_l/2 : (6.0 + i * (shelter_l - 12.0) / (shelter_posts - 1)));
                 translate([px, plat_w * 0.66, plat_h - 4.0])
                     cylinder(d=3.8 + tol_snap, h=5.0, $fn=20);
             }
-            // Vertical LED wire pass-through hole directly behind the center shelter column!
-            translate([plat_l * 0.50, plat_w * 0.66 + 2.4, -0.2])
+            // Vertical LED wire pass-through hole directly behind center of shelter!
+            translate([sx0 + shelter_l * 0.50, plat_w * 0.66 + 2.4, -0.2])
                 cylinder(d=4.4, h=plat_h + 1.0, $fn=16);
         }
 
-        // Optional MBTA "T" Lollipop Sign socket near right end
+        // Optional MBTA "T" Lollipop Sign socket
         if (has_lollipop_socket) {
-            translate([plat_l - 10.0, plat_w * 0.35, plat_h - 4.0])
+            translate([lx_sign, plat_w * 0.35, plat_h - 4.0])
                 cylinder(d=3.0 + tol_snap, h=5.0, $fn=16);
         }
 
         // BUILT-IN HIDDEN UNDER-PLATFORM LED CABLE CHANNEL (6.0 x 3.5 mm along entire bottom!)
         translate([-13.0, plat_w * 0.66 - 3.0, -0.1])
-            cube([plat_l + 26.0, 6.0, 3.6]);
-        // Cross wire feeder spur running to back (+Y) edge (connects cleanly to Reservoir Bus Loop!)
+            cube([plat_l + (has_east_ramp ? 26.0 : 14.0), 6.0, 3.6]);
+        // Cross wire feeder spur running to back (+Y) edge (connects cleanly to Busway / Fenway Pier!)
         translate([plat_l * 0.50 - 3.0, plat_w * 0.66 - 3.0, -0.1])
             cube([6.0, plat_w * 0.34 + 4.0, 3.6]);
     }
@@ -419,14 +433,17 @@ module mbta_t_lollipop_sign() {
 }
 
 // =============================================================================
-// 6. FENWAY / PARK DRIVE EMERALD NECKLACE STONE-AND-IRON OVERPASS BRIDGE (v5.1!)
+// 6. FENWAY / PARK DRIVE EMERALD NECKLACE STONE-AND-IRON OVERPASS BRIDGE (v5.2!)
+//    Widened clear span (Y = -20..+48.5mm) so the Fenway Station platform stretches
+//    continuously from WEST of the bridge right UNDERNEATH Park Drive — plus the real
+//    Fenway pedestrian staircase climbing up from the west platform to Park Drive!
 // =============================================================================
 
 // 6a. Carved Emerald Necklace Granite Bridge Abutment Pier (Print Qty 2: Front & Rear!)
 //     Stepped classical wing-wall shoulders + hidden rear-only LED wire chase (solid front granite!)
 module fenway_bridge_pier() {
     pier_x = 58.0;
-    pier_y = 26.0;
+    pier_y = 24.0;
     pier_h = 54.0;
 
     difference() {
@@ -445,19 +462,17 @@ module fenway_bridge_pier() {
             // 3. Classical Stepped Emerald Necklace Wing-Wall Buttress Shoulders w/ Granite Caps!
             for (sx = [0, 1]) {
                 x_w = sx == 0 ? -6.5 : pier_x - 0.5;
-                translate([x_w, 2.2, 0]) {
-                    cube([7.0, pier_y - 4.4, 24.0]);
-                    // Stepped granite cap coping on wing buttress
+                translate([x_w, 2.0, 0]) {
+                    cube([7.0, pier_y - 4.0, 24.0]);
                     hull() {
-                        translate([-0.5, -0.5, 23.6]) cube([8.0, pier_y - 3.4, 1.4]);
-                        translate([ 0.3,  0.3, 25.8]) cube([6.4, pier_y - 5.0, 0.4]);
+                        translate([-0.5, -0.5, 23.6]) cube([8.0, pier_y - 3.0, 1.4]);
+                        translate([ 0.3,  0.3, 25.8]) cube([6.4, pier_y - 4.6, 0.4]);
                     }
-                    // Upper recessed granite setback shoulder
                     translate([sx == 0 ? 2.6 : 0.0, 1.0, 24.0]) {
-                        cube([4.4, pier_y - 6.4, 15.0]);
+                        cube([4.4, pier_y - 6.0, 15.0]);
                         hull() {
-                            translate([-0.4, -0.4, 14.6]) cube([5.2, pier_y - 5.6, 1.2]);
-                            translate([ 0.3,  0.3, 16.4]) cube([3.8, pier_y - 7.0, 0.4]);
+                            translate([-0.4, -0.4, 14.6]) cube([5.2, pier_y - 5.2, 1.2]);
+                            translate([ 0.3,  0.3, 16.4]) cube([3.8, pier_y - 6.6, 0.4]);
                         }
                     }
                 }
@@ -473,8 +488,8 @@ module fenway_bridge_pier() {
                 hull() {
                     translate([4.0, sy == 0 ? 0 : pier_y - 1.0, pier_h - 10.5])
                         cube([pier_x - 8.0, 1.0, 2.0]);
-                    translate([4.0, sy == 0 ? -3.6 : pier_y - 0.4, pier_h - 3.2])
-                        cube([pier_x - 8.0, 4.0, 3.2]);
+                    translate([4.0, sy == 0 ? -3.4 : pier_y - 0.4, pier_h - 3.2])
+                        cube([pier_x - 8.0, 3.8, 3.2]);
                 }
             }
 
@@ -490,8 +505,8 @@ module fenway_bridge_pier() {
             stone_courses_front(pier_x, pier_h - 11.0, pier_y - 0.05, block_w=11.2, block_h=5.6, relief=0.55);
 
             // 8. Clean Flush Top Alignment Boss (mates into fenway_bridge_deck bottom pocket!)
-            translate([5.6, 4.8, pier_h])
-                cube([pier_x - 11.2, pier_y - 9.6, 2.0]);
+            translate([5.6, 4.6, pier_h])
+                cube([pier_x - 11.2, pier_y - 9.2, 2.0]);
         }
 
         // BUILT-IN HIDDEN LED WIRE CHASE on REAR (+Y) face ONLY (front -Y granite stays 100% solid!)
@@ -502,19 +517,26 @@ module fenway_bridge_pier() {
     }
 }
 
-// 6b. Park Drive Riveted Plate-Girder Overpass Deck w/ Built-In Underpass LED Pocket!
+// 6b. Park Drive Riveted Plate-Girder Overpass Deck w/ Full Track+Platform Span & Stair Entry!
 module fenway_bridge_deck() {
     deck_x   = 58.0;
-    span_y   = 96.0;
+    span_y   = 116.5; // Spans Y=-44.0..+72.5mm -> clears BOTH track & full Fenway platform under bridge!
     deck_t   = 6.0;
     rail_h_b = 11.0;
 
+    // West (-X) sidewalk pedestrian staircase gateway opening: Y_local = 92.0 .. 110.0 (world Y = 48..66!)
+    stair_y0 = 92.0;
+    stair_y1 = 110.0;
+
     difference() {
         union() {
+            // Main roadway deck slab
             cube([deck_x, span_y, deck_t]);
+            // Raised Park Drive pedestrian sidewalks on West (-X) & East (+X) sides
             for (sx = [0, deck_x - 9.5]) {
                 translate([sx, 0, deck_t]) cube([9.5, span_y, 1.5]);
             }
+            // Riveted exterior plate-girder fascia flanges & vertical stiffener ribs
             for (sx = [-1.6, deck_x - 0.1]) {
                 translate([sx, 0, 0]) cube([1.7, span_y, deck_t + 2.0]);
                 for (rz = [0.2, deck_t + 0.9]) {
@@ -526,37 +548,134 @@ module fenway_bridge_deck() {
                         cube([1.6, 1.5, deck_t + 1.2]);
                 }
             }
-            for (sx = [1.5, deck_x - 3.3]) {
-                for (sy = [0.8, 23.5, 68.5, span_y - 5.0]) {
-                    translate([sx - 0.9, sy, deck_t + 1.2]) {
-                        cube([3.6, 4.2, rail_h_b + 1.2]);
-                        hull() {
-                            translate([-0.3, -0.3, rail_h_b + 1.0]) cube([4.2, 4.8, 0.5]);
-                            translate([ 0.3,  0.3, rail_h_b + 1.8]) cube([3.0, 3.6, 0.2]);
-                        }
+
+            // EAST (+X) Full Continuous Bridge Balustrade Railing
+            for (sy = [0.8, 23.5, 58.0, 91.0, span_y - 5.0]) {
+                translate([deck_x - 4.2, sy, deck_t + 1.2]) {
+                    cube([3.6, 4.2, rail_h_b + 1.2]);
+                    hull() {
+                        translate([-0.3, -0.3, rail_h_b + 1.0]) cube([4.2, 4.8, 0.5]);
+                        translate([ 0.3,  0.3, rail_h_b + 1.8]) cube([3.0, 3.6, 0.2]);
                     }
                 }
-                translate([sx, 2.0, deck_t + 2.4])           cube([1.8, span_y - 4.0, 1.5]);
-                translate([sx, 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, span_y - 4.0, 1.8]);
-                for (by = [7.5 : 5.2 : span_y - 7.5]) {
-                    translate([sx + 0.15, by, deck_t + 3.0])
-                        cube([1.5, 1.4, rail_h_b - 2.6]);
+            }
+            translate([deck_x - 3.3, 2.0, deck_t + 2.4])           cube([1.8, span_y - 4.0, 1.5]);
+            translate([deck_x - 3.3, 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, span_y - 4.0, 1.8]);
+            for (by = [7.5 : 5.2 : span_y - 7.5]) {
+                translate([deck_x - 3.15, by, deck_t + 3.0])
+                    cube([1.5, 1.4, rail_h_b - 2.6]);
+            }
+
+            // WEST (-X) Bridge Balustrade Railing w/ OPEN PEDESTRIAN STAIR GATEWAY (Y = 92..110)!
+            for (sy = [0.8, 23.5, 58.0, stair_y0 - 4.2, stair_y1 + 0.4, span_y - 5.0]) {
+                translate([0.6, sy, deck_t + 1.2]) {
+                    cube([3.6, 4.2, rail_h_b + 1.2]);
+                    hull() {
+                        translate([-0.3, -0.3, rail_h_b + 1.0]) cube([4.2, 4.8, 0.5]);
+                        translate([ 0.3,  0.3, rail_h_b + 1.8]) cube([3.0, 3.6, 0.2]);
+                    }
                 }
             }
+            // Main south-to-stair-gate west rail (Y = 2.0 .. stair_y0 - 1.0)
+            translate([1.5, 2.0, deck_t + 2.4])           cube([1.8, stair_y0 - 3.0, 1.5]);
+            translate([1.5, 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, stair_y0 - 3.0, 1.8]);
+            for (by = [7.5 : 5.2 : stair_y0 - 5.5]) {
+                translate([1.65, by, deck_t + 3.0])
+                    cube([1.5, 1.4, rail_h_b - 2.6]);
+            }
+            // Short north end west rail beyond stair gate (Y = stair_y1 + 2.0 .. span_y - 2.0)
+            translate([1.5, stair_y1 + 2.0, deck_t + 2.4])           cube([1.8, span_y - stair_y1 - 4.0, 1.5]);
+            translate([1.5, stair_y1 + 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, span_y - stair_y1 - 4.0, 1.8]);
         }
-        for (sy = [4.5, span_y - 21.5]) {
+
+        // Underside Pier Registration Pockets (mate cleanly onto front & rear fenway_bridge_pier bosses!)
+        for (sy = [4.2, span_y - 19.8]) {
             translate([5.2, sy, -0.1])
-                cube([deck_x - 10.4, 17.0, 2.4]);
+                cube([deck_x - 10.4, 15.6, 2.4]);
         }
-        // BUILT-IN OVERHEAD UNDERPASS LED STRIP POCKET directly over the HO tracks (Y=26..70mm)!
-        translate([deck_x/2 - 5.2, 26.5, -0.1])
-            cube([10.4, 43.0, 2.6]);
-        translate([deck_x/2 - 2.6, 68.0, -0.1])
-            cube([5.2, 29.0, 2.6]);
+
+        // BUILT-IN OVERHEAD UNDERPASS LED STRIP POCKET directly over Track + Under-Bridge Fenway Platform!
+        translate([deck_x/2 - 5.2, 24.0, -0.1])
+            cube([10.4, 68.0, 2.6]);
+        // Wire feeder channel exiting rear (+Y) into Rear Pier vertical wire chase!
+        translate([deck_x/2 - 2.6, 90.0, -0.1])
+            cube([5.2, 27.0, 2.6]);
     }
 }
 
-// 6c. Refined Fenway Overhead Steel Catenary H-Frame Gantry (v5.1!)
+// 6c. NEW Authentic Fenway Pedestrian Staircase (Connects West Fenway Platform UP to Park Drive!)
+//     Sits at X = 774..834, Y = 48.5..65.5 -> climbs from Z=10.2 platform up to Z=60.5 Park Drive sidewalk!
+//     Features 45°-roofed east clearance pocket sliding snugly over Rear Pier west wing-wall (ZERO collision!)
+//     100% solid dressed-granite masonry base w/ carved ashlar relief -> ZERO supports, prints flat on Z=0!
+module fenway_bridge_stairs() {
+    st_l     = 60.0;  // Horizontal run from west platform entry (X=0) to bridge west face (X=60)
+    st_w     = 17.0;  // Width (Y = 0 .. 17.0, aligns flush into bridge railing stair gateway!)
+    z_bot    = 10.2;  // Exact Fenway platform deck height
+    z_top    = 60.5;  // Exact Park Drive bridge sidewalk height (54 + 6.0 + 0.5)
+    n_steps  = 13;
+    run_x0   = 9.0;   // Lower platform landing X = 0 .. 9.0
+    run_x1   = 56.0;  // Upper bridge sidewalk landing X = 56.0 .. 60.0
+    step_run = (run_x1 - run_x0) / n_steps;
+    step_rise= (z_top - z_bot) / n_steps;
+
+    difference() {
+        union() {
+            // Lower entry landing flush with Fenway platform (Z = 10.2mm)
+            cube([run_x0 + 0.5, st_w, z_bot]);
+
+            // Upper arrival landing meeting Park Drive west sidewalk (Z = 60.5mm)
+            translate([run_x1 - 0.4, 0, 0])
+                cube([st_l - run_x1 + 0.4, st_w, z_top]);
+
+            // 13 Crisp Concrete/Granite Steps w/ Solid Masonry Wall Underneath (zero supports!)
+            for (s = [0 : n_steps - 1]) {
+                sx = run_x0 + s * step_run;
+                sh = z_bot + (s + 1) * step_rise;
+                translate([sx, 0, 0])
+                    cube([step_run + 0.5, st_w, sh]);
+                // Stepped safety parapet/handrail walls w/ beveled coping caps along BOTH sides!
+                translate([sx, 0, 0])
+                    cube([step_run + 0.5, 2.0, sh + 5.2]);
+                translate([sx - 0.15, -0.25, sh + 4.5])
+                    cube([step_run + 0.8, 2.5, 0.9]);
+                translate([sx, st_w - 2.0, 0])
+                    cube([step_run + 0.5, 2.0, sh + 5.2]);
+                translate([sx - 0.15, st_w - 2.25, sh + 4.5])
+                    cube([step_run + 0.8, 2.5, 0.9]);
+            }
+
+            // Upper landing flanking parapet cheeks meeting the bridge railing posts
+            translate([run_x1 - 0.4, 0, 0])          cube([st_l - run_x1 + 0.4, 2.0, z_top + 5.5]);
+            translate([run_x1 - 0.4, st_w - 2.0, 0]) cube([st_l - run_x1 + 0.4, 2.0, z_top + 5.5]);
+
+            // Lower stair entry granite newel posts framing the entrance from Fenway platform!
+            translate([run_x0 - 1.6, 0, 0])          cube([2.6, 2.2, z_bot + 6.4]);
+            translate([run_x0 - 1.6, st_w - 2.2, 0]) cube([2.6, 2.2, z_bot + 6.4]);
+
+            // Carved Brookline Granite Ashlar Masonry Relief clipped cleanly onto visible front (-Y) stair wall!
+            intersection() {
+                stone_courses_front(st_l - 2.0, z_top - 2.0, -0.5, block_w=10.5, block_h=5.2, relief=0.55);
+                hull() {
+                    translate([run_x0, -1.0, 2.5]) cube([1.0, 2.0, z_bot + 1.5]);
+                    translate([st_l - 1.0, -1.0, 2.5]) cube([1.0, 2.0, z_top + 1.5]);
+                }
+            }
+        }
+
+        // 1. Self-Supporting 45°-Roofed East Clearance Pocket -> slides snugly over Rear Pier west wing-wall!
+        //    (Zero overhangs > 45°, zero supports, zero physical collision with fenway_bridge_pier_x2!)
+        hull() {
+            translate([st_l - 7.4, -0.8, -0.2]) cube([8.0, st_w + 1.6, 41.5]);
+            translate([st_l - 0.2, -0.8, 48.8]) cube([0.8, st_w + 1.6, 0.4]);
+        }
+
+        // 2. Hidden bottom cable pass-through channel in case LED wire runs behind platform
+        translate([-0.5, st_w/2 - 3.0, -0.1])
+            cube([st_l + 1.0, 6.0, 3.6]);
+    }
+}
+
+// 6d. Refined Fenway Overhead Steel Catenary H-Frame Gantry (v5.1!)
 module fenway_bridge_catenary_gantry() {
     g_w  = 56.0;
     g_h  = 68.0;
@@ -596,15 +715,16 @@ module fenway_bridge_catenary_gantry() {
 // =============================================================================
 part = "none";
 if (part == "reservoir_tunnel_cave")        station_reservoir_tunnel_cave();
-if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false, has_shelter_sockets=false);
-if (part == "longwood_platform")            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true,  has_shelter_sockets=true);
+if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=24.0, has_lollipop_socket=false, has_shelter_sockets=false);
+if (part == "longwood_platform")            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true,  lollipop_x=95.0, has_shelter_sockets=true, shelter_x0=18.0, shelter_l=68.0, shelter_posts=2);
 if (part == "longwood_shelter")             shelter_printable(shel_l=68.0, post_count=2);
 if (part == "longwood_shelter_diffuser")    shelter_led_diffuser_white(shel_l=68.0);
 if (part == "longwood_stone_wall")          station_longwood_stone_wall();
 if (part == "mbta_t_lollipop_sign")         mbta_t_lollipop_sign();
-if (part == "fenway_platform")              mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=true,  has_shelter_sockets=true);
-if (part == "fenway_shelter")               shelter_printable(shel_l=82.0, post_count=3);
-if (part == "fenway_shelter_diffuser")      shelter_led_diffuser_white(shel_l=82.0);
+if (part == "fenway_platform")              mbta_platform_base(plat_l=160.0, plat_w=30.0, has_lollipop_socket=true,  lollipop_x=118.0, has_shelter_sockets=true, shelter_x0=12.0, shelter_l=72.0, shelter_posts=3, has_east_ramp=false);
+if (part == "fenway_shelter")               shelter_printable(shel_l=72.0, post_count=3);
+if (part == "fenway_shelter_diffuser")      shelter_led_diffuser_white(shel_l=72.0);
 if (part == "fenway_bridge_pier")           fenway_bridge_pier();
 if (part == "fenway_bridge_deck")           fenway_bridge_deck();
+if (part == "fenway_bridge_stairs")         fenway_bridge_stairs();
 if (part == "fenway_catenary_gantry")       fenway_bridge_catenary_gantry();

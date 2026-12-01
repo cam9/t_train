@@ -63,7 +63,7 @@ export_stl "chassis_and_bogies.scad" "articulation_bellows" "$STL/body_dark_char
 echo "=== 7. Holiday Bow (Red PLA or Red Sharpie) ==="
 export_stl "train_body.scad" "christmas_wreath_bow_red"     "$STL/holiday_accessories/christmas_wreath_bow_red.stl"
 
-echo "=== 8. Boston D-Branch Landmarks v5.1: Reservoir Tunnel, Longwood Wall, Fenway Bridge & LED Diffusers! ==="
+echo "=== 8. Boston D-Branch Landmarks v5.2: Reservoir Above-Grade Busway, Longwood, & Fenway West Waiting Area! ==="
 export_stl "stations_and_bridge.scad" "reservoir_tunnel_cave"     "$STL/stations_and_bridge/station_reservoir_tunnel_cave.stl"
 export_stl "stations_and_bridge.scad" "reservoir_platform"        "$STL/stations_and_bridge/station_reservoir_platform.stl"
 export_stl "stations_and_bridge.scad" "longwood_platform"         "$STL/stations_and_bridge/station_longwood_platform.stl"
@@ -76,17 +76,19 @@ export_stl "stations_and_bridge.scad" "fenway_shelter"            "$STL/stations
 export_stl "stations_and_bridge.scad" "fenway_shelter_diffuser"   "$STL/stations_and_bridge/shelter_led_diffuser_fenway_white.stl"
 export_stl "stations_and_bridge.scad" "fenway_bridge_pier"        "$STL/stations_and_bridge/fenway_bridge_pier_x2.stl"
 export_stl "stations_and_bridge.scad" "fenway_bridge_deck"        "$STL/stations_and_bridge/fenway_bridge_deck.stl"
+export_stl "stations_and_bridge.scad" "fenway_bridge_stairs"      "$STL/stations_and_bridge/fenway_bridge_stairs.stl"
 export_stl "stations_and_bridge.scad" "fenway_catenary_gantry"    "$STL/stations_and_bridge/fenway_bridge_catenary_gantry.stl"
 
-echo "=== 8b. Bonus Credit: 1:87 HO Boston College (BC) Shuttle Bus & Reservoir Bus Loop! ==="
-export_stl "bc_bus.scad" "reservoir_bus_loop"   "$STL/stations_and_bridge/station_reservoir_bus_loop.stl"
-export_stl "bc_bus.scad" "bc_bus_stop_sign"     "$STL/stations_and_bridge/bc_bus_stop_sign.stl"
-export_stl "bc_bus.scad" "bc_bus_chassis"       "$STL/bc_shuttle_bus/bc_bus_chassis_black.stl"
-export_stl "bc_bus.scad" "bc_bus_lower_white"   "$STL/bc_shuttle_bus/bc_bus_lower_white.stl"
-export_stl "bc_bus.scad" "bc_bus_stripe_maroon" "$STL/bc_shuttle_bus/bc_bus_stripe_maroon.stl"
-export_stl "bc_bus.scad" "bc_bus_upper_black"   "$STL/bc_shuttle_bus/bc_bus_upper_black.stl"
-export_stl "bc_bus.scad" "bc_bus_roof_white"    "$STL/bc_shuttle_bus/bc_bus_roof_white.stl"
-export_stl "bc_bus.scad" "bc_bus_diffuser"      "$STL/bc_shuttle_bus/bc_bus_diffuser_white.stl"
+echo "=== 8b. Bonus Credit: 1:87 HO Boston College (BC) Shuttle Bus & Above-Grade Reservoir Busway Terminal! ==="
+export_stl "bc_bus.scad" "reservoir_busway_base" "$STL/stations_and_bridge/station_reservoir_busway_base.stl"
+export_stl "bc_bus.scad" "reservoir_bus_loop"    "$STL/stations_and_bridge/station_reservoir_bus_loop.stl"
+export_stl "bc_bus.scad" "bc_bus_stop_sign"      "$STL/stations_and_bridge/bc_bus_stop_sign.stl"
+export_stl "bc_bus.scad" "bc_bus_chassis"        "$STL/bc_shuttle_bus/bc_bus_chassis_black.stl"
+export_stl "bc_bus.scad" "bc_bus_lower_white"    "$STL/bc_shuttle_bus/bc_bus_lower_white.stl"
+export_stl "bc_bus.scad" "bc_bus_stripe_maroon"  "$STL/bc_shuttle_bus/bc_bus_stripe_maroon.stl"
+export_stl "bc_bus.scad" "bc_bus_upper_black"    "$STL/bc_shuttle_bus/bc_bus_upper_black.stl"
+export_stl "bc_bus.scad" "bc_bus_roof_white"     "$STL/bc_shuttle_bus/bc_bus_roof_white.stl"
+export_stl "bc_bus.scad" "bc_bus_diffuser"       "$STL/bc_shuttle_bus/bc_bus_diffuser_white.stl"
 
 echo "=== 9. MBTA Red Line #1900 Subway Car (1:87 HO — Click-Together Multi-Color!) ==="
 export_stl "red_line_train.scad" "red_line_lower_silver"   "$STL/red_line_train/red_line_lower_silver_x2.stl"
@@ -134,16 +136,16 @@ xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \
     --camera=14,0,22,68,0,38,360 -D 'view_mode="decorated"' \
     -o "$RENDERS/08_train_decorated_cad.png" "$CAD/assembly_preview.scad"
 
-xvfb-run -a openscad -q --imgsize=1920,860 --colorscheme=Tomorrow \
-    --camera=470,22,36,64,0,18,1250 -D 'view_mode="diorama"' \
+xvfb-run -a openscad -q --imgsize=2400,1050 --colorscheme=Tomorrow \
+    --camera=470,22,36,64,0,16,1240 -D 'view_mode="diorama"' \
     -o "$RENDERS/11_d_branch_full_diorama_cad.png" "$CAD/assembly_preview.scad"
 
-xvfb-run -a openscad -q --imgsize=1600,1000 --colorscheme=Tomorrow \
-    --camera=130,32,34,62,0,34,420 -D 'view_mode="diorama"' \
+xvfb-run -a openscad -q --imgsize=1800,1150 --colorscheme=Tomorrow \
+    --camera=155,44,44,64,0,24,475 -D 'view_mode="diorama"' \
     -o "$RENDERS/18_reservoir_portal_and_bc_bus_closeup.png" "$CAD/assembly_preview.scad"
 
-xvfb-run -a openscad -q --imgsize=1600,1000 --colorscheme=Tomorrow \
-    --camera=760,12,34,64,0,28,390 -D 'view_mode="diorama"' \
+xvfb-run -a openscad -q --imgsize=1800,1150 --colorscheme=Tomorrow \
+    --camera=800,24,36,66,0,336,385 -D 'view_mode="diorama"' \
     -o "$RENDERS/19_fenway_bridge_and_longwood_closeup.png" "$CAD/assembly_preview.scad"
 
 xvfb-run -a openscad -q --imgsize=1600,900 --colorscheme=Tomorrow \

@@ -297,11 +297,15 @@ module bc_bus_full(explode=0, lit=true) {
 }
 
 // =============================================================================
-// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v5.0):
-// RESERVOIR TUNNEL + BUS LOOP w/ BC SHUTTLE <-> LONGWOOD <-> FENWAY BRIDGE + GLOWING LEDS!
+// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v5.2 — 100% GEOGRAPHY & ELEVATION ACCURATE!):
+//   WEST:   Reservoir Below-Grade Station + ABOVE-GRADE Reservoir Busway Terminal & BC Shuttle Bus!
+//   CENTER: Longwood Station (Glowing Shelter + Brookline Olmsted Granite Retaining Wall)
+//   EAST:   Fenway Waiting Area WEST of Park Drive Bridge (Platform stretches UNDER Bridge + Stairs!)
 // =============================================================================
 module d_branch_full_diorama() {
-    d_plat_h = rail_top_z + 2.8;
+    d_plat_h    = rail_top_z + 2.8; // 10.2 mm
+    busway_z    = 48.0;             // Above-grade Reservoir Busway deck height (clears #3656 roof!)
+
     // 7x 135mm HO Straight Plastic Tracks (X = 0 .. 945mm = 37.2") + Bumpers = 38.2"!
     color(col_track) {
         track_bumper_male();
@@ -311,7 +315,7 @@ module d_branch_full_diorama() {
         translate([7 * straight_len, 0, 0]) track_bumper_female();
     }
 
-    // 1. LEFT: RESERVOIR RICHARDSONIAN GRANITE TUNNEL PORTAL + ILLUMINATED HEADHOUSE (X = -14..98)
+    // 1. WEST: RESERVOIR RICHARDSONIAN GRANITE TUNNEL PORTAL + ILLUMINATED HEADHOUSE (X = -14..98)
     color(col_stone)
         translate([-14.0, 0, 0]) station_reservoir_tunnel_cave();
     // Glowing Warm-White Tunnel Ceiling & Headhouse Lantern LED Preview!
@@ -320,54 +324,74 @@ module d_branch_full_diorama() {
         translate([9.0, -11.5, 65.5]) cube([46.0, 23.0, 8.0]); // Illuminated Headhouse interior glow
         for (sy = [-1, 1]) translate([102.4, sy * 27.5, 37.8]) sphere(d=3.1, $fn=14); // Glowing portal sconces
     }
+    // Below-Grade Reservoir Green Line Platform (X = 102..227, Y = 18..42, Z = 0..10.2mm)
     color(col_concrete)
-        translate([102.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=false, has_shelter_sockets=false);
+        translate([102.0, 18.0, 0])
+            mbta_platform_base(plat_l=125.0, plat_w=24.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
-    // 1B. BONUS CREDIT: RESERVOIR BUS LOOP + 1:87 HO BOSTON COLLEGE ("BC SHUTTLE") BUS!
+    // 1B. ABOVE-GRADE RESERVOIR BUSWAY TERMINAL + STAIRS & RAMP + 1:87 HO BC SHUTTLE BUS!
+    //     Granite retaining wall & descending stairs/ramp (X = 98..264, Y = 42.5..106.5, Z = 0..48.0)
+    color(col_stone)
+        translate([98.0, 42.5, 0]) station_reservoir_busway_base();
+    //     Elevated Asphalt Busway Deck + Overlook Railing snapped cleanly atop wall (Z = 48.0mm!)
     color(col_asphalt)
-        translate([100.0, 49.0, 0]) station_reservoir_bus_loop();
+        translate([98.0, 51.5, busway_z]) station_reservoir_bus_loop();
+    //     BC Shuttle / MBTA 51 & 86 Bus Stop Sign perched on elevated boarding island!
     color(col_bc_maroon)
-        translate([248.5, 54.8, 5.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
-    translate([183.0, 80.0, 2.8])
+        translate([246.5, 57.3, busway_z + 5.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
+    //     1:87 HO Glowing Boston College Shuttle Bus parked ABOVE GRADE overlooking sunken tracks!
+    translate([181.0, 82.5, busway_z + 2.8])
         bc_bus_full(explode=0, lit=true);
 
-    // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 460..565)
+    // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 415..520)
     color(col_concrete)
-        translate([460.0, 18.0, 0]) mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true);
+        translate([415.0, 18.0, 0])
+            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true, lollipop_x=95.0,
+                               has_shelter_sockets=true, shelter_x0=18.0, shelter_l=68.0, shelter_posts=2);
     color(col_silver)
-        translate([478.0, 36.5, d_plat_h]) mbta_curved_shelter(shel_l=68.0, post_count=2);
+        translate([433.0, 36.5, d_plat_h]) mbta_curved_shelter(shel_l=68.0, post_count=2);
     color(col_led_warm)
-        translate([482.0, 30.0, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=68.0);
+        translate([437.0, 30.0, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=68.0);
     color(col_white)
-        translate([555.0, 28.0, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
+        translate([510.0, 27.8, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
     color(col_stone)
-        translate([452.0, 48.0, 0]) station_longwood_stone_wall();
+        translate([407.0, 48.0, 0]) station_longwood_stone_wall();
 
-    // 3. RIGHT: FENWAY / PARK DRIVE EMERALD NECKLACE STONE-AND-IRON OVERPASS + UNDERPASS LEDS!
+    // 3. EAST: FENWAY WAITING AREA WEST OF PARK DRIVE BRIDGE + PLATFORM EXTENDING UNDER BRIDGE!
+    //    Fenway Platform (X = 696..856, Y = 18..48): waiting area WEST of bridge, continues 22mm UNDER bridge!
+    color(col_concrete)
+        translate([696.0, 18.0, 0])
+            mbta_platform_base(plat_l=160.0, plat_w=30.0, has_lollipop_socket=true, lollipop_x=118.0,
+                               has_shelter_sockets=true, shelter_x0=12.0, shelter_l=72.0, shelter_posts=3,
+                               has_east_ramp=false);
+    //    Fenway Glowing Curved Waiting Shelter WEST of Park Drive Bridge (X = 708..780)!
+    color(col_silver)
+        translate([708.0, 37.8, d_plat_h]) mbta_curved_shelter(shel_l=72.0, post_count=3);
+    color(col_led_warm)
+        translate([712.0, 31.3, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=72.0);
+    //    Fenway MBTA "T" Lollipop Sign standing right beside West Bridge Entrance & Stairs!
+    color(col_white)
+        translate([814.0, 28.5, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
+    //    Authentic Fenway Pedestrian Staircase climbing from West Platform UP to Park Drive (X = 774..834)!
+    color(col_stone)
+        translate([774.0, 48.5, 0]) fenway_bridge_stairs();
+
+    // 4. FAR EAST BOOKEND: FENWAY / PARK DRIVE OVERPASS BRIDGE (X = 834..892, Y = -44..+72.5)!
     color(col_stone) {
-        translate([710.0, -48.0, 0]) fenway_bridge_pier();
-        translate([710.0,  22.0, 0]) fenway_bridge_pier();
+        translate([834.0, -44.0, 0]) fenway_bridge_pier();
+        translate([834.0,  48.5, 0]) fenway_bridge_pier();
     }
     color(col_girder)
-        translate([710.0, -48.0, 54.0]) fenway_bridge_deck();
-    // Glowing Overhead Underpass LED Strip under Park Drive Bridge!
+        translate([834.0, -44.0, 54.0]) fenway_bridge_deck();
+    //    Glowing Overhead Underpass LED Strip illuminating Track + Under-Bridge Fenway Platform!
     color(col_led_warm)
-        translate([734.5, -20.5, 53.8]) cube([9.0, 41.0, 1.0]);
+        translate([858.5, -19.5, 53.8]) cube([9.0, 66.0, 1.0]);
+    //    Overhead Catenary H-Gantry framing East Exit toward Kenmore Tunnel (X = 906)!
     color(col_charcoal)
-        translate([700.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
+        translate([906.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
 
-    // 4. FAR RIGHT: FENWAY STATION PLATFORM + GLOWING CURVED SHELTER + "T" SIGN (X = 782..907)
-    color(col_concrete)
-        translate([782.0, 18.0, 0]) mbta_platform_base(plat_l=125.0, plat_w=30.0, has_lollipop_socket=true);
-    color(col_silver)
-        translate([802.0, 37.5, d_plat_h]) mbta_curved_shelter(shel_l=82.0, post_count=3);
-    color(col_led_warm)
-        translate([806.0, 31.0, d_plat_h + 31.6]) shelter_led_diffuser_white(shel_l=82.0);
-    color(col_white)
-        translate([897.0, 28.5, d_plat_h]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
-
-    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY CRUISING FROM RESERVOIR TOWARD LONGWOOD!
-    translate([330.0, 0, rail_top_z])
+    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY AT BELOW-GRADE RESERVOIR DIRECTLY UNDER BC BUS!
+    translate([270.0, 0, rail_top_z])
         full_train(explode=0, cutaway=false, decorated=true, show_track=false);
 }
 
