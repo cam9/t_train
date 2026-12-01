@@ -274,11 +274,11 @@ module bc_bus_full(explode=0, lit=true) {
         color(col_led_warm) translate([0, 0, 14.3]) bc_bus_diffuser_white();
         for (sy = [-1, 1]) {
             color(col_headlight)
-                translate([69.0, sy * 9.0, 7.8])
-                    rotate([0, 90, 0]) scale([0.72, 1.30, 1.0]) cylinder(d=3.0, h=0.8, $fn=16);
+                translate([69.2, sy * 9.8, 7.8])
+                    rotate([0, 90, 0]) scale([0.75, 1.25, 1.0]) cylinder(d=3.0, h=0.8, $fn=16);
         }
         color([0.98, 0.78, 0.18])
-            translate([66.9, 0, 28.2])
+            translate([69.3, 0, 28.2])
                 rotate([90, 0, 90])
                     linear_extrude(0.22)
                         text("BC SHUTTLE", size=1.45, font="DejaVu Sans:style=Bold", halign="center", valign="center");
@@ -297,14 +297,15 @@ module bc_bus_full(explode=0, lit=true) {
 }
 
 // =============================================================================
-// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v6.1 — PHOTO-MATCHED RESERVOIR TUNNEL + ROOFTOP BUS ZONE!):
-//   WEST:   Reservoir Concrete/Brick Tunnel w/ BUS ZONE DIRECTLY ON TOP OF TUNNEL + Barrel-Vaulted Headhouse & Covered Stairs + Gillig BC Shuttle Bus!
+// FULL 38.2" BOSTON GREEN LINE D-BRANCH DIORAMA (v6.3 — ABOVE-GRADE HEADHOUSE & SEPARATED CURVED BUS LOOP!):
+//   WEST:   Reservoir Tunnel w/ CURVED BUS LOOP ON ROOF (clean concrete plaza buffer separating road & above-grade barrel-vaulted headhouse!) + Flat-Face BC Shuttle Bus!
 //   CENTER: Longwood Station (Glowing Shelter + Brookline Olmsted Granite Retaining Wall)
 //   EAST:   Fenway Waiting Area WEST of Park Drive Bridge (Platform stretches UNDER Bridge + Stairs!)
 // =============================================================================
 module d_branch_full_diorama() {
     d_plat_h    = rail_top_z + 2.8; // 10.2 mm
     tun_deck_z  = 52.0;             // Exact top of Reservoir Tunnel where Rooftop Bus Zone snaps on!
+    plaza_top_z = tun_deck_z + 6.2; // 58.2 mm — exact ABOVE-GRADE concrete plaza surface!
 
     // 7x 135mm HO Straight Plastic Tracks (X = 0 .. 945mm = 37.2") + Bumpers = 38.2"!
     color(col_track) {
@@ -322,48 +323,48 @@ module d_branch_full_diorama() {
     // 1B. CURVED ROOFTOP RESERVOIR BUS ZONE DECK SNAPPED DIRECTLY ON TOP OF THE TUNNEL ROOF (Z = 52.0mm!)
     color(col_asphalt)
         translate([-14.0, 0, tun_deck_z]) station_reservoir_bus_loop();
-    // Visual color accents on curved rooftop busway (slender curved concrete sidewalk + curved north island + angled zebra crosswalk!)
+    // Visual color accents on curved rooftop busway (curved sidewalk + East buffer plaza + NW island + crosswalk!)
     color(col_concrete) {
         translate([-14.0, 0, tun_deck_z + 5.75])
             linear_extrude(height=0.6) reservoir_curved_plaza_2d(172.0, -30.0);
         translate([-14.0, 0, tun_deck_z + 5.75])
             linear_extrude(height=0.6) reservoir_north_island_2d(172.0, 80.0);
     }
-    // Lush green tree/grass accent inside north teardrop island (exact match to aerial photo!)
+    // Lush green tree/grass accent inside NW teardrop island (exact match to aerial photo!)
     color([0.22, 0.50, 0.22])
-        translate([58.0, 66.0, tun_deck_z + 6.3])
+        translate([38.0, 68.0, tun_deck_z + 6.3])
             scale([1.4, 0.85, 0.5]) cylinder(r=12.0, h=2.0, $fn=24);
     color(col_white)
-        translate([130.0, 38.0, tun_deck_z + 4.35])
-            rotate([0, 0, -10])
-                for (cy = [-14.0 : 5.2 : 16.0]) {
-                    translate([-6.0, cy, 0]) cube([12.0, 2.8, 0.45]);
+        translate([108.0, 68.0, tun_deck_z + 4.35])
+            rotate([0, 0, -24])
+                for (cx = [-12.0 : 5.2 : 14.0]) {
+                    translate([cx, -6.0, 0]) cube([2.8, 12.0, 0.45]);
                 }
     // Glowing Warm-White Tunnel Ceiling LED Strip illuminating #3656 inside the tunnel!
     color(col_led_warm)
         translate([-2.0, -4.5, tun_deck_z + 0.1]) cube([152.0, 9.0, 1.0]);
 
-    // 1C. ICONIC RESERVOIR (T) BARREL-VAULTED HEADHOUSE & CONTINUOUS COVERED STAIRWAY (X = 158 .. 268, Y = 32 .. 76)!
+    // 1C. PROUD ABOVE-GRADE RESERVOIR (T) BARREL-VAULTED HEADHOUSE & COVERED STAIRWAY (X = 158 .. 268, Y = 32 .. 76)!
     color([0.28, 0.31, 0.35]) // Dark slate-metal barrel-vaulted headhouse & enclosed stairway!
         translate([158.0, 32.0, 0]) station_reservoir_busway_base();
-    // Crisp white/black "T Reservoir" sign plaque on headhouse!
+    // High, prominently visible white/black "T Reservoir" sign plaque ABOVE the plaza guardrail!
     color(col_white)
-        translate([163.0, 30.2, tun_deck_z + 8.5]) cube([26.0, 0.4, 2.6]);
+        translate([163.0, 30.1, plaza_top_z + 12.8]) cube([26.0, 0.4, 2.8]);
     color([0.10, 0.12, 0.14])
-        translate([176.0, 30.0, tun_deck_z + 9.8])
+        translate([176.0, 29.9, plaza_top_z + 14.2])
             rotate([90, 0, 0])
                 linear_extrude(0.2)
-                    text("T  Reservoir", size=1.8, font="DejaVu Sans:style=Bold", halign="center", valign="center");
-    // Glowing warm-white glass window bays climbing continuously up the covered stairway into the headhouse!
+                    text("T  Reservoir", size=1.9, font="DejaVu Sans:style=Bold", halign="center", valign="center");
+    // Glowing warm-white glass window bays climbing continuously up the covered stairway into ABOVE-GRADE headhouse!
     color(col_led_warm) {
         for (i = [0 : 4]) {
             wx = 158.0 + 37.5 + i * 11.8;
             t  = (37.5 + i * 11.8 - 36.0) / 60.0;
-            wz = (tun_deck_z + 5.5) * (1 - t) + (d_plat_h + 11.5) * t;
-            translate([wx + 0.3, 31.8, wz - 6.2]) cube([8.2, 0.6, 9.0]);
+            wz = (plaza_top_z + 10.5) * (1 - t) + (d_plat_h + 12.0) * t;
+            translate([wx + 0.3, 31.8, wz - 6.5]) cube([8.2, 0.6, 9.6]);
         }
         for (hx = [5.0, 15.0, 25.0]) {
-            translate([158.0 + hx + 0.3, 31.8, tun_deck_z + 1.8]) cube([6.4, 0.6, 5.0]);
+            translate([158.0 + hx + 0.3, 31.8, plaza_top_z + 2.5]) cube([6.4, 0.6, 7.6]);
         }
     }
 
@@ -372,11 +373,12 @@ module d_branch_full_diorama() {
         translate([170.0, 18.0, 0])
             mbta_platform_base(plat_l=125.0, plat_w=14.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
-    // 1E. BC SHUTTLE BUS STOP SIGN + 1:87 HO GILLIG BC SHUTTLE BUS CURVING ALONG ROOFTOP BUS LOOP!
+    // 1E. BC SHUTTLE BUS STOP SIGN + 1:87 HO FLAT-FACE BC SHUTTLE BUS CURVING ALONG ROOFTOP BUS LOOP!
+    //     Cleanly separated from T Reservoir Headhouse by the raised concrete buffer plaza!
     color(col_bc_maroon)
-        translate([130.0, 6.0, tun_deck_z + 6.0]) rotate([90, 0, 0]) bc_bus_stop_sign();
-    translate([62.0, 30.0, tun_deck_z + 4.4])
-        rotate([0, 0, 8])
+        translate([130.0, 14.0, plaza_top_z - 0.2]) rotate([90, 0, 0]) bc_bus_stop_sign();
+    translate([58.0, 29.0, tun_deck_z + 4.4])
+        rotate([0, 0, 12])
             bc_bus_full(explode=0, lit=true);
 
     // 2. CENTER: LONGWOOD STOP (GLOWING CURVED SHELTER + OLMSTED STONE WALL + "T" SIGN) (X = 415..520)
