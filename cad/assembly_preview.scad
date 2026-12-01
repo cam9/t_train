@@ -320,19 +320,55 @@ module d_branch_full_diorama() {
     }
 
     // 1. WEST: PHOTO-EXACT RESERVOIR CONCRETE/BRICK TUNNEL DIRECTLY BENEATH BUS ZONE (X = -14 .. 158)
-    color([0.52, 0.30, 0.25]) // Authentic reddish-brown Brookline brick retaining wall!
+    color([0.52, 0.30, 0.25]) { // Authentic reddish-brown Brookline brick retaining wall!
         translate([-14.0, 0, 0]) station_reservoir_tunnel_cave();
+        // 1A-2. Seamless Brick Retaining Wall Extension Pier (X = 158 .. 198) supporting over-track concrete plaza!
+        translate([158.0, 0, 0]) station_reservoir_brick_wing_pier();
+    }
 
     // 1B. CURVED ROOFTOP RESERVOIR BUS ZONE DECK SNAPPED DIRECTLY ON TOP OF THE TUNNEL ROOF (Z = 52.0mm!)
     color(col_asphalt)
         translate([-14.0, 0, tun_deck_z]) station_reservoir_bus_loop();
-    // Visual color accents on curved rooftop busway (curved sidewalk + East buffer plaza + NW island + crosswalk!)
+    // Visual color accents on curved rooftop busway (curved sidewalk ribbon around loop + NW island + crosswalk!)
     color(col_concrete) {
         translate([-14.0, 0, tun_deck_z + 5.75])
-            linear_extrude(height=0.6) reservoir_curved_plaza_2d(172.0, -30.0);
+            linear_extrude(height=0.55)
+                difference() {
+                    reservoir_curved_plaza_2d(172.0, -30.0);
+                    polygon(points=[[154.0, -26.0], [172.5, -26.0], [172.5, -7.0], [163.0, -7.0]]);
+                }
         translate([-14.0, 0, tun_deck_z + 5.75])
-            linear_extrude(height=0.6) reservoir_north_island_2d(172.0, 80.0);
+            linear_extrude(height=0.55) reservoir_north_island_2d(172.0, 80.0);
     }
+    // 1B-2. EXTENDED FLUSH CONCRETE PLAZA OVERPASS RIGHT OVER THE TRAIN IN FRONT OF SHELTER (X = 158 .. 198)!
+    //       ZERO ledge off the shelter + waiting bench right by the shelter + corner dirt/mulch planter bed!
+    color(col_concrete)
+        translate([158.0, 0, tun_deck_z]) station_reservoir_plaza_overpass();
+    // Earthy dirt/mulch fill + dark-slate rail/bench visual accents on the very SE corner & overpass!
+    color([0.46, 0.32, 0.20])
+        translate([-14.0, 0, tun_deck_z + 5.32])
+            linear_extrude(height=0.35)
+                polygon(points=[
+                    [154.2, -25.8],
+                    [205.8, -25.8],
+                    [205.8,  -7.2],
+                    [163.2,  -7.2]
+                ]);
+    // Dark green/stone visual highlights on the 3 sculpted corner landscaping shrubs/boulders!
+    color([0.26, 0.42, 0.24])
+        for (rock = [[8.0, -19.5, 4.9, 3.9, 2.9], [19.5, -14.0, 5.7, 4.3, 3.3], [28.0, -21.0, 4.3, 3.5, 2.5]]) {
+            translate([158.0 + rock[0], rock[1], tun_deck_z + 5.15])
+                scale([1.0, rock[3]/rock[2], rock[4]/rock[2]])
+                    sphere(d=rock[2], $fn=18);
+        }
+    // Crisp charcoal visual accent on the waiting bench RIGHT BY THE SHELTER & overpass guardrails!
+    color(col_charcoal) {
+        translate([158.0 + 32.4, 4.0, tun_deck_z + 8.4]) cube([4.1, 24.0, 1.3]);
+        translate([158.0 + 35.6, 4.4, tun_deck_z + 9.2]) cube([1.0, 23.2, 3.1]);
+        translate([158.0, -29.2, tun_deck_z + 11.0]) cube([40.0, 1.8, 1.4]);
+        translate([158.0 + 38.2, -29.2, tun_deck_z + 11.0]) cube([1.8, 61.0, 1.4]);
+    }
+
     // Lush green tree/grass accent inside NW teardrop island (exact match to aerial photo!)
     color([0.22, 0.50, 0.22])
         translate([34.0, 68.0, tun_deck_z + 6.3])
@@ -343,11 +379,11 @@ module d_branch_full_diorama() {
                 for (cx = [-12.0 : 5.2 : 14.0]) {
                     translate([cx, -6.0, 0]) cube([2.8, 12.0, 0.45]);
                 }
-    // Glowing Warm-White Tunnel Ceiling LED Strip illuminating #3656 inside the tunnel!
+    // Glowing Warm-White Tunnel Ceiling LED Strip illuminating #3656 inside tunnel & under overpass!
     color(col_led_warm)
-        translate([-2.0, -4.5, tun_deck_z + 0.1]) cube([152.0, 9.0, 1.0]);
+        translate([-2.0, -4.5, tun_deck_z + 0.1]) cube([190.0, 9.0, 1.0]);
 
-    // 1C. REAL 3D CONCRETE STEPPED STAIRS CLIMBING UP TO CONCRETE LANDING (X = 158 .. 268, Y = 32 .. 76)!
+    // 1C. REAL 3D CONCRETE STEPPED STAIRS CLIMBING UP TO CONCRETE LANDING (X = 158 .. 268, Y = 23 .. 76)!
     color(col_concrete)
         translate([158.0, 32.0, 0]) station_reservoir_busway_base();
 
@@ -373,13 +409,13 @@ module d_branch_full_diorama() {
                 linear_extrude(0.2)
                     text("T  Reservoir", size=1.8, font="DejaVu Sans:style=Bold", halign="center", valign="center");
 
-    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 170 .. 295, Y = 18 .. 32, FLUSH WITH CONCRETE STAIRS!)
+    // 1D. BELOW-GRADE RESERVOIR GREEN LINE PLATFORM (X = 210 .. 335, west ramp starts cleanly at X = 198!)
     color(col_concrete)
-        translate([170.0, 18.0, 0])
+        translate([210.0, 18.0, 0])
             mbta_platform_base(plat_l=125.0, plat_w=14.0, has_lollipop_socket=false, has_shelter_sockets=false);
 
     // 1E. BC SHUTTLE BUS STOP SIGN + 1:87 HO FLAT-FACE BC SHUTTLE BUS CURVING ALONG ROOFTOP BUS LOOP!
-    //     Cleanly separated from T Reservoir Shelter by ~28mm of raised concrete plaza!
+    //     Cleanly separated from T Reservoir Shelter by curved sidewalk + open concrete platform!
     color(col_bc_maroon)
         translate([124.0, 14.0, plaza_top_z - 0.2]) rotate([90, 0, 0]) bc_bus_stop_sign();
     translate([50.0, 28.0, tun_deck_z + 4.4])
@@ -440,8 +476,8 @@ module d_branch_full_diorama() {
     color(col_charcoal)
         translate([906.0, 0, 0]) rotate([90, 0, 90]) fenway_bridge_catenary_gantry();
 
-    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY EMERGING STRAIGHT OUT OF RESERVOIR TUNNEL BENEATH BC BUS!
-    translate([220.0, 0, rail_top_z])
+    // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY EMERGING STRAIGHT OUT OF EXTENDED RESERVOIR TUNNEL & OVERPASS!
+    translate([252.0, 0, rail_top_z])
         full_train(explode=0, cutaway=false, decorated=true, show_track=false);
 }
 

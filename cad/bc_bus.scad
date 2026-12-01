@@ -359,31 +359,40 @@ module bc_bus_diffuser_white() {
 }
 
 // =============================================================================
-// 7. RESERVOIR CONCRETE STEPPED STAIRS & TOP CONCRETE LANDING (v6.4!)
+// 7. RESERVOIR CONCRETE STEPPED STAIRS & TOP CONCRETE LANDING (v6.5!)
 //    - 14 real carved concrete steps climbing from below-grade Reservoir platform
 //      (Z = 10.2mm) straight UP onto the top concrete landing (Z = 58.2mm) flush with
-//      the rooftop concrete plaza!
-//    - Snap-in sockets along the stair curbs for the OPEN-SIDED overhead stair canopy
-//      (NO enclosed walls, NO windows!) + top landing sockets where the open-front
-//      barrel-vaulted "T Reservoir" shelter sits RIGHT ON TOP OF THE CONCRETE!
-//    - Prints 100% FLAT on Z=0 on Prusa MINI+ with ZERO supports! (114 x 44 x 58.2mm)
+//      the rooftop concrete plaza & over-track concrete overpass!
+//    - Built-in north support ledge (Y = -9..0, Z = 0..52) + registration boss so
+//      station_reservoir_plaza_overpass() locks dead-flush over the Green Line tracks
+//      directly in front of the T Reservoir shelter (ZERO drop-off ledge!).
+//    - Prints 100% FLAT on Z=0 on Prusa MINI+ with ZERO supports! (112 x 53 x 60mm)
 // =============================================================================
 module station_reservoir_busway_base() {
-    land_l  = 38.0;  // Top concrete plaza landing at top of stairs (X = 0 .. 38, flush w/ Z=58.2mm!)
-    land_w  = 44.0;  // Concrete landing width (Y = 0 .. 44; world Y = 32 .. 76!)
-    plaza_z = 58.2;  // Exact flush height matching rooftop concrete plaza!
+    land_l  = 40.0;  // Top concrete plaza landing at top of stairs (world X = 158 .. 198, Z=58.2mm!)
+    land_w  = 44.0;  // Concrete landing width (local Y = 0 .. 44; world Y = 32 .. 76!)
+    plaza_z = 58.2;  // Exact flush height matching rooftop concrete plaza & overpass!
+    deck_z  = 52.0;  // Exact tunnel roof / overpass deck seat height!
     plat_z  = 10.2;  // Exact below-grade Reservoir train platform surface height!
-    st_x0   = 38.0;  // Top step start X
-    st_x1   = 110.0; // Bottom step foot X landing flush onto Reservoir platform
-    st_w    = 18.0;  // Open concrete stair corridor width (Y = 0 .. 18)
+    st_x0   = 40.0;  // Top step start X (world X = 198)
+    st_x1   = 110.0; // Bottom step foot X landing flush onto Reservoir platform (world X = 268)
+    st_w    = 18.0;  // Open concrete stair corridor width (local Y = 0 .. 18)
     n_steps = 14;    // 14 crisp visible 3D concrete steps!
     step_dx = (st_x1 - st_x0) / n_steps;
     step_dz = (plaza_z - plat_z) / n_steps;
 
     difference() {
         union() {
-            // 1. Solid Concrete Top Plaza Extension / Shelter Landing (X = 0 .. 38, Y = 0 .. 44, Z = 0 .. 58.2)
+            // 1. Solid Concrete Top Plaza Extension / Shelter Landing (local X = 0..40, Y = 0..44, Z = 0..58.2)
             cube([land_l, land_w, plaza_z]);
+
+            // 1B. Built-In North Tunnel Wall & Overpass Support Ledge (local X = 0..40, Y = -9..0.5, Z = 0..52)
+            //     Aligns cleanly at world Y = 23.0 (exact north wall of 46mm Green Line tunnel bore!)
+            translate([0, -9.0, 0])
+                cube([land_l, 9.5, deck_z]);
+            // Registration boss locking station_reservoir_plaza_overpass() dead-square onto north ledge!
+            translate([8.0, -7.2, deck_z - 0.4])
+                cube([24.0, 5.4, 2.2]);
 
             // 2. Real 3D Carved Concrete Stepped Staircase (14 visible steps climbing straight up to concrete!)
             for (s = [0 : n_steps - 1]) {
@@ -401,7 +410,7 @@ module station_reservoir_busway_base() {
                 }
             }
 
-            // 4. Stepped Masonry Retaining Wing-Wall behind Staircase (X = 38 .. 110, Y = 18 .. 44)
+            // 4. Stepped Masonry Retaining Wing-Wall behind Staircase (local X = 40 .. 110, Y = 18 .. 44)
             hull() {
                 translate([st_x0 - 1.0, st_w - 0.5, 0])   cube([2.0, land_w - st_w + 0.5, plaza_z]);
                 translate([st_x1 - 6.0, st_w - 0.5, 0])   cube([8.0, land_w - st_w + 0.5, plat_z + 6.0]);
@@ -428,21 +437,21 @@ module station_reservoir_busway_base() {
 
         // C. Self-Supporting 45°-Vaulted Weight-Saving Cavity underneath Concrete Landing!
         hull() {
-            translate([6.0, 8.0, -0.2])    cube([26.0, 28.0, 22.2]);
-            translate([12.0, 15.0, 40.0])  cube([14.0, 14.0,  1.0]);
+            translate([6.0, 8.0, -0.2])    cube([28.0, 28.0, 22.2]);
+            translate([13.0, 15.0, 40.0])  cube([14.0, 14.0,  1.0]);
         }
     }
 }
 
 // =============================================================================
-// 7B. OPEN-SIDED OVERHEAD STAIR CANOPY (Dark Slate PLA — NO WALLS, NO WINDOWS!) (v6.4!)
+// 7B. OPEN-SIDED OVERHEAD STAIR CANOPY (Dark Slate PLA — NO WALLS, NO WINDOWS!) (v6.5!)
 //     Just slim steel support columns holding up a sleek diagonal rain canopy over the
 //     visible 3D concrete steps — prints roof-down flat on Z=0 with ZERO supports!
 // =============================================================================
 module station_reservoir_stair_canopy() {
     plaza_z = 58.2;
     plat_z  = 10.2;
-    st_x0   = 38.0;
+    st_x0   = 40.0;
     st_x1   = 110.0;
     st_w    = 18.0;
     can_h   = 18.5; // Generous open-air headroom above the steps!
@@ -450,13 +459,13 @@ module station_reservoir_stair_canopy() {
     union() {
         // 1. Sleek Sloped Overhead Rain Canopy Roof Slab + Projecting Eaves Fascia (NO walls, NO windows!)
         hull() {
-            translate([st_x0 - 4.0, -1.6, plaza_z + can_h])        cube([4.0, st_w + 3.2, 2.2]);
+            translate([st_x0 - 6.0, -1.6, plaza_z + can_h])        cube([6.0, st_w + 3.2, 2.2]);
             translate([st_x1 - 2.0, -1.6, plat_z + can_h + 1.0])   cube([6.0, st_w + 3.2, 2.2]);
         }
         // Subtle structural steel eaves ribs underneath canopy edges
         for (sy = [-1.4, st_w + 0.2]) {
             hull() {
-                translate([st_x0 - 4.0, sy, plaza_z + can_h - 1.0])      cube([4.0, 1.2, 1.4]);
+                translate([st_x0 - 6.0, sy, plaza_z + can_h - 1.0])      cube([6.0, 1.2, 1.4]);
                 translate([st_x1 - 2.0, sy, plat_z + can_h + 0.0])       cube([6.0, 1.2, 1.4]);
             }
         }
@@ -484,7 +493,7 @@ module station_reservoir_stair_canopy() {
 //     - Prints flat on its +Y back wall with ZERO supports! (36 x 40 x 28mm)
 // =============================================================================
 module station_reservoir_plaza_shelter() {
-    sh_l   = 34.0; // X = 0 .. 34 (sits cleanly on 38mm concrete landing!)
+    sh_l   = 34.0; // X = 0 .. 34 (sits cleanly on 40mm concrete landing!)
     sh_w   = 38.0; // Y = 0 .. 38 (sits cleanly on 44mm concrete landing!)
     wall_h = 18.0; // Full above-grade walk-in shelter height
     t_w    =  1.8; // Crisp structural steel frame thickness
@@ -561,24 +570,22 @@ module station_reservoir_plaza_shelter() {
     }
 }
 
-// Helper: Smooth 2D Curved Concrete Sidewalk & East Headhouse Buffer Plaza!
-//         Curves tightly along the south brick wall on the west, then flares cleanly across
-//         the east edge so the curved bus road NEVER touches the T Reservoir shelter!
+// Helper: Smooth 2D Curved Concrete Sidewalk Ribbon around the Bus Loop -> Widening into East Station Platform!
 module reservoir_curved_plaza_2d(deck_l=172.0, y_south=-30.0) {
     polygon(points=[
         [0.0,    y_south],
         [deck_l, y_south],
-        [deck_l,  78.0],    // Wide concrete pedestrian plaza separating curved road from shelter!
-        [154.0,   78.0],
-        [146.0,   58.0],
-        [142.0,   38.0],    // Curved boarding curb cleanly ~30mm west of shelter!
-        [136.0,   20.0],
-        [122.0,    7.0],
-        [100.0,   -2.5],
-        [ 74.0,  -10.5],
-        [ 44.0,  -16.0],
-        [ 18.0,  -19.5],
-        [  0.0,  -21.5]
+        [deck_l,  78.0],    // Seamless flush concrete station platform connecting straight to shelter & overpass!
+        [156.0,   78.0],
+        [150.0,   56.0],
+        [145.0,   36.0],    // Clean curved sidewalk ribbon sweeping around the bus loop!
+        [136.0,   18.0],
+        [120.0,    4.0],
+        [ 98.0,   -6.0],
+        [ 72.0,  -13.5],
+        [ 44.0,  -18.0],
+        [ 18.0,  -20.5],
+        [  0.0,  -22.0]
     ]);
 }
 
@@ -597,28 +604,27 @@ module reservoir_north_island_2d(deck_l=172.0, y_north=80.0) {
 }
 
 // =============================================================================
-// 8. CURVED ROOFTOP RESERVOIR BUS ZONE DECK DIRECTLY ON TOP OF TUNNEL! (v6.4!)
+// 8. CURVED ROOFTOP RESERVOIR BUS ZONE DECK DIRECTLY ON TOP OF TUNNEL! (v6.5!)
 //    Snaps flush onto station_reservoir_tunnel_cave() at Z = 52.0mm!
-//    - Tight 172 x 110 mm footprint hugging the brick tunnel wall (NO bloated slab!)
-//    - Sweeping CURVED dark-asphalt bus road curves cleanly northward around the raised
-//      concrete pedestrian plaza & exits out the NE edge -> NEVER touches the shelter!
-//    - Flat-face BC Shuttle Bus parks angled (+10°) cleanly along the curved road!
+//    - Sleek curved concrete SIDEWALK around the bus loop widening cleanly into the
+//      station PLATFORM on the east edge (seamless flush transition onto overpass!)
+//    - Recessed SE corner dirt/mulch planter edge continuing into the overpass corner!
 //    - Size: 172 x 110 x 16 mm -> Prints 100% FLAT on Z=0 on Prusa MINI+ (ZERO supports)!
 // =============================================================================
 module station_reservoir_bus_loop() {
-    deck_l  = 172.0; // Exact match to tunnel length (X = 0 .. 172)
+    deck_l  = 172.0; // Exact match to tunnel length (world X = -14 .. 158)
     y_south = -30.0; // Tight front brick wall edge
     y_north =  80.0; // North embankment edge
     slab_h  =   4.4; // Solid tunnel ceiling + curved asphalt roadway thickness
-    plaza_h =   6.2; // Raised curved concrete sidewalk & shelter buffer plaza (+1.8mm curb!)
+    plaza_h =   6.2; // Raised curved concrete sidewalk & station platform (+1.8mm curb!)
 
     difference() {
         union() {
-            // 1. Full Tunnel Roof & Curved Busway Asphalt Deck Slab (X = 0..172, Y = -30..+80)
+            // 1. Full Tunnel Roof & Curved Busway Asphalt Deck Slab (local X = 0..172, Y = -30..+80)
             translate([0, y_south, 0])
                 cube([deck_l, y_north - y_south, slab_h]);
 
-            // 2. Sleek CURVED South Sidewalk Ribbon + Wide East Concrete Plaza (road NEVER touches shelter!)
+            // 2. Sleek CURVED Sidewalk around Bus Loop widening into East Concrete Platform!
             linear_extrude(height=plaza_h)
                 reservoir_curved_plaza_2d(deck_l, y_south);
 
@@ -640,55 +646,52 @@ module station_reservoir_bus_loop() {
                         translate([cx, -6.0, 0]) cube([2.8, 12.0, 0.55]);
                     }
 
-            // 5. Iconic Round Concrete Bollards curving smoothly along the Plaza Edge separating road & shelter!
-            for (pt = [[22, -17.0], [46, -13.5], [72, -8.5], [98, -1.5], [122, 8.5], [136, 23.0], [142, 42.0]]) {
+            // 5. Iconic Round Concrete Bollards curving smoothly along the Sidewalk Curb!
+            for (pt = [[22, -18.5], [46, -15.5], [72, -11.0], [98, -4.0], [120, 6.5], [136, 21.5], [144, 41.0]]) {
                 translate([pt[0], pt[1], plaza_h - 0.3])
                     cylinder(d=2.4, h=4.6, $fn=16);
             }
 
-            // 6. Sleek Continuous Metal Safety Guardrail hugging Front Brick Wall Overlook (Y = -28.8)!
+            // 6. Sleek Continuous Metal Safety Guardrail hugging Front Brick Wall Overlook (Y = -29.2)!
+            //    Runs cleanly right to X = 172 so it joins seamlessly with station_reservoir_plaza_overpass()!
             translate([4.0, y_south + 0.8, plaza_h - 0.4]) {
-                cube([deck_l - 8.0, 1.8, 1.8]);
-                translate([0, 0.2, 5.2]) cube([deck_l - 8.0, 1.4, 1.3]);
-                for (px = [0.0 : 18.0 : deck_l - 10.0]) {
+                cube([deck_l - 4.0, 1.8, 1.8]);
+                translate([0, 0.2, 5.2]) cube([deck_l - 4.0, 1.4, 1.3]);
+                for (px = [0.0 : 18.0 : deck_l - 6.0]) {
                     translate([px, 0, 0]) cube([1.8, 1.8, 6.6]);
                 }
-                for (kx = [6.0 : 6.0 : deck_l - 12.0]) {
+                for (kx = [6.0 : 6.0 : deck_l - 8.0]) {
                     translate([kx, 0.35, 1.2]) cube([1.0, 1.0, 4.4]);
                 }
             }
-
-            // 7. Sleek East Portal Concrete Parapet Lip over Tunnel Mouth (stops cleanly at concrete stair landing!)
-            translate([deck_l - 2.6, y_south + 0.8, plaza_h - 0.4]) {
-                cube([2.4, 58.0, 1.8]);
-                translate([0.2, 0, 5.2]) cube([1.8, 56.0, 1.3]);
-                for (py = [0.0, 18.0, 36.0, 54.0]) {
-                    translate([0, py, 0]) cube([2.2, 1.8, 6.6]);
-                }
-            }
-
-            // 8. Compact Passenger Bench tucked cleanly on the flared SE concrete plaza
-            translate([132.0, -18.0, plaza_h - 0.4]) {
-                for (lx = [3.0, 19.0]) translate([lx, 0.5, 0]) cube([2.2, 3.0, 3.2]);
-                translate([0, 0.2, 2.6]) cube([24.0, 3.8, 1.2]);
-            }
         }
 
-        // A. UNDERSIDE GREEN LINE TUNNEL CEILING LED STRIP GROOVE (directly over Y=0 tracks!)
-        translate([12.0, -5.2, -0.2])
-            cube([deck_l - 20.0, 10.4, 2.0]);
+        // A. Subtle Recessed Dirt/Mulch Planter Corner Pocket (west taper meeting overpass corner bed!)
+        //    Leaves a clean 14mm+ curved concrete sidewalk all around the bus loop!
+        translate([0, 0, plaza_h - 0.9])
+            linear_extrude(height=1.2)
+                polygon(points=[
+                    [154.0, -26.0],
+                    [172.5, -26.0],
+                    [172.5,  -7.0],
+                    [163.0,  -7.0]
+                ]);
 
-        // B. Underside Registration Pockets (lock dead-square onto tunnel top bosses!)
+        // B. UNDERSIDE GREEN LINE TUNNEL CEILING LED STRIP GROOVE (directly over Y=0 tracks!)
+        translate([12.0, -5.2, -0.2])
+            cube([deck_l - 11.0, 10.4, 2.0]);
+
+        // C. Underside Registration Pockets (lock dead-square onto tunnel top bosses!)
         for (bx = [22.0, 126.0]) {
             translate([bx - 0.4, y_south + 1.1, -0.1]) cube([22.8, 4.8, 2.0]);
             translate([bx - 0.4, 46.6, -0.1])          cube([22.8, 18.8, 2.0]);
         }
 
-        // C. Built-In Hidden LED Wire Hole directly under the Curved Rooftop BC Shuttle Bus (X=64, Y=28)!
+        // D. Built-In Hidden LED Wire Hole directly under the Curved Rooftop BC Shuttle Bus (X=64, Y=28)!
         translate([64.0, 28.0, -0.2])
             cylinder(d=7.0, h=slab_h + 1.0, $fn=20);
 
-        // D. Angled Bus Tire Alignment Dimples (+10° curve following the curved Reservoir Bus Loop!)
+        // E. Angled Bus Tire Alignment Dimples (+10° curve following the curved Reservoir Bus Loop!)
         translate([64.0, 28.0, 0])
             rotate([0, 0, 10])
                 for (ax = [bus_ax_front, bus_ax_rear]) {
@@ -698,9 +701,90 @@ module station_reservoir_bus_loop() {
                     }
                 }
 
-        // E. Clean Snap-In Socket for BC Shuttle Bus Stop Sign right along the curved boarding curb!
+        // F. Clean Snap-In Socket for BC Shuttle Bus Stop Sign right along the curved boarding sidewalk!
         translate([138.0, 14.0, plaza_h - 3.8])
             cylinder(d=3.0 + tol_snap, h=4.6, $fn=16);
+    }
+}
+
+// =============================================================================
+// 8B. RESERVOIR OVER-TRACK CONCRETE PLAZA OVERPASS + BENCH BY SHELTER + CORNER DIRT BED (v6.5!)
+//     Snaps directly onto station_reservoir_brick_wing_pier() (south) & station_reservoir_busway_base()
+//     north ledge at Z = 52.0mm -> top surface DEAD FLUSH at Z = 58.2mm directly in front of the
+//     open-front T Reservoir shelter over the Green Line tracks (ZERO drop-off ledge!).
+//     - Wide flush concrete station platform directly outside shelter (-Y walk-out)
+//     - Waiting bench positioned right beside the T Reservoir shelter!
+//     - Recessed corner dirt/mulch planter bed w/ sculpted stones in the very SE corner!
+//     - Continuous South & East overlook safety guardrails!
+//     - Size: 40 x 62.5 x 12.8 mm -> Prints 100% FLAT on Z=0 on Prusa MINI+ (ZERO supports)!
+// =============================================================================
+module station_reservoir_plaza_overpass() {
+    ov_l    = 40.0;  // World X = 158 .. 198 (aligns dead-flush with shelter & stairs!)
+    y_south = -30.0; // Flush with south brick wing pier!
+    y_north =  32.5; // Overlaps cleanly onto busway_base north ledge (Y = 23..32.5)!
+    plaza_h =   6.2; // World Z = 52.0 .. 58.2 (DEAD FLUSH with bus loop & shelter concrete!)
+
+    union() {
+        difference() {
+            union() {
+                // 1. Solid Flush Concrete Platform Deck bridging straight over the Green Line tracks!
+                translate([0, y_south, 0])
+                    cube([ov_l, y_north - y_south, plaza_h]);
+
+                // 2. Seamless South Front Safety Guardrail Continuation (Y = -29.2, local X = 0 .. 40)
+                translate([0, y_south + 0.8, plaza_h - 0.4]) {
+                    cube([ov_l, 1.8, 1.8]);
+                    translate([0, 0.2, 5.2]) cube([ov_l, 1.4, 1.3]);
+                    for (px = [14.0, 28.0, ov_l - 1.8]) {
+                        translate([px, 0, 0]) cube([1.8, 1.8, 6.6]);
+                    }
+                    for (kx = [2.0 : 6.0 : ov_l - 4.0]) {
+                        translate([kx, 0.35, 1.2]) cube([1.0, 1.0, 4.4]);
+                    }
+                }
+
+                // 3. East Overlook Safety Guardrail along New Over-Track Edge (local X = 38.2 .. 40.0, Y = -29.2 .. +31.8)
+                translate([ov_l - 1.8, y_south + 0.8, plaza_h - 0.4]) {
+                    cube([1.8, (y_north - 0.7) - (y_south + 0.8), 1.8]);
+                    translate([0.2, 0, 5.2]) cube([1.4, (y_north - 0.7) - (y_south + 0.8), 1.3]);
+                    for (py = [0.0, 15.0, 30.0, 45.0, (y_north - 0.7) - (y_south + 0.8) - 1.8]) {
+                        translate([0, py, 0]) cube([1.8, 1.8, 6.6]);
+                    }
+                    for (ky = [5.0 : 5.5 : (y_north - 0.7) - (y_south + 0.8) - 4.0]) {
+                        translate([0.35, ky, 1.2]) cube([1.0, 1.0, 4.4]);
+                    }
+                }
+
+                // 4. Passenger Waiting Bench RIGHT BY THE T RESERVOIR SHELTER!
+                //    Mounted along the east platform edge right outside the open shelter entrance (Y = 4..28)!
+                translate([ov_l - 7.8, 4.0, plaza_h - 0.4]) {
+                    for (ly = [3.0, 19.0]) translate([0.5, ly, 0]) cube([3.2, 2.2, 3.2]);
+                    translate([0.2, 0, 2.6]) cube([4.0, 24.0, 1.2]);
+                    // Subtle backrest slats facing west onto the open concrete platform
+                    translate([3.4, 0.4, 3.4]) cube([0.9, 23.2, 3.0]);
+                }
+            }
+
+            // A. Recessed Dirt/Mulch Corner Planter Bed in the Very SE Corner of the Concrete!
+            //    Clean concrete curb rim borders the east (X=34..38) and north (Y=-7..+32.5) station platform!
+            translate([-0.5, -26.0, plaza_h - 0.9])
+                cube([34.5, 19.0, 1.2]);
+
+            // B. Underside Registration Pockets (lock cleanly onto brick wing pier south & busway_base north ledge!)
+            translate([7.6, y_south + 1.1, -0.1]) cube([24.8, 4.8, 2.1]);
+            translate([7.6, 24.4, -0.1])          cube([24.8, 6.2, 2.1]);
+
+            // C. Underside Tunnel Ceiling LED Strip Groove Continuation over Track Centerline (Y = 0)!
+            translate([-0.5, -5.2, -0.2])
+                cube([ov_l - 6.0, 10.4, 2.0]);
+        }
+
+        // 5. Sculpted Low Landscaping Boulders/Shrub Mounds sitting proudly inside the Recessed SE Corner Dirt Bed!
+        for (rock = [[8.0, -19.5, 4.8, 3.8, 2.8], [19.5, -14.0, 5.6, 4.2, 3.2], [28.0, -21.0, 4.2, 3.4, 2.4]]) {
+            translate([rock[0], rock[1], plaza_h - 1.1])
+                scale([1.0, rock[3]/rock[2], rock[4]/rock[2]])
+                    sphere(d=rock[2], $fn=18);
+        }
     }
 }
 
@@ -723,14 +807,15 @@ module bc_bus_stop_sign() {
 // CLI EXPORT SELECTOR (All parts oriented for ZERO-SUPPORT flat printing on Z=0!)
 // =============================================================================
 part = "none";
-if (part == "bc_bus_chassis")          bc_bus_chassis_black();
-if (part == "bc_bus_lower_white")      translate([0, 0, -bus_z_skirt])   bc_bus_lower_white();
-if (part == "bc_bus_stripe_maroon")    translate([0, 0, -bus_z_stripe0]) bc_bus_stripe_maroon();
-if (part == "bc_bus_upper_black")      translate([0, 0, -bus_z_stripe1]) bc_bus_upper_black();
-if (part == "bc_bus_roof_white")       translate([0, 0, -bus_z_win_top]) bc_bus_roof_white();
-if (part == "bc_bus_diffuser")         bc_bus_diffuser_white();
-if (part == "reservoir_busway_base")   station_reservoir_busway_base();
-if (part == "reservoir_stair_canopy")  rotate([0, 146.5, 0]) station_reservoir_stair_canopy();
-if (part == "reservoir_plaza_shelter") rotate([-90, 0, 0])   station_reservoir_plaza_shelter();
-if (part == "reservoir_bus_loop")      station_reservoir_bus_loop();
-if (part == "bc_bus_stop_sign")        bc_bus_stop_sign();
+if (part == "bc_bus_chassis")            bc_bus_chassis_black();
+if (part == "bc_bus_lower_white")        translate([0, 0, -bus_z_skirt])   bc_bus_lower_white();
+if (part == "bc_bus_stripe_maroon")      translate([0, 0, -bus_z_stripe0]) bc_bus_stripe_maroon();
+if (part == "bc_bus_upper_black")        translate([0, 0, -bus_z_stripe1]) bc_bus_upper_black();
+if (part == "bc_bus_roof_white")         translate([0, 0, -bus_z_win_top]) bc_bus_roof_white();
+if (part == "bc_bus_diffuser")           bc_bus_diffuser_white();
+if (part == "reservoir_busway_base")     station_reservoir_busway_base();
+if (part == "reservoir_stair_canopy")    rotate([0, 145.6, 0]) station_reservoir_stair_canopy();
+if (part == "reservoir_plaza_shelter")   rotate([-90, 0, 0])   station_reservoir_plaza_shelter();
+if (part == "reservoir_bus_loop")        station_reservoir_bus_loop();
+if (part == "reservoir_plaza_overpass")  station_reservoir_plaza_overpass();
+if (part == "bc_bus_stop_sign")          bc_bus_stop_sign();

@@ -122,6 +122,41 @@ module station_reservoir_tunnel_cave() {
 }
 
 // =============================================================================
+// 1B. RESERVOIR EAST BRICK WING PIER (v6.5!)
+//     Continues the reddish-brown Brookline brick front retaining wall 40mm EAST
+//     (world X = 158..198, Y = -30..-23, Z = 0..52) so the concrete plaza extends
+//     flush over the Green Line tracks right in front of the T Reservoir shelter
+//     with ZERO drop-off ledge! Prints flat on Z=0, ZERO supports! (40x9x54mm)
+// =============================================================================
+module station_reservoir_brick_wing_pier() {
+    pier_l  = 40.0;  // World X = 158 .. 198 (aligns dead-flush with shelter landing!)
+    y_south = -30.0;
+    bore_w  =  46.0;
+    deck_z  =  52.0;
+
+    union() {
+        // Main brick retaining wall continuation (Y = -30 .. -23, Z = 0 .. 52)
+        translate([0, y_south, 0])
+            cube([pier_l, abs(y_south) - bore_w/2, deck_z]);
+        // Matching stepped base plinth along front retaining wall
+        translate([0, y_south - 1.0, 0])
+            cube([pier_l, 1.4, 4.6]);
+        // Matching vertical brick pilaster + east portal end frame pilaster
+        translate([16.0, y_south - 1.2, 0])
+            cube([5.0, 1.8, deck_z - 1.0]);
+        translate([pier_l - 4.2, -bore_w/2 - 5.2, 0])
+            cube([4.2, 5.2, deck_z]);
+        translate([pier_l - 4.8, y_south - 1.2, 0])
+            cube([4.8, 1.8, deck_z - 1.0]);
+        // Matching brick masonry relief courses on visible south face
+        stone_courses_front(pier_l - 1.0, deck_z - 5.0, y_south - 0.5, block_w=10.0, block_h=4.6, relief=0.55);
+        // Top registration boss locking cleanly into underside of station_reservoir_plaza_overpass()!
+        translate([8.0, y_south + 1.5, deck_z - 0.4])
+            cube([24.0, 4.0, 2.2]);
+    }
+}
+
+// =============================================================================
 // 2. ACCESSIBLE MBTA D-BRANCH PLATFORMS + FARE VALIDATOR + UNDER-PLATFORM LED CHASE (v5.2!)
 // =============================================================================
 module mbta_platform_base(
@@ -655,6 +690,7 @@ module fenway_bridge_catenary_gantry() {
 // =============================================================================
 part = "none";
 if (part == "reservoir_tunnel_cave")        station_reservoir_tunnel_cave();
+if (part == "reservoir_brick_wing_pier")    station_reservoir_brick_wing_pier();
 if (part == "reservoir_platform")           mbta_platform_base(plat_l=125.0, plat_w=14.0, has_lollipop_socket=false, has_shelter_sockets=false);
 if (part == "longwood_platform")            mbta_platform_base(plat_l=105.0, plat_w=28.0, has_lollipop_socket=true,  lollipop_x=95.0, has_shelter_sockets=true, shelter_x0=18.0, shelter_l=68.0, shelter_posts=2);
 if (part == "longwood_shelter")             shelter_printable(shel_l=68.0, post_count=2);
