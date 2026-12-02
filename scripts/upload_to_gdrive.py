@@ -99,6 +99,16 @@ def upload_one(filepath, parent_id):
 
 def build_tree_spec():
     return {
+        "00_Planning_and_Reference_Docs": {
+            "_root_files": [
+                "docs/planning/*.md",
+                "docs/01_PROJECT_PLAN.md",
+                "docs/scorecards/*.md",
+            ],
+            "Reference_Photos": [
+                "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/581d37e2-9a30-4c32-bfa8-92bece2f07f3/refs/*.jpg",
+            ],
+        },
         "01_Green_Line_Train_3656": {
             "_root_files": [
                 "docs/per_object/01_Green_Line_Train_3656_GUIDE.md",
