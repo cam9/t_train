@@ -343,6 +343,15 @@ def build_tree_spec():
             "Laser_Cuts": ["laser_cuts/14_Commuter_Rail_All_Eras/*"],
             "Renders": ["renders/expansion/cr_*.png"],
         },
+        "15_Print_Bed_Plates_3MF": {
+            "_root_files": [
+                "print_plates/00_4_PRINTER_FARM_RUN_SHEET.md",
+                "print_plates/MBTA_Prusa_Farm_Config_Bundle.ini",
+            ],
+            "MK3S_MK4_250x210": ["print_plates/MK3S_MK4_250x210/*.3mf"],
+            "MINI_180x180": ["print_plates/MINI_180x180/*.3mf"],
+            "Layout_Maps": ["print_plates/Layout_Maps/*.png"],
+        },
     }
 
 
