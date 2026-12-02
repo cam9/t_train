@@ -352,6 +352,13 @@ def build_tree_spec():
             "MINI_180x180": ["print_plates/MINI_180x180/*.3mf"],
             "Layout_Maps": ["print_plates/Layout_Maps/*.png"],
         },
+        "16_Kendall_Square_Google_Campus_OPTIONS": {
+            "_root_files": [
+                "docs/planning/00_KENDALL_OPTIONS_README.md",
+            ],
+            "CAD": ["cad/kendall_google_campus.scad"],
+            "Option_Comparison_Renders": ["renders/*kendall*.png"],
+        },
     }
 
 
