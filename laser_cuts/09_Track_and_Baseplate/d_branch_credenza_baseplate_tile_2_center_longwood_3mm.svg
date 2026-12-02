@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="350.00mm" height="200.00mm" viewBox="0 0 350.00 200.00">
+  <title>09 D-Branch Credenza Baseplate — Tile 2 Center Longwood (3.0mm Plywood or MDF)</title>
+  <rect x="0.2" y="0.2" width="349.60" height="199.60" fill="none" stroke="#CCCCCC" stroke-width="0.2"/>
+  <text x="4" y="6.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.6" fill="#008000">09 D-Branch Credenza Baseplate — Tile 2 Center Longwood  |  3.0mm Plywood or MDF  |  1:1 mm (Red=Cut, Blue=Score, Green=Engrave)</text>
+  <polygon points="12.000,12.000 337.000,12.000 337.000,77.000 345.000,73.000 345.000,131.000 337.000,127.000 337.000,192.000 12.000,192.000 12.000,127.000 20.000,131.000 20.000,73.000 12.000,77.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <polygon points="96.000,87.000 225.000,87.000 225.000,115.500 96.000,115.500" fill="none" stroke="#008000" stroke-width="0.18"/>
+  <polygon points="165.500,95.000 165.888,95.051 166.250,95.201 166.561,95.439 166.799,95.750 166.949,96.112 167.000,96.500 167.000,99.500 166.949,99.888 166.799,100.250 166.561,100.561 166.250,100.799 165.888,100.949 165.500,101.000 156.500,101.000 156.112,100.949 155.750,100.799 155.439,100.561 155.201,100.250 155.051,99.888 155.000,99.500 155.000,96.500 155.051,96.112 155.201,95.750 155.439,95.439 155.750,95.201 156.112,95.051 156.500,95.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <line x1="14.000" y1="130.000" x2="335.000" y2="130.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="14.000" y1="115.750" x2="335.000" y2="115.750" stroke="#008000" stroke-width="0.18"/>
+  <line x1="14.000" y1="144.250" x2="335.000" y2="144.250" stroke="#008000" stroke-width="0.18"/>
+  <text x="26.000" y="127.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.00" fill="#008000">HO TRACK CENTERLINE (Y=0)</text>
+  <text x="102.000" y="97.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.40" fill="#008000">LONGWOOD STATION (129x28.5mm)</text>
+  <text x="147.000" y="106.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.40" fill="#008000">SHELTER LED WIRE</text>
+  <text x="26.000" y="186.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.80" fill="#008000">D-BRANCH CREDENZA BASEPLATE — Tile 2 Center Longwood (325x180mm)</text>
+</svg>

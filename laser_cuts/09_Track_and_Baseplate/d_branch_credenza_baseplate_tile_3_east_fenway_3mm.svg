@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="350.00mm" height="200.00mm" viewBox="0 0 350.00 200.00">
+  <title>09 D-Branch Credenza Baseplate — Tile 3 East Fenway (3.0mm Plywood or MDF)</title>
+  <rect x="0.2" y="0.2" width="349.60" height="199.60" fill="none" stroke="#CCCCCC" stroke-width="0.2"/>
+  <text x="4" y="6.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.6" fill="#008000">09 D-Branch Credenza Baseplate — Tile 3 East Fenway  |  3.0mm Plywood or MDF  |  1:1 mm (Red=Cut, Blue=Score, Green=Engrave)</text>
+  <polygon points="12.000,12.000 337.000,12.000 337.000,192.000 12.000,192.000 12.000,127.000 20.000,131.000 20.000,73.000 12.000,77.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <polygon points="96.000,85.000 272.000,85.000 272.000,115.500 96.000,115.500" fill="none" stroke="#008000" stroke-width="0.18"/>
+  <polygon points="206.000,149.000 274.000,149.000 274.000,180.000 206.000,180.000" fill="none" stroke="#008000" stroke-width="0.18"/>
+  <polygon points="206.000,48.000 274.000,48.000 274.000,79.000 206.000,79.000" fill="none" stroke="#008000" stroke-width="0.18"/>
+  <polygon points="268.000,149.000 318.000,149.000 318.000,175.000 268.000,175.000" fill="none" stroke="#008000" stroke-width="0.18"/>
+  <polygon points="170.500,93.000 170.888,93.051 171.250,93.201 171.561,93.439 171.799,93.750 171.949,94.112 172.000,94.500 172.000,97.500 171.949,97.888 171.799,98.250 171.561,98.561 171.250,98.799 170.888,98.949 170.500,99.000 161.500,99.000 161.112,98.949 160.750,98.799 160.439,98.561 160.201,98.250 160.051,97.888 160.000,97.500 160.000,94.500 160.051,94.112 160.201,93.750 160.439,93.439 160.750,93.201 161.112,93.051 161.500,93.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <polygon points="244.500,161.000 244.888,161.051 245.250,161.201 245.561,161.439 245.799,161.750 245.949,162.112 246.000,162.500 246.000,165.500 245.949,165.888 245.799,166.250 245.561,166.561 245.250,166.799 244.888,166.949 244.500,167.000 235.500,167.000 235.112,166.949 234.750,166.799 234.439,166.561 234.201,166.250 234.051,165.888 234.000,165.500 234.000,162.500 234.051,162.112 234.201,161.750 234.439,161.439 234.750,161.201 235.112,161.051 235.500,161.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <line x1="14.000" y1="130.000" x2="335.000" y2="130.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="14.000" y1="115.750" x2="335.000" y2="115.750" stroke="#008000" stroke-width="0.18"/>
+  <line x1="14.000" y1="144.250" x2="335.000" y2="144.250" stroke="#008000" stroke-width="0.18"/>
+  <text x="26.000" y="127.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.00" fill="#008000">HO TRACK CENTERLINE (Y=0)</text>
+  <text x="102.000" y="95.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.40" fill="#008000">FENWAY PLATFORM (176x30.5mm)</text>
+  <text x="210.000" y="159.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.00" fill="#008000">FRONT PIER</text>
+  <text x="210.000" y="58.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.00" fill="#008000">REAR PIER</text>
+  <text x="271.000" y="159.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.80" fill="#008000">FENWAY SE</text>
+  <text x="271.000" y="164.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.80" fill="#008000">STAIRS</text>
+  <text x="26.000" y="186.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.80" fill="#008000">D-BRANCH CREDENZA BASEPLATE — Tile 3 East Fenway (325x180mm)</text>
+</svg>

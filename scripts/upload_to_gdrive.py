@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""
+Create & populate the organized `MBTA_Train_Diorama` Google Drive folder tree,
+with STLs, Laser_Cuts (SVG+DXF), Decals, and Renders inside each object's folder,
+and share full editor access (`writer`) at the top level with camlunt@google.com.
+Idempotent: skips files that already exist by exact name inside their target folder.
+"""
+
+import concurrent.futures
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MANIFEST_PATH = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/581d37e2-9a30-4c32-bfa8-92bece2f07f3/scratch/gdrive_manifest.json"
+ROOT_FOLDER_NAME = "MBTA_Train_Diorama"
+SHARE_EMAIL = "camlunt@google.com"
+
+
+def run_gdrive(args, expect_json=True, retries=3):
+    cmd = ["gdrive"] + args + (["--json"] if expect_json and "--json" not in args else [])
+    last_err = None
+    for attempt in range(retries):
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        if p.returncode == 0:
+            out = p.stdout.strip()
+            if not expect_json:
+                return out
+            if not out:
+                return None
+            try:
+                return json.loads(out)
+            except json.JSONDecodeError:
+                return out
+        last_err = p.stderr.strip() or p.stdout.strip()
+        time.sleep(1.0 * (attempt + 1))
+    raise RuntimeError(f"Command failed: {' '.join(cmd)}\n{last_err}")
+
+
+def list_children(folder_id=None):
+    args = ["readonly", "ls"]
+    if folder_id:
+        args.append(folder_id)
+    res = run_gdrive(args, expect_json=True)
+    if not isinstance(res, list):
+        return {}
+    return {item["name"]: item for item in res}
+
+
+def get_or_create_folder(name, parent_id=None, existing_map=None):
+    if existing_map is None:
+        existing_map = list_children(parent_id)
+    if name in existing_map and existing_map[name].get("mimeType") == "application/vnd.google-apps.folder":
+        return existing_map[name]["id"]
+    args = ["mutate", "mkdir", name]
+    if parent_id:
+        args += ["--parent", parent_id]
+    res = run_gdrive(args, expect_json=True)
+    fid = res["id"] if isinstance(res, dict) else None
+    if not fid:
+        # fallback lookup
+        m = list_children(parent_id)
+        fid = m[name]["id"]
+    return fid
+
+
+def expand_files(patterns):
+    files = []
+    for pat in patterns:
+        full = os.path.join(ROOT, pat)
+        if any(ch in pat for ch in "*?["):
+            files.extend(sorted(glob.glob(full)))
+        elif os.path.isfile(full):
+            files.append(full)
+    # dedupe preserving order
+    seen = set()
+    out = []
+    for f in files:
+        if f not in seen and os.path.isfile(f):
+            seen.add(f)
+            out.append(f)
+    return out
+
+
+def upload_one(filepath, parent_id):
+    run_gdrive(["mutate", "upload", filepath, "--parent", parent_id], expect_json=False, retries=4)
+    return os.path.basename(filepath)
+
+
+def build_tree_spec():
+    return {
+        "01_Green_Line_Train_3656": {
+            "STLs": [
+                "stl/body_green/*.stl",
+                "stl/body_white/*.stl",
+                "stl/body_silver_roof/*.stl",
+                "stl/body_dark_charcoal/*.stl",
+                "stl/drivetrain_and_chassis/*.stl",
+                "stl/holiday_accessories/*.stl",
+            ],
+            "Laser_Cuts": ["laser_cuts/01_Green_Line_Train_3656/*"],
+            "Decals": ["renders/mbta_green_line_decal_sheet_300dpi.png"],
+            "Renders": [
+                "renders/01_train_assembled_iso.png",
+                "renders/02_train_side_profile.png",
+                "renders/03_train_front_nose_wreath.png",
+                "renders/04_train_exploded_multicolor.png",
+                "renders/05_train_mechanical_cutaway.png",
+                "renders/08_train_decorated_cad.png",
+            ],
+        },
+        "02_Red_Line_Train": {
+            "STLs": ["stl/red_line_train/*.stl"],
+            "Laser_Cuts": ["laser_cuts/02_Red_Line_Train/*"],
+            "Decals": ["renders/mbta_red_line_decal_sheet_300dpi.png"],
+            "Renders": [
+                "renders/12_red_line_assembled_iso.png",
+                "renders/13_red_line_exploded_multicolor.png",
+            ],
+        },
+        "03_BC_Shuttle_Bus": {
+            "STLs": [
+                "stl/bc_shuttle_bus/*.stl",
+                "stl/stations_and_bridge/bc_bus_stop_sign.stl",
+            ],
+            "Laser_Cuts": ["laser_cuts/03_BC_Shuttle_Bus/*"],
+            "Decals": ["renders/bc_bus_and_d_branch_decals_300dpi.png"],
+            "Renders": [
+                "renders/20_bc_shuttle_bus_iso.png",
+                "renders/21_bc_shuttle_bus_exploded.png",
+            ],
+        },
+        "04_MBTA_Yellow_Bus_2085": {
+            "STLs": ["stl/mbta_yellow_bus/*.stl"],
+            "Laser_Cuts": ["laser_cuts/04_MBTA_Yellow_Bus_2085/*"],
+            "Renders": [
+                "renders/26_mbta_yellow_bus_iso.png",
+                "renders/27_mbta_yellow_bus_exploded.png",
+                "renders/28_mbta_yellow_bus_real_vs_cad.png",
+            ],
+        },
+        "05_Reservoir_Station_Busway": {
+            "STLs": ["stl/stations_and_bridge/station_reservoir_*.stl"],
+            "Laser_Cuts": ["laser_cuts/05_Reservoir_Station_Busway/*"],
+            "Renders": [
+                "renders/18_reservoir_portal_and_bc_bus_closeup.png",
+                "renders/v61_reservoir_real_vs_cad.png",
+            ],
+        },
+        "06_Longwood_Station": {
+            "STLs": [
+                "stl/stations_and_bridge/station_longwood_platform.stl",
+                "stl/stations_and_bridge/station_longwood_shelter.stl",
+                "stl/stations_and_bridge/station_longwood_stone_wall.stl",
+                "stl/stations_and_bridge/shelter_led_diffuser_longwood_white.stl",
+            ],
+            "Laser_Cuts": ["laser_cuts/06_Longwood_Station/*"],
+        },
+        "07_Fenway_Station_and_Bridge": {
+            "STLs": [
+                "stl/stations_and_bridge/fenway_bridge_catenary_gantry.stl",
+                "stl/stations_and_bridge/fenway_bridge_deck.stl",
+                "stl/stations_and_bridge/fenway_bridge_pier_x2.stl",
+                "stl/stations_and_bridge/fenway_bridge_stairs.stl",
+                "stl/stations_and_bridge/fenway_stairs_canopy_roof.stl",
+                "stl/stations_and_bridge/station_fenway_platform.stl",
+                "stl/stations_and_bridge/station_fenway_shelter.stl",
+                "stl/stations_and_bridge/shelter_led_diffuser_fenway_white.stl",
+                "stl/stations_and_bridge/mbta_t_lollipop_sign_x2.stl",
+            ],
+            "Laser_Cuts": ["laser_cuts/07_Fenway_Station_and_Bridge/*"],
+            "Renders": ["renders/19_fenway_bridge_and_longwood_closeup.png"],
+        },
+        "08_Longfellow_Bridge": {
+            "STLs": ["stl/longfellow_bridge/*.stl"],
+            "Laser_Cuts": ["laser_cuts/08_Longfellow_Bridge/*"],
+            "Renders": [
+                "renders/14_longfellow_bridge_red_line_diorama.png",
+                "renders/15_longfellow_bridge_side_elevation.png",
+                "renders/16_longfellow_pylon_closeup.png",
+                "renders/17_longfellow_real_vs_cad_comparison.png",
+            ],
+        },
+        "09_Track_and_Baseplate": {
+            "STLs": ["stl/track/*.stl"],
+            "Laser_Cuts": ["laser_cuts/09_Track_and_Baseplate/*"],
+            "Renders": [
+                "renders/06_track_layout_blueprints.png",
+                "renders/11_d_branch_full_diorama_cad.png",
+            ],
+        },
+        "10_Docs_and_Build_Guides": {
+            "_root_files": [
+                "docs/*.md",
+                "renders/07_wiring_schematic.png",
+                "renders/10_lego_assembly_manual.png",
+            ],
+        },
+    }
+
+
+def main():
+    print(f"Checking/creating top-level Drive folder '{ROOT_FOLDER_NAME}'...")
+    root_id = get_or_create_folder(ROOT_FOLDER_NAME, parent_id=None)
+    print(f"Root folder ID: {root_id}")
+
+    print(f"Granting full editor access (writer) to {SHARE_EMAIL}...")
+    share_out = run_gdrive(["mutate", "share", root_id, "--email", SHARE_EMAIL, "--role", "writer"], expect_json=False)
+    print("Share result:", share_out)
+
+    perms = run_gdrive(["readonly", "permissions", root_id], expect_json=False)
+    print("Verified permissions:\n", perms)
+
+    spec = build_tree_spec()
+    manifest = {"root_name": ROOT_FOLDER_NAME, "root_id": root_id, "folders": {}}
+    existing_top = list_children(root_id)
+
+    upload_jobs = []
+    skipped = 0
+
+    for obj_name, submap in spec.items():
+        obj_id = get_or_create_folder(obj_name, parent_id=root_id, existing_map=existing_top)
+        manifest["folders"][obj_name] = {"id": obj_id, "subfolders": {}}
+        existing_sub = list_children(obj_id)
+
+        for sub_name, patterns in submap.items():
+            files = expand_files(patterns)
+            if not files:
+                continue
+            if sub_name == "_root_files":
+                target_id = obj_id
+                existing_files = existing_sub
+            else:
+                target_id = get_or_create_folder(sub_name, parent_id=obj_id, existing_map=existing_sub)
+                manifest["folders"][obj_name]["subfolders"][sub_name] = target_id
+                existing_files = list_children(target_id)
+
+            for fp in files:
+                bn = os.path.basename(fp)
+                if bn in existing_files:
+                    skipped += 1
+                else:
+                    upload_jobs.append((fp, target_id, f"{obj_name}/{sub_name}/{bn}"))
+
+    print(f"Uploading {len(upload_jobs)} files ({skipped} already present) across 6 parallel workers...")
+    failed = []
+    done = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {ex.submit(upload_one, fp, pid): label for fp, pid, label in upload_jobs}
+        for fut in concurrent.futures.as_completed(futs):
+            label = futs[fut]
+            try:
+                fut.result()
+                done += 1
+                if done % 20 == 0 or done == len(upload_jobs):
+                    print(f"  Progress: {done}/{len(upload_jobs)} uploaded")
+            except Exception as e:
+                print(f"  FAILED {label}: {e}", file=sys.stderr)
+                failed.append((label, str(e)))
+
+    url = run_gdrive(["readonly", "url", root_id], expect_json=False).strip()
+    manifest["root_url"] = url
+    os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
+    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+    print(f"\nDONE! Uploaded: {done}, Skipped: {skipped}, Failed: {len(failed)}")
+    print(f"Drive URL: {url}")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="350.00mm" height="200.00mm" viewBox="0 0 350.00 200.00">
+  <title>09 D-Branch Credenza Baseplate — Tile 1 West Reservoir (3.0mm Plywood or MDF)</title>
+  <rect x="0.2" y="0.2" width="349.60" height="199.60" fill="none" stroke="#CCCCCC" stroke-width="0.2"/>
+  <text x="4" y="6.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.6" fill="#008000">09 D-Branch Credenza Baseplate — Tile 1 West Reservoir  |  3.0mm Plywood or MDF  |  1:1 mm (Red=Cut, Blue=Score, Green=Engrave)</text>
+  <polygon points="12.000,12.000 337.000,12.000 337.000,77.000 345.000,73.000 345.000,131.000 337.000,127.000 337.000,192.000 12.000,192.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <polygon points="26.000,46.000 198.000,46.000 198.000,158.000 26.000,158.000" fill="none" stroke="#008000" stroke-width="0.18"/>
+  <polygon points="115.500,75.000 115.888,75.051 116.250,75.201 116.561,75.439 116.799,75.750 116.949,76.112 117.000,76.500 117.000,79.500 116.949,79.888 116.799,80.250 116.561,80.561 116.250,80.799 115.888,80.949 115.500,81.000 106.500,81.000 106.112,80.949 105.750,80.799 105.439,80.561 105.201,80.250 105.051,79.888 105.000,79.500 105.000,76.500 105.051,76.112 105.201,75.750 105.439,75.439 105.750,75.201 106.112,75.051 106.500,75.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <line x1="14.000" y1="130.000" x2="335.000" y2="130.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="14.000" y1="115.750" x2="335.000" y2="115.750" stroke="#008000" stroke-width="0.18"/>
+  <line x1="14.000" y1="144.250" x2="335.000" y2="144.250" stroke="#008000" stroke-width="0.18"/>
+  <text x="26.000" y="127.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.00" fill="#008000">HO TRACK CENTERLINE (Y=0)</text>
+  <text x="34.000" y="58.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.60" fill="#008000">RESERVOIR TUNNEL &amp; BUSWAY (172x112mm)</text>
+  <text x="95.000" y="86.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.60" fill="#008000">5V LED WIRE HOLE</text>
+  <text x="26.000" y="186.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.80" fill="#008000">D-BRANCH CREDENZA BASEPLATE — Tile 1 West Reservoir (325x180mm)</text>
+</svg>

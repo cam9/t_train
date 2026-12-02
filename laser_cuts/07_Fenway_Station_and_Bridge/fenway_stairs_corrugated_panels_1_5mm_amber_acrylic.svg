@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="165.00mm" height="86.00mm" viewBox="0 0 165.00 86.00">
+  <title>07A Fenway SE Staircase Translucent Corrugated Panels (1.5mm Translucent Amber/Yellowed Acrylic (Score Corrugations))</title>
+  <rect x="0.2" y="0.2" width="164.60" height="85.60" fill="none" stroke="#CCCCCC" stroke-width="0.2"/>
+  <text x="4" y="6.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="3.6" fill="#008000">07A Fenway SE Staircase Translucent Corrugated Panels  |  1.5mm Translucent Amber/Yellowed Acrylic (Score Corrugations)  |  1:1 mm (Red=Cut, Blue=Score, Green=Engrave)</text>
+  <polygon points="8.000,22.500 8.000,10.500 17.000,10.500 43.500,35.600 58.000,35.600 58.000,78.500 43.500,78.500 43.500,49.000 17.000,23.900" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <polygon points="91.300,35.000 91.378,35.010 91.450,35.040 91.512,35.088 91.560,35.150 91.590,35.222 91.600,35.300 91.600,77.600 91.590,77.678 91.560,77.750 91.512,77.812 91.450,77.860 91.378,77.890 91.300,77.900 66.300,77.900 66.222,77.890 66.150,77.860 66.088,77.812 66.040,77.750 66.010,77.678 66.000,77.600 66.000,35.300 66.010,35.222 66.040,35.150 66.088,35.088 66.150,35.040 66.222,35.010 66.300,35.000" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <polygon points="100.000,78.500 100.000,60.800 122.500,35.600 137.000,35.600 137.000,78.500" fill="none" stroke="#FF0000" stroke-width="0.15"/>
+  <line x1="10.000" y1="11.000" x2="10.000" y2="22.200" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="12.200" y1="11.000" x2="12.200" y2="22.200" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="14.400" y1="11.000" x2="14.400" y2="22.200" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="16.600" y1="11.000" x2="16.600" y2="22.200" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="18.800" y1="12.698" x2="18.800" y2="25.198" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="21.000" y1="14.774" x2="21.000" y2="27.274" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="23.200" y1="16.849" x2="23.200" y2="29.349" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="25.400" y1="18.925" x2="25.400" y2="31.425" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="27.600" y1="21.000" x2="27.600" y2="33.500" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="29.800" y1="23.075" x2="29.800" y2="35.575" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="32.000" y1="25.151" x2="32.000" y2="37.651" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="34.200" y1="27.226" x2="34.200" y2="39.726" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="36.400" y1="29.302" x2="36.400" y2="41.802" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="38.600" y1="31.377" x2="38.600" y2="43.877" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="40.800" y1="33.453" x2="40.800" y2="45.953" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="43.000" y1="35.528" x2="43.000" y2="48.028" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="45.200" y1="36.000" x2="45.200" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="47.400" y1="36.000" x2="47.400" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="49.600" y1="36.000" x2="49.600" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="51.800" y1="36.000" x2="51.800" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="54.000" y1="36.000" x2="54.000" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="56.200" y1="36.000" x2="56.200" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="68.000" y1="35.500" x2="68.000" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="70.200" y1="35.500" x2="70.200" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="72.400" y1="35.500" x2="72.400" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="74.600" y1="35.500" x2="74.600" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="76.800" y1="35.500" x2="76.800" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="79.000" y1="35.500" x2="79.000" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="81.200" y1="35.500" x2="81.200" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="83.400" y1="35.500" x2="83.400" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="85.600" y1="35.500" x2="85.600" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="87.800" y1="35.500" x2="87.800" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="90.000" y1="35.500" x2="90.000" y2="77.400" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="102.000" y1="58.778" x2="102.000" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="104.200" y1="56.333" x2="104.200" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="106.400" y1="53.889" x2="106.400" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="108.600" y1="51.444" x2="108.600" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="110.800" y1="49.000" x2="110.800" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="113.000" y1="46.556" x2="113.000" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="115.200" y1="44.111" x2="115.200" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="117.400" y1="41.667" x2="117.400" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="119.600" y1="39.222" x2="119.600" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="121.800" y1="36.778" x2="121.800" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="124.000" y1="36.000" x2="124.000" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="126.200" y1="36.000" x2="126.200" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="128.400" y1="36.000" x2="128.400" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="130.600" y1="36.000" x2="130.600" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="132.800" y1="36.000" x2="132.800" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <line x1="135.000" y1="36.000" x2="135.000" y2="78.000" stroke="#0000FF" stroke-width="0.12"/>
+  <text x="10.000" y="83.500" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.30" fill="#008000">South Outer Wrap Panel</text>
+  <text x="66.000" y="82.000" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.20" fill="#008000">East Turnaround (25.6x42.9)</text>
+  <text x="101.000" y="83.500" font-family="DejaVu Sans, Arial, sans-serif" font-size="2.30" fill="#008000">North Trackside Wrap Panel</text>
+</svg>
