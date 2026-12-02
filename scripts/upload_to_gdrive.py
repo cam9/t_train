@@ -259,6 +259,79 @@ def build_tree_spec():
             "Firmware": [
                 "firmware/green_line_shuttle/*",
             ],
+            "Adherence_Scorecards": [
+                "docs/scorecards/*.md",
+            ],
+        },
+        "11_Blue_Line_All_Eras_and_Aquarium": {
+            "_root_files": [
+                "docs/per_object/11A_Blue_Line_All_3_Eras_GUIDE.md",
+                "docs/manuals/11A_Blue_Line_All_3_Eras_LEGO_Manual.pdf",
+                "docs/manuals/11A_Blue_Line_All_3_Eras_LEGO_Manual.png",
+                "docs/per_object/11B_Aquarium_Station_GUIDE.md",
+                "docs/manuals/11B_Aquarium_Station_LEGO_Manual.pdf",
+                "docs/manuals/11B_Aquarium_Station_LEGO_Manual.png",
+                "docs/scorecards/Blue_Line_All_3_Eras_Adherence_Scorecard.md",
+                "docs/scorecards/Aquarium_Station_Adherence_Scorecard.md",
+            ],
+            "STLs_Era1_0500": ["stl/blue_line/era1_0500/*.stl"],
+            "STLs_Era2_0600": ["stl/blue_line/era2_0600/*.stl"],
+            "STLs_Era3_0700": ["stl/blue_line/era3_0700/*.stl"],
+            "STLs_Aquarium_Station": ["stl/aquarium_station/*.stl"],
+            "Laser_Cuts": ["laser_cuts/11_Blue_Line_All_Eras/*"],
+            "Renders": [
+                "renders/expansion/blue_*.png",
+                "renders/expansion/aquarium_*.png",
+            ],
+        },
+        "12_Orange_Line_All_Eras": {
+            "_root_files": [
+                "docs/per_object/12_Orange_Line_All_3_Eras_GUIDE.md",
+                "docs/manuals/12_Orange_Line_All_3_Eras_LEGO_Manual.pdf",
+                "docs/manuals/12_Orange_Line_All_3_Eras_LEGO_Manual.png",
+                "docs/scorecards/Orange_Line_All_3_Eras_Adherence_Scorecard.md",
+            ],
+            "STLs_Era1_01100": ["stl/orange_line/era1_01100/*.stl"],
+            "STLs_Era2_01200": ["stl/orange_line/era2_01200/*.stl"],
+            "STLs_Era3_01400": ["stl/orange_line/era3_01400/*.stl"],
+            "Laser_Cuts": ["laser_cuts/12_Orange_Line_All_Eras/*"],
+            "Renders": ["renders/expansion/orange_*.png"],
+        },
+        "13_Mattapan_Trolley_and_Platform": {
+            "_root_files": [
+                "docs/per_object/13_Mattapan_Trolley_and_Platform_GUIDE.md",
+                "docs/manuals/13_Mattapan_Trolley_and_Platform_LEGO_Manual.pdf",
+                "docs/manuals/13_Mattapan_Trolley_and_Platform_LEGO_Manual.png",
+                "docs/scorecards/Mattapan_High_Speed_Line_Adherence_Scorecard.md",
+            ],
+            "STLs_Era1_MTA_PCC_3003": [
+                "stl/mattapan_trolley/era1_mta_pcc/*.stl",
+                "stl/mattapan_trolley/mattapan_trolley_pole_black.stl",
+            ],
+            "STLs_Era2_MBTA_Green_PCC_3268": [
+                "stl/mattapan_trolley/era2_mbta_green_pcc/*.stl",
+                "stl/mattapan_trolley/mattapan_trolley_pole_black.stl",
+            ],
+            "STLs_Era3_Heritage_PCC_3263": [
+                "stl/mattapan_trolley/era3_heritage_pcc/*.stl",
+                "stl/mattapan_trolley/mattapan_trolley_pole_black.stl",
+            ],
+            "STLs_Raised_Boarding_Platform": ["stl/mattapan_trolley/platform/*.stl"],
+            "Laser_Cuts": ["laser_cuts/13_Mattapan_Trolley_and_Platform/*"],
+            "Renders": ["renders/expansion/mattapan_*.png"],
+        },
+        "14_Commuter_Rail_All_Eras": {
+            "_root_files": [
+                "docs/per_object/14_Commuter_Rail_All_3_Eras_GUIDE.md",
+                "docs/manuals/14_Commuter_Rail_All_3_Eras_LEGO_Manual.pdf",
+                "docs/manuals/14_Commuter_Rail_All_3_Eras_LEGO_Manual.png",
+                "docs/scorecards/Commuter_Rail_All_3_Eras_Adherence_Scorecard.md",
+            ],
+            "STLs_Era1_F40PH_and_Single_Coach": ["stl/commuter_rail/era1_f40ph_single/*.stl"],
+            "STLs_Era2_GP40MC_and_Kawasaki": ["stl/commuter_rail/era2_gp40mc_kawasaki/*.stl"],
+            "STLs_Era3_HSP46_and_Rotem": ["stl/commuter_rail/era3_hsp46_rotem/*.stl"],
+            "Laser_Cuts": ["laser_cuts/14_Commuter_Rail_All_Eras/*"],
+            "Renders": ["renders/expansion/cr_*.png"],
         },
     }
 
@@ -282,11 +355,12 @@ def main():
     upload_jobs = []
     skipped = 0
 
-    # Top-level files placed right inside MBTA_Train_Diorama/
+    # Top-level files placed right inside MBTA_Train_Diorama/ (always refreshed in-place!)
     for fp in expand_files(TOP_LEVEL_FILES):
         bn = os.path.basename(fp)
         if bn in existing_top:
-            skipped += 1
+            run_gdrive(["mutate", "update", existing_top[bn]["id"], fp], expect_json=False, retries=3)
+            print(f"  Updated top-level file in-place: {bn}")
         else:
             upload_jobs.append((fp, root_id, f"{ROOT_FOLDER_NAME}/{bn}"))
 
