@@ -67,10 +67,17 @@ def get_or_create_folder(name, parent_id=None, existing_map=None):
     return fid
 
 
+CART_BUILDER_HTML = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/581d37e2-9a30-4c32-bfa8-92bece2f07f3/mbta_cart_builder.html"
+
+TOP_LEVEL_FILES = [
+    "docs/00_README_START_HERE.md",
+]
+
+
 def expand_files(patterns):
     files = []
     for pat in patterns:
-        full = os.path.join(ROOT, pat)
+        full = pat if os.path.isabs(pat) else os.path.join(ROOT, pat)
         if any(ch in pat for ch in "*?["):
             files.extend(sorted(glob.glob(full)))
         elif os.path.isfile(full):
@@ -93,6 +100,11 @@ def upload_one(filepath, parent_id):
 def build_tree_spec():
     return {
         "01_Green_Line_Train_3656": {
+            "_root_files": [
+                "docs/per_object/01_Green_Line_Train_3656_GUIDE.md",
+                "docs/manuals/01_Green_Line_3656_LEGO_Manual.pdf",
+                "docs/manuals/01_Green_Line_3656_LEGO_Manual.png",
+            ],
             "STLs": [
                 "stl/body_green/*.stl",
                 "stl/body_white/*.stl",
@@ -101,7 +113,11 @@ def build_tree_spec():
                 "stl/drivetrain_and_chassis/*.stl",
                 "stl/holiday_accessories/*.stl",
             ],
-            "Laser_Cuts": ["laser_cuts/01_Green_Line_Train_3656/*"],
+            "Laser_Cuts": [
+                "laser_cuts/01_Green_Line_Train_3656/*",
+                "laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.svg",
+                "laser/mbta_t7_ho_windows_1.5mm_smoked_acrylic.dxf",
+            ],
             "Decals": ["renders/mbta_green_line_decal_sheet_300dpi.png"],
             "Renders": [
                 "renders/01_train_assembled_iso.png",
@@ -113,6 +129,11 @@ def build_tree_spec():
             ],
         },
         "02_Red_Line_Train": {
+            "_root_files": [
+                "docs/per_object/02_Red_Line_Train_GUIDE.md",
+                "docs/manuals/02_Red_Line_Train_LEGO_Manual.pdf",
+                "docs/manuals/02_Red_Line_Train_LEGO_Manual.png",
+            ],
             "STLs": ["stl/red_line_train/*.stl"],
             "Laser_Cuts": ["laser_cuts/02_Red_Line_Train/*"],
             "Decals": ["renders/mbta_red_line_decal_sheet_300dpi.png"],
@@ -122,6 +143,11 @@ def build_tree_spec():
             ],
         },
         "03_BC_Shuttle_Bus": {
+            "_root_files": [
+                "docs/per_object/03_BC_Shuttle_Bus_GUIDE.md",
+                "docs/manuals/03_BC_Shuttle_Bus_LEGO_Manual.pdf",
+                "docs/manuals/03_BC_Shuttle_Bus_LEGO_Manual.png",
+            ],
             "STLs": [
                 "stl/bc_shuttle_bus/*.stl",
                 "stl/stations_and_bridge/bc_bus_stop_sign.stl",
@@ -134,6 +160,11 @@ def build_tree_spec():
             ],
         },
         "04_MBTA_Yellow_Bus_2085": {
+            "_root_files": [
+                "docs/per_object/04_MBTA_Yellow_Bus_2085_GUIDE.md",
+                "docs/manuals/04_MBTA_Yellow_Bus_2085_LEGO_Manual.pdf",
+                "docs/manuals/04_MBTA_Yellow_Bus_2085_LEGO_Manual.png",
+            ],
             "STLs": ["stl/mbta_yellow_bus/*.stl"],
             "Laser_Cuts": ["laser_cuts/04_MBTA_Yellow_Bus_2085/*"],
             "Renders": [
@@ -143,6 +174,11 @@ def build_tree_spec():
             ],
         },
         "05_Reservoir_Station_Busway": {
+            "_root_files": [
+                "docs/per_object/05_Reservoir_Station_Busway_GUIDE.md",
+                "docs/manuals/05_Reservoir_Station_Busway_LEGO_Manual.pdf",
+                "docs/manuals/05_Reservoir_Station_Busway_LEGO_Manual.png",
+            ],
             "STLs": ["stl/stations_and_bridge/station_reservoir_*.stl"],
             "Laser_Cuts": ["laser_cuts/05_Reservoir_Station_Busway/*"],
             "Renders": [
@@ -151,6 +187,11 @@ def build_tree_spec():
             ],
         },
         "06_Longwood_Station": {
+            "_root_files": [
+                "docs/per_object/06_Longwood_Station_GUIDE.md",
+                "docs/manuals/06_Longwood_Station_LEGO_Manual.pdf",
+                "docs/manuals/06_Longwood_Station_LEGO_Manual.png",
+            ],
             "STLs": [
                 "stl/stations_and_bridge/station_longwood_platform.stl",
                 "stl/stations_and_bridge/station_longwood_shelter.stl",
@@ -160,6 +201,11 @@ def build_tree_spec():
             "Laser_Cuts": ["laser_cuts/06_Longwood_Station/*"],
         },
         "07_Fenway_Station_and_Bridge": {
+            "_root_files": [
+                "docs/per_object/07_Fenway_Station_and_Bridge_GUIDE.md",
+                "docs/manuals/07_Fenway_Station_and_Bridge_LEGO_Manual.pdf",
+                "docs/manuals/07_Fenway_Station_and_Bridge_LEGO_Manual.png",
+            ],
             "STLs": [
                 "stl/stations_and_bridge/fenway_bridge_catenary_gantry.stl",
                 "stl/stations_and_bridge/fenway_bridge_deck.stl",
@@ -175,6 +221,11 @@ def build_tree_spec():
             "Renders": ["renders/19_fenway_bridge_and_longwood_closeup.png"],
         },
         "08_Longfellow_Bridge": {
+            "_root_files": [
+                "docs/per_object/08_Longfellow_Bridge_GUIDE.md",
+                "docs/manuals/08_Longfellow_Bridge_LEGO_Manual.pdf",
+                "docs/manuals/08_Longfellow_Bridge_LEGO_Manual.png",
+            ],
             "STLs": ["stl/longfellow_bridge/*.stl"],
             "Laser_Cuts": ["laser_cuts/08_Longfellow_Bridge/*"],
             "Renders": [
@@ -185,6 +236,11 @@ def build_tree_spec():
             ],
         },
         "09_Track_and_Baseplate": {
+            "_root_files": [
+                "docs/per_object/09_Track_and_Baseplate_GUIDE.md",
+                "docs/manuals/09_Track_and_Baseplate_LEGO_Manual.pdf",
+                "docs/manuals/09_Track_and_Baseplate_LEGO_Manual.png",
+            ],
             "STLs": ["stl/track/*.stl"],
             "Laser_Cuts": ["laser_cuts/09_Track_and_Baseplate/*"],
             "Renders": [
@@ -194,9 +250,14 @@ def build_tree_spec():
         },
         "10_Docs_and_Build_Guides": {
             "_root_files": [
+                "docs/00_*.md",
                 "docs/*.md",
                 "renders/07_wiring_schematic.png",
                 "renders/10_lego_assembly_manual.png",
+                CART_BUILDER_HTML,
+            ],
+            "Firmware": [
+                "firmware/green_line_shuttle/*",
             ],
         },
     }
@@ -220,6 +281,14 @@ def main():
 
     upload_jobs = []
     skipped = 0
+
+    # Top-level files placed right inside MBTA_Train_Diorama/
+    for fp in expand_files(TOP_LEVEL_FILES):
+        bn = os.path.basename(fp)
+        if bn in existing_top:
+            skipped += 1
+        else:
+            upload_jobs.append((fp, root_id, f"{ROOT_FOLDER_NAME}/{bn}"))
 
     for obj_name, submap in spec.items():
         obj_id = get_or_create_folder(obj_name, parent_id=root_id, existing_map=existing_top)
