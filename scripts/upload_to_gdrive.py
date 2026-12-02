@@ -347,10 +347,16 @@ def build_tree_spec():
             "_root_files": [
                 "print_plates/00_4_PRINTER_FARM_RUN_SHEET.md",
                 "print_plates/MBTA_Prusa_Farm_Config_Bundle.ini",
+                "print_plates/Speed_Test_MaxPack_AnyColor/00_SPEED_TEST_MAXPACK_GUIDE.md",
+                "print_plates/Speed_Test_MaxPack_AnyColor/MBTA_Speed_Test_Draft_Profile.ini",
             ],
             "MK3S_MK4_250x210": ["print_plates/MK3S_MK4_250x210/*.3mf"],
             "MINI_180x180": ["print_plates/MINI_180x180/*.3mf"],
             "Layout_Maps": ["print_plates/Layout_Maps/*.png"],
+            "Speed_Test_Starter_Plates": ["print_plates/Speed_Test_MaxPack_AnyColor/Quick_Starter_Test_Plates/*.3mf"],
+            "Speed_Test_MaxPack_MK3S_MK4": ["print_plates/Speed_Test_MaxPack_AnyColor/MK3S_MK4_250x210/*.3mf"],
+            "Speed_Test_MaxPack_MINI": ["print_plates/Speed_Test_MaxPack_AnyColor/MINI_180x180/*.3mf"],
+            "Speed_Test_Layout_Maps": ["print_plates/Speed_Test_MaxPack_AnyColor/Layout_Maps/*.png"],
         },
         "16_Kendall_Square_Google_Campus_OPTIONS": {
             "_root_files": [
