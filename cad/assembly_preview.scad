@@ -473,19 +473,25 @@ module d_branch_full_diorama() {
     color(col_led_warm)
         translate([858.5, -19.5, 53.8]) cube([9.0, 66.0, 1.0]);
 
-    // 4B. AUTHENTIC FENWAY SOUTH-EAST 180° WRAPPING PLASTIC-COVERED STAIRCASE (X = 892..946, Y = -57.5..-18.5)!
-    //     Wraps down from Park Drive South-East Sidewalk (Z=60.5) -> Mid-Landing (Z=35.4) -> Trackside Arrival (Z=10.2)!
-    color(col_concrete)
-        translate([892.0, -57.5, 0]) fenway_bridge_stairs();
-    //     Warm interior LED glow inside the wrapping mid-landing illuminating the translucent plastic cover!
-    color(col_led_warm)
-        translate([892.0 + 44.0, -57.5 + 15.5, 36.2]) cube([5.0, 8.0, 1.5]);
-    //     Dark Charcoal Structural Steel Arch Frame Ribs wrapping the canopy!
-    color(col_charcoal)
-        translate([892.0, -57.5, 0]) fenway_stairs_canopy_ribs_only();
-    //     Iconic Translucent Curved Polycarbonate/Plastic Staircase Cover wrapping BOTH flights & turnaround!
-    color([0.74, 0.86, 0.92, 0.52])
-        translate([892.0, -57.5, 0]) fenway_stairs_plastic_cover();
+    // 4B. PHOTO-EXACT FENWAY SOUTH-EAST CORRUGATED-PLASTIC STAIRCASE + FLAT CORRUGATED ROOF (X = 892..942, Y = -45..-19)!
+    //     Compact 180° switchback w/ weathered yellowed corrugated plastic parapet wrap & open-air flat steel roof!
+    color([0.32, 0.34, 0.36])
+        translate([892.0, -45.0, 0]) fenway_bridge_stairs();
+    //     Weathered translucent yellowish-cream corrugated fiberglass/plastic side panels (exact match to photos!)
+    color([0.84, 0.80, 0.56, 0.82])
+        translate([892.0, -45.0, 0]) fenway_stairs_plastic_panels_preview();
+    //     Flat/sloped L-shaped silver-gray corrugated metal roof canopy snapped cleanly onto vertical steel posts!
+    color(col_silver)
+        translate([892.0, -45.0, 0]) fenway_stairs_canopy_roof();
+    //     Glowing white overhead ceiling downlights under top landing & turnaround roof (visible in Street View!)
+    color(col_led_warm) {
+        translate([892.0 + 3.5,  -45.0 + 5.2, 78.4]) cube([2.4, 2.4, 0.6]);
+        translate([892.0 + 41.5, -45.0 + 5.5, 53.3]) cube([2.4, 2.4, 0.6]);
+        translate([892.0 + 41.5, -45.0 + 18.0, 53.3]) cube([2.4, 2.4, 0.6]);
+    }
+    //     Tall Park Drive sidewalk MBTA "(T)" Lollipop Sign right on SW corner of top stair landing (visible in Street View!)
+    color(col_white)
+        translate([893.2, -46.6, 60.5]) rotate([90, 0, 0]) mbta_t_lollipop_sign();
 
     // 5. OUR 1:87 HO #3656 GREEN LINE TROLLEY EMERGING STRAIGHT OUT OF EXTENDED RESERVOIR TUNNEL & OVERPASS!
     translate([252.0, 0, rail_top_z])

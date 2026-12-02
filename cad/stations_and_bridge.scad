@@ -476,16 +476,16 @@ module fenway_bridge_pier() {
     }
 }
 
-// 6b. Park Drive Riveted Plate-Girder Overpass Deck w/ South-East Wrapping Stairway Gateway!
+// 6b. Park Drive Riveted Plate-Girder Overpass Deck w/ Photo-Exact South-East Stairway Gateway!
 module fenway_bridge_deck() {
     deck_x   = 58.0;
     span_y   = 152.0; // Extended to 152mm (world Y=-62..+90) so full 140mm 1:87 HO MBTA Yellow Bus fits cleanly atop!
     deck_t   = 6.0;
     rail_h_b = 11.0;
 
-    // SOUTH-EAST (+X, -Y) sidewalk pedestrian staircase gateway opening: Y_local = 4.5 .. 19.5 (world Y = -57.5 .. -42.5!)
-    stair_y0 = 4.5;
-    stair_y1 = 19.5;
+    // SOUTH-EAST (+X, -Y) sidewalk pedestrian staircase gateway opening: Y_local = 17.0 .. 30.0 (world Y = -45.0 .. -32.0!)
+    stair_y0 = 17.0;
+    stair_y1 = 30.0;
 
     difference() {
         union() {
@@ -525,8 +525,8 @@ module fenway_bridge_deck() {
                     cube([1.5, 1.4, rail_h_b - 2.6]);
             }
 
-            // EAST (+X) Bridge Balustrade Railing w/ OPEN SOUTH-EAST STAIR GATEWAY (Y = 4.5..19.5 -> world Y = -57.5..-42.5)!
-            for (sy = [0.4, stair_y1 + 0.4, 52.0, 88.0, 120.0, span_y - 5.0]) {
+            // EAST (+X) Bridge Balustrade Railing w/ OPEN SOUTH-EAST STAIR GATEWAY (Y = 17..30 -> world Y = -45..-32)!
+            for (sy = [0.8, stair_y0 - 4.0, stair_y1 + 0.4, 62.0, 96.0, 126.0, span_y - 5.0]) {
                 translate([deck_x - 4.2, sy, deck_t + 1.2]) {
                     cube([3.6, 4.0, rail_h_b + 1.2]);
                     hull() {
@@ -534,6 +534,13 @@ module fenway_bridge_deck() {
                         translate([ 0.3,  0.3, rail_h_b + 1.8]) cube([3.0, 3.4, 0.2]);
                     }
                 }
+            }
+            // South section of East rail BEFORE stair gateway (Y = 2.0 .. stair_y0 - 1.5)
+            translate([deck_x - 3.3, 2.0, deck_t + 2.4])           cube([1.8, stair_y0 - 3.5, 1.5]);
+            translate([deck_x - 3.3, 2.0, deck_t + rail_h_b - 0.3]) cube([1.8, stair_y0 - 3.5, 1.8]);
+            for (by = [6.5 : 4.2 : stair_y0 - 4.5]) {
+                translate([deck_x - 3.15, by, deck_t + 3.0])
+                    cube([1.5, 1.4, rail_h_b - 2.6]);
             }
             // Main north-of-stair-gate east rail (Y = stair_y1 + 2.0 .. span_y - 2.0)
             translate([deck_x - 3.3, stair_y1 + 2.0, deck_t + 2.4])           cube([1.8, span_y - stair_y1 - 4.0, 1.5]);
@@ -572,294 +579,263 @@ module fenway_bridge_deck() {
 }
 
 // =============================================================================
-// 6c. AUTHENTIC FENWAY STATION SOUTH-EAST WRAPPING SWITCHBACK STAIRCASE (v6.7!)
-//     Sits on the SOUTH-EAST side of Park Drive Bridge (world X = 892..946, Y = -57.5..-18.5)!
-//     - Upper Flight (local Y = 0..15 -> world Y = -57.5..-42.5): descends EAST from Park Drive
-//       East Sidewalk (Z = 60.5mm) down to the Mid-Level 180° Wrap Landing (Z = 35.4mm)
-//     - Mid-Level 180° Wrapping Turnaround Landing (X = 39..54, Y = 0..39, Z = 35.4mm)
-//     - Lower Flight (local Y = 24..39 -> world Y = -33.5..-18.5): wraps back WEST from Mid-Landing
-//       down to the South-East Concrete Platform Landing (Z = 10.2mm, X = 7..12 -> world X = 899..904)
-//       clearing the Front Bridge Pier east wing-wall (X = 891.5..898.5) AND track/train completely!
-//     - Prints 100% FLAT on Z=0 on Prusa MINI+ with ZERO supports! (54 x 39.5 x 62.3mm)
+// 6c. PHOTO-EXACT FENWAY STATION SOUTH-EAST CORRUGATED-PLASTIC STAIRCASE (v6.8!)
+//     Calibrated directly to real Fenway Street View & Google Earth photos:
+//     - Compact double-wide 180° switchback tower tucked right beside the tracks on the
+//       SOUTH-EAST side of Park Drive Bridge (world X = 892..942, Y = -45.0..-19.0)!
+//     - Iconic vertical corrugated translucent yellowed plastic/fiberglass parapet walls
+//       wrapping around the top landing, sloped upper flight, turnaround landing, & lower
+//       enclosure — WIDE OPEN AIR between the plastic railing panels and the flat roof!
+//     - Slim vertical square steel corner & mid canopy posts rising straight UP to carry
+//       the snap-on flat/sloped L-shaped corrugated metal roof canopy!
+//     - 45°-angled open clearance arch under the upper landing slides right over the Front
+//       Bridge Pier east wing-wall (ZERO collision, ZERO supports, prints FLAT on Z=0)!
 // =============================================================================
 module fenway_bridge_stairs() {
-    st_l     = 54.0;  // Local X = 0..54 (world X = 892..946)
-    st_tot_w = 39.0;  // Local Y = 0..39 (world Y = -57.5..-18.5 -> 3.15mm clear of train!)
-    fl_w     = 15.0;  // Each wrapping flight corridor width (Upper Y=0..15, Lightwell Y=15..24, Lower Y=24..39!)
-    z_bot    = 10.2;  // Exact platform / trackside arrival landing height
-    z_mid    = 35.4;  // Mid-level 180° wrap turnaround landing height
+    st_l     = 50.0;  // Local X = 0..50 (world X = 892..942)
+    st_tot_w = 26.0;  // Compact side-by-side double-wide tower (world Y = -45.0..-19.0 -> 3.65mm clear of train!)
+    fl_w     = 12.5;  // Upper Flight Y=0..12.5, Center Divider Y=12.5..13.5, Lower Flight Y=13.5..26.0!
+    z_bot    = 10.2;  // Exact platform / trackside level
+    z_mid    = 35.4;  // Mid-level 180° turnaround landing height
     z_top    = 60.5;  // Exact Park Drive East bridge sidewalk height
-    x_hi0    =  5.0;  // Upper landing X = 0..5 (meets Park Drive East sidewalk dead-flush at X=0!)
-    x_lo0    =  7.5;  // Lower landing start X = 7.5 (world X = 899.5 -> clears Front Pier east wing-wall 898.5!)
-    x_lo1    = 12.5;  // Lower step foot X = 12.5
-    x_land1  = 39.0;  // Mid turnaround landing X = 39..54
-    n_fl     =  7;    // 7 crisp 3D concrete steps per flight (14 steps total!)
+    x_hi0    =  9.0;  // Top Park Drive entry landing X = 0..9 (matches real photo flat top bay!)
+    x_lo0    =  8.0;  // Lower landing start X = 8.0 (world X = 900 -> clears Front Pier wing-wall 898.5!)
+    x_lo1    = 13.0;  // Lower step foot X = 13.0
+    x_land1  = 35.5;  // Mid turnaround landing X = 35.5..50.0 (matches real photo L-shaped turnaround!)
+    n_fl     =  7;    // 7 crisp 3D steps per flight (14 steps total!)
     dx_hi    = (x_land1 - x_hi0) / n_fl;
     dx_lo    = (x_land1 - x_lo1) / n_fl;
     dz_lo    = (z_mid - z_bot) / n_fl;
     dz_hi    = (z_top - z_mid) / n_fl;
+    para_h   =  9.2;  // Waist-high corrugated fiberglass/plastic railing wrap height!
+    roof_clr = 18.5;  // Generous open-air headroom matching Street View photos!
 
     difference() {
         union() {
-            // 1. UPPER FLIGHT (local Y = 0..15 -> SOUTH side, world Y = -57.5..-42.5):
-            //    Climbs WEST from Mid Landing (X=39, Z=35.4) -> Park Drive East Sidewalk (X=0, Z=60.5)!
-            cube([x_hi0 + 0.5, fl_w, z_top]);
+            // 1. UPPER LANDING + OPEN-UNDERSIDE UPPER FLIGHT (Y = 0..12.5, descends EAST from Park Drive!)
+            //    Slim West support pier at X = 9.2..12.4 clears Front Bridge Pier east wing-wall (local X <= 6.5)!
+            translate([x_hi0 + 0.2, 0, 0])
+                cube([3.2, fl_w + 0.4, z_top - 3.5]);
+            //    Top landing supported by a crisp 45° gusset from the West support pier -> ZERO supports!
+            hull() {
+                translate([0, 0, z_top - 3.8])         cube([x_hi0 + 3.4, fl_w + 0.4, 3.8]);
+                translate([x_hi0 + 0.2, 0, z_top - 14.5]) cube([3.2, fl_w + 0.4, 1.0]);
+            }
+            //    Sleek sloped upper flight stringer (45° self-supporting underside -> WIDE OPEN AIR underneath!)
+            hull() {
+                translate([x_hi0 + 0.2, 0, z_top - 6.0])   cube([2.4, fl_w + 0.4, 5.5]);
+                translate([x_land1 - 0.8, 0, z_mid - 5.5]) cube([2.4, fl_w + 0.4, 5.5]);
+            }
+            //    Crisp 3D treads along upper flight
             for (s = [0 : n_fl - 1]) {
                 sx = x_hi0 + s * dx_hi;
                 sh = z_top - s * dz_hi;
-                translate([sx - 0.1, 0, 0])
-                    cube([dx_hi + 0.4, fl_w, sh]);
-            }
-            // Low concrete mounting curbs along Upper Flight sides (seat the wrapping plastic canopy!)
-            for (sy = [0.0, fl_w - 1.8]) {
-                hull() {
-                    translate([0.0, sy, 0])           cube([x_hi0 + 0.5, 1.8, z_top + 1.8]);
-                    translate([x_land1 - 1.0, sy, 0]) cube([2.0, 1.8, z_mid + 1.8]);
-                }
+                translate([sx - 0.1, 0, sh - 5.2])
+                    cube([dx_hi + 0.5, fl_w + 0.4, 5.2]);
             }
 
-            // 2. MID-LEVEL 180° WRAPPING TURNAROUND LANDING (X = 39..54, Y = 0..39, Z = 35.4)!
+            // 2. MID-LEVEL 180° TURNAROUND LANDING (X = 35.5..50.0, Y = 0..26.0, Z = 0..35.4)
+            //    Wrapped down to ground with vertical corrugated enclosure panels just like Street View!
             translate([x_land1 - 0.4, 0, 0])
                 cube([st_l - x_land1 + 0.4, st_tot_w, z_mid]);
-            // Perimeter concrete curb around the wrapping turnaround box (seats plastic wrap hood!)
-            translate([st_l - 1.8, 0, z_mid - 0.2])                 cube([1.8, st_tot_w, 2.0]);
-            translate([x_land1 - 0.4, 0, z_mid - 0.2])              cube([st_l - x_land1 + 0.4, 1.8, 2.0]);
-            translate([x_land1 - 0.4, st_tot_w - 1.8, z_mid - 0.2]) cube([st_l - x_land1 + 0.4, 1.8, 2.0]);
 
-            // 3. LOWER FLIGHT (local Y = 24..39 -> TRACKSIDE, world Y = -33.5..-18.5):
-            //    Descends WEST from Mid Landing (X=39, Z=35.4) -> Trackside Concrete Platform Landing (X=7.5..12.5, Z=10.2)!
+            // 3. LOWER FLIGHT (Y = 13.5..26.0, North/Trackside -> descends WEST from Mid Landing to Platform!)
             translate([x_lo0, st_tot_w - fl_w, 0])
                 cube([x_lo1 - x_lo0 + 0.5, fl_w, z_bot]);
-            // Tactile yellow safety edge bump strip along trackside (+Y) edge of arrival landing!
-            translate([x_lo0, st_tot_w - 2.2, z_bot - 0.2])
-                cube([x_lo1 - x_lo0, 2.2, 0.8]);
             for (s = [0 : n_fl - 1]) {
                 sx = x_lo1 + s * dx_lo;
                 sh = z_bot + (s + 1) * dz_lo;
                 translate([sx - 0.1, st_tot_w - fl_w, 0])
                     cube([dx_lo + 0.4, fl_w, sh]);
             }
-            // Low concrete mounting curbs along Lower Flight sides (seat the wrapping plastic canopy!)
-            for (sy = [st_tot_w - fl_w, st_tot_w - 1.8]) {
-                hull() {
-                    translate([x_lo1 - 0.8, sy, 0])   cube([2.0, 1.8, z_bot + 1.8]);
-                    translate([x_land1 - 1.0, sy, 0]) cube([2.0, 1.8, z_mid + 1.8]);
-                }
+
+            // 4. ICONIC WRAPPING CORRUGATED PLASTIC/FIBERGLASS PARAPET WALLS (waist-high around all sides!)
+            //    South outer wall (-Y = 0): flat top landing -> sloped upper flight -> flat mid turnaround!
+            translate([0, 0, z_top - 0.4])             cube([x_hi0 + 0.4, 1.5, para_h + 0.4]);
+            hull() {
+                translate([x_hi0 - 0.4, 0, z_top - 0.4])  cube([1.4, 1.5, para_h + 0.4]);
+                translate([x_land1 - 0.4, 0, z_mid - 0.4]) cube([1.4, 1.5, para_h + 0.4]);
+            }
+            translate([x_land1 - 0.4, 0, z_mid - 0.4]) cube([st_l - x_land1 + 0.4, 1.5, para_h + 0.4]);
+            //    East turnaround outer wall (+X = st_l): full width Y = 0..26!
+            translate([st_l - 1.5, 0, z_mid - 0.4])    cube([1.5, st_tot_w, para_h + 0.4]);
+            //    North trackside outer wall (+Y = st_tot_w): flat turnaround -> sloped lower flight!
+            translate([x_land1 - 0.4, st_tot_w - 1.5, z_mid - 0.4]) cube([st_l - x_land1 + 0.4, 1.5, para_h + 0.4]);
+            hull() {
+                translate([x_land1 - 0.4, st_tot_w - 1.5, z_mid - 0.4]) cube([1.4, 1.5, para_h + 0.4]);
+                translate([x_lo1 - 0.6,   st_tot_w - 1.5, z_bot - 0.4]) cube([1.4, 1.5, para_h + 0.4]);
+            }
+            //    Inner center flight divider railing (Y = fl_w = 12.5..13.7) separating Upper & Lower flights!
+            translate([0, fl_w - 0.2, z_top - 0.4]) cube([x_hi0 + 0.4, 1.3, para_h + 0.4]);
+            hull() {
+                translate([x_hi0 - 0.4, fl_w - 0.2, z_top - 0.4])  cube([1.4, 1.3, para_h + 0.4]);
+                translate([x_land1 - 0.4, fl_w - 0.2, z_mid - 0.4]) cube([1.4, 1.3, para_h + 0.4]);
             }
 
-            // 4. Clean Granite Masonry Relief on visible Front South (-Y) Upper Flight & Turnaround wall!
-            intersection() {
-                stone_courses_front(st_l - 1.0, z_top - 2.0, -0.45, block_w=9.5, block_h=4.8, relief=0.45);
-                union() {
-                    hull() {
-                        translate([1.0, -1.0, 2.0])      cube([x_hi0, 2.0, z_top - 2.0]);
-                        translate([x_land1, -1.0, 2.0])  cube([1.0, 2.0, z_mid - 2.0]);
-                    }
-                    translate([x_land1, -1.0, 2.0]) cube([st_l - x_land1 - 1.0, 2.0, z_mid - 2.5]);
+            // 5. FINE VERTICAL CORRUGATED PLASTIC PANEL RIBS along South (-Y), East (+X), & North (+Y) faces!
+            for (rx = [1.5 : 2.2 : st_l - 1.5]) {
+                // South face corrugation ribs matching the waist-high parapet & turnaround tower
+                rz_top_s = (rx <= x_hi0) ? (z_top + para_h - 0.4)
+                         : (rx <= x_land1) ? (z_top + para_h - 0.4 - (rx - x_hi0)/(x_land1 - x_hi0)*(z_top - z_mid))
+                         : (z_mid + para_h - 0.4);
+                rz_bot_s = (rx < x_hi0) ? (z_top - 3.0)
+                         : (rx < x_land1) ? (z_top - 4.8 - (rx - x_hi0)/(x_land1 - x_hi0)*(z_top - z_mid))
+                         : 2.0;
+                if (rz_top_s > rz_bot_s + 2.0) {
+                    translate([rx, -0.45, rz_bot_s]) cube([0.85, 0.6, rz_top_s - rz_bot_s]);
                 }
+            }
+            // East turnaround face vertical corrugation ribs (matches Street View behind STOP sign!)
+            for (ry = [1.8 : 2.2 : st_tot_w - 1.8]) {
+                translate([st_l - 0.15, ry, 2.0]) cube([0.6, 0.85, z_mid + para_h - 2.4]);
+            }
+            // North trackside face vertical corrugation ribs
+            for (rx = [x_lo1 : 2.2 : st_l - 1.5]) {
+                rz_top_n = (rx <= x_land1) ? (z_bot + para_h - 0.4 + (rx - x_lo1)/(x_land1 - x_lo1)*(z_mid - z_bot))
+                         : (z_mid + para_h - 0.4);
+                translate([rx, st_tot_w - 0.15, 2.0]) cube([0.85, 0.6, rz_top_n - 2.0]);
+            }
+
+            // 6. SLIM VERTICAL STEEL CANOPY POSTS RISING INTO OPEN AIR (zero overhangs -> snaps into flat roof!)
+            //    Upper Landing & Sloped Flight South Posts (Y = 0.0) + Center Posts (Y = fl_w - 0.4)!
+            for (p = [[0.9, z_top], [x_hi0, z_top], [(x_hi0 + x_land1)/2, (z_top + z_mid)/2], [x_land1, z_mid], [st_l - 0.9, z_mid]]) {
+                px = p[0]; pz = p[1];
+                translate([px - 0.85, 0.0, pz + para_h - 1.0])
+                    cube([1.7, 1.7, (roof_clr - para_h) + 2.4]);
+                translate([px - 0.85, fl_w - 0.4, pz + para_h - 1.0])
+                    cube([1.7, 1.7, (roof_clr - para_h) + 2.4]);
+            }
+            //    Mid-Turnaround North Posts (Y = st_tot_w - 1.7) supporting the wider L-shaped turnaround roof!
+            for (px = [x_land1, st_l - 0.9]) {
+                translate([px - 0.85, st_tot_w - 1.7, z_mid + para_h - 1.0])
+                    cube([1.7, 1.7, (roof_clr - para_h) + 2.4]);
             }
         }
 
         // A. Self-Supporting 45°-Vaulted Weight-Saving Cavity under Mid-Turnaround Landing!
         hull() {
-            translate([x_land1 + 3.0, 6.0, -0.2])   cube([9.0, st_tot_w - 12.0, 18.0]);
-            translate([x_land1 + 6.0, 10.0, 27.0])  cube([3.0, st_tot_w - 20.0,  0.6]);
+            translate([x_land1 + 3.0, 4.0, -0.2])  cube([8.5, st_tot_w - 8.0, 16.0]);
+            translate([x_land1 + 6.0, 8.0, 24.0])  cube([2.5, st_tot_w - 16.0, 0.6]);
         }
 
-        // B. Hidden LED Wire Pass-Through Chimney into Mid-Landing (lights up translucent wrapping plastic canopy!)
-        translate([x_land1 + 7.5, st_tot_w/2, -0.2])
-            cylinder(d=5.2, h=z_mid + 1.0, $fn=18);
-        translate([x_lo0 - 0.5, st_tot_w/2 - 2.8, -0.1])
-            cube([x_land1 - x_lo0 + 9.0, 5.6, 3.6]);
-    }
-}
-
-// Helper: Curved Barrel-Vaulted Translucent Plastic Stair Canopy Cross-Section in YZ plane
-module fenway_canopy_arch_x(x_pos, y0, z_base, w=15.8, side_h=11.0, arch_h=6.4, inset=0.0, thick_x=0.6) {
-    wi = w - 2 * inset;
-    r  = wi / 2;
-    translate([x_pos, y0 + w/2, z_base]) {
-        // Lower vertical glazed sidewall section
-        translate([0, -wi/2, 0])
-            cube([thick_x, wi, side_h]);
-        // Smooth curved polycarbonate barrel-vault roof crown
-        intersection() {
-            translate([0, 0, side_h])
-                rotate([0, 90, 0])
-                    scale([arch_h / r, 1.0, 1.0])
-                        cylinder(r=r, h=thick_x, $fn=32);
-            translate([-0.2, -wi/2 - 0.5, side_h - 0.1])
-                cube([thick_x + 0.4, wi + 1.0, arch_h + 1.0]);
-        }
+        // B. Hidden LED Wire Chase underneath for optional warm canopy downlight
+        translate([x_lo0 - 0.5, st_tot_w/2 - 2.6, -0.1])
+            cube([st_l - x_lo0 - 4.0, 5.2, 3.4]);
     }
 }
 
 // =============================================================================
-// 6c-2. ICONIC FENWAY SOUTH-EAST WRAPPING TRANSLUCENT PLASTIC STAIRCASE COVER (v6.7!)
-//       Ribbed curved barrel-vaulted polycarbonate/acrylic enclosure wrapping around
-//       BOTH flights & the 180° south-east turnaround landing of fenway_bridge_stairs()!
-//       - Print in Translucent Clear PETG or Matte White PLA (glows with warm LED!)
-//       - Oriented FLAT on its East wall (rotate([0,-90,0])) -> both flights rise at
-//         <= 43° (< 45°!) like angled hollow arches -> ZERO SUPPORTS on Prusa MINI+!
+// 6c-2. PHOTO-EXACT FLAT/SLOPED L-SHAPED CORRUGATED METAL ROOF CANOPY (v6.8!)
+//       Matches Google Earth & Street View photos 1-to-1:
+//       - Flat corrugated metal roof over Park Drive top landing (X = 0..9, Y = 0..13.5)
+//       - Sloped corrugated roof angled cleanly down over upper flight (X = 9..35.5, Y = 0..13.5)
+//       - L-shaped double-wide flat corrugated roof over mid-turnaround (X = 35.5..50, Y = 0..26)
+//       - Underside snap-in sockets drop straight onto the slim steel posts of fenway_bridge_stairs()!
+//       - Prints 100% FLAT on its South fascia edge (rotate([90,0,0])) -> ZERO SUPPORTS!
 // =============================================================================
-module fenway_stairs_plastic_cover() {
-    st_l     = 54.0;
-    st_tot_w = 39.0;
-    fl_w     = 15.0;
-    cov_w    = 15.8;  // Overlaps concrete curbs cleanly by 0.4mm/side!
-    z_bot    = 10.2;
+module fenway_stairs_canopy_roof() {
+    st_l     = 50.0;
+    st_tot_w = 26.0;
+    fl_w     = 12.5;
     z_mid    = 35.4;
     z_top    = 60.5;
-    x_hi0    =  5.0;
-    x_lo1    = 12.5;
-    x_land1  = 39.0;
-    wall_t   =  1.35; // Crisp translucent shell wall thickness!
-    side_h   = 11.0;
-    arch_h   =  6.4;
+    x_hi0    =  9.0;
+    x_land1  = 35.5;
+    roof_clr = 18.5;
+    rt       =  2.2;  // Crisp roof slab + eaves fascia thickness
+    z_rt     = z_top + roof_clr; // 79.0mm flat top canopy height
+    z_rm     = z_mid + roof_clr; // 53.9mm flat turnaround canopy height
+    w_up     = fl_w + 2.4;       // 14.9mm overhanging upper roof width (Y = -0.8 .. 14.1)
+    w_full   = st_tot_w + 1.6;   // 27.6mm overhanging turnaround L-roof width (Y = -0.8 .. 26.8)
+    slope_deg = atan2(z_rt - z_rm, x_land1 - x_hi0);
 
     difference() {
         union() {
-            // 1. UPPER FLIGHT WRAPPING PLASTIC ARCH TUBE (South side Y=0..15: Park Drive X=0 -> Mid Landing X=39)!
+            // 1. Flat Horizontal Corrugated Roof over Top Park Drive Landing (X = -0.8 .. 9.6)
+            translate([-0.8, -0.8, z_rt])
+                cube([x_hi0 + 1.4, w_up, rt]);
+            // 2. Sloped Flat Corrugated Roof descending over Upper Flight (X = 9.0 .. 36.2)
             hull() {
-                fenway_canopy_arch_x(0.0,         -0.4, z_top + 0.2, cov_w, side_h, arch_h + 0.08, 0.0, 0.8);
-                fenway_canopy_arch_x(x_hi0 - 0.2, -0.4, z_top + 0.2, cov_w, side_h, arch_h + 0.08, 0.0, 0.8);
+                translate([x_hi0 - 0.6, -0.8, z_rt]) cube([1.4, w_up, rt]);
+                translate([x_land1 - 0.4, -0.8, z_rm]) cube([1.4, w_up, rt]);
+            }
+            // 3. L-Shaped Double-Wide Flat Corrugated Roof over 180° Mid-Turnaround (X = 34.8 .. 51.0, Y = -0.8 .. 26.8)!
+            translate([x_land1 - 0.7, -0.8, z_rm])
+                cube([st_l - x_land1 + 1.7, w_full, rt]);
+
+            // 4. Crisp Transverse Corrugated Metal Decking Ribs across Top of Roof (matches Google Earth photo!)
+            for (rx = [0.2 : 2.0 : x_hi0 - 0.4]) {
+                translate([rx, -0.6, z_rt + rt - 0.1]) cube([0.95, w_up - 0.4, 0.6]);
+            }
+            for (t = [0.06 : 0.065 : 0.94]) {
+                rx = x_hi0 + t * (x_land1 - x_hi0);
+                rz = z_rt * (1 - t) + z_rm * t;
+                translate([rx + 0.4, -0.6, rz + rt + 0.45])
+                    rotate([0, slope_deg, 0])
+                        translate([-0.45, 0, -0.3]) cube([0.95, w_up - 0.4, 0.95]);
+            }
+            for (rx = [x_land1 + 0.4 : 2.0 : st_l + 0.2]) {
+                translate([rx, -0.6, z_rm + rt - 0.1]) cube([0.95, w_full - 0.4, 0.6]);
+            }
+
+            // 5. Crisp Structural Steel Perimeter Eaves Fascia Apron (1.0mm down around roof edges!)
+            translate([-0.8, -0.8, z_rt - 0.9]) cube([x_hi0 + 1.4, 1.0, 1.2]);
+            translate([-0.8, -0.8 + w_up - 1.0, z_rt - 0.9]) cube([x_hi0 + 1.4, 1.0, 1.2]);
+            hull() {
+                translate([x_hi0 - 0.6, -0.8, z_rt - 0.9]) cube([1.4, 1.0, 1.2]);
+                translate([x_land1 - 0.4, -0.8, z_rm - 0.9]) cube([1.4, 1.0, 1.2]);
             }
             hull() {
-                fenway_canopy_arch_x(x_hi0 - 0.6, -0.4, z_top + 0.2, cov_w, side_h, arch_h, 0.0, 0.8);
-                fenway_canopy_arch_x(x_land1,     -0.4, z_mid + 0.2, cov_w, side_h, arch_h, 0.0, 0.8);
+                translate([x_hi0 - 0.6, -0.8 + w_up - 1.0, z_rt - 0.9]) cube([1.4, 1.0, 1.2]);
+                translate([x_land1 - 0.4, -0.8 + w_up - 1.0, z_rm - 0.9]) cube([1.4, 1.0, 1.2]);
             }
-
-            // 2. LOWER FLIGHT WRAPPING PLASTIC ARCH TUBE (Trackside Y=24..39: Mid Landing X=39 -> Arrival X=12)!
-            hull() {
-                fenway_canopy_arch_x(x_land1,     st_tot_w - fl_w - 0.4, z_mid + 0.2, cov_w, side_h, arch_h, 0.0, 0.8);
-                fenway_canopy_arch_x(x_lo1 - 0.8, st_tot_w - fl_w - 0.4, z_bot + 0.2, cov_w, side_h, arch_h, 0.0, 0.8);
-            }
-
-            // 3. MID-LEVEL 180° WRAPPING TURNAROUND CANOPY ENCLOSURE (X = 38.8..54.4, Y = -0.4..39.4)!
-            translate([x_land1 - 0.2, -0.4, z_mid + 0.2])
-                cube([st_l - x_land1 + 0.6, st_tot_w + 0.8, side_h]);
-            hull() {
-                fenway_canopy_arch_x(x_land1 - 0.2, -0.4,                  z_mid + 0.2, cov_w, side_h, arch_h, 0.0, st_l - x_land1 + 0.6);
-                fenway_canopy_arch_x(x_land1 - 0.2, st_tot_w - fl_w - 0.4, z_mid + 0.2, cov_w, side_h, arch_h, 0.0, st_l - x_land1 + 0.6);
-            }
-
-            // 4. EXTERIOR STRUCTURAL STEEL ARCH RIBS wrapping around Upper & Lower Flights + Mid Wrap Box!
-            for (t = [0.02, 0.24, 0.48, 0.72, 0.94]) {
-                rxh = x_hi0 + t * (x_land1 - x_hi0);
-                rxl = x_lo1 + t * (x_land1 - x_lo1);
-                rzh = z_top * (1 - t) + z_mid * t;
-                rzl = z_bot * (1 - t) + z_mid * t;
-                fenway_canopy_arch_x(rxh - 0.7, -0.9,                  rzh - 0.2, cov_w + 1.0, side_h + 0.3, arch_h + 0.7, 0.0, 1.4);
-                fenway_canopy_arch_x(rxl - 0.7, st_tot_w - fl_w - 0.9, rzl - 0.2, cov_w + 1.0, side_h + 0.3, arch_h + 0.7, 0.0, 1.4);
-            }
-            // Top Park Drive Entry Portal Arch Collar!
-            fenway_canopy_arch_x(-0.2, -1.0, z_top - 0.2, cov_w + 1.2, side_h + 0.4, arch_h + 0.9, 0.0, 1.8);
-            // Mid-Turnaround Wrap Structural Ribs
-            for (rx = [x_land1 + 0.2, x_land1 + 7.5, st_l - 0.8]) {
-                translate([rx, -0.9, z_mid + 0.2]) cube([1.4, st_tot_w + 1.8, side_h + 0.2]);
-                hull() {
-                    fenway_canopy_arch_x(rx, -0.9,                  z_mid + 0.2, cov_w + 1.0, side_h + 0.3, arch_h + 0.7, 0.0, 1.4);
-                    fenway_canopy_arch_x(rx, st_tot_w - fl_w - 0.9, z_mid + 0.2, cov_w + 1.0, side_h + 0.3, arch_h + 0.7, 0.0, 1.4);
-                }
-            }
+            translate([x_land1 - 0.7, -0.8, z_rm - 0.9])             cube([st_l - x_land1 + 1.7, 1.0, 1.2]);
+            translate([x_land1 - 0.7, -0.8 + w_full - 1.0, z_rm - 0.9]) cube([st_l - x_land1 + 1.7, 1.0, 1.2]);
+            translate([st_l, -0.8, z_rm - 0.9])                      cube([1.0, w_full, 1.2]);
         }
 
-        // A. HOLLOW INTERIOR TUNNEL — UPPER FLIGHT (open entry portal at Park Drive East sidewalk X=0!)
-        hull() {
-            fenway_canopy_arch_x(-1.5,        -0.4, z_top - 1.0, cov_w, side_h + 1.2, arch_h, wall_t, 1.0);
-            fenway_canopy_arch_x(x_hi0 - 0.2, -0.4, z_top - 1.0, cov_w, side_h + 1.2, arch_h, wall_t, 1.0);
+        // A. Underside Snap-In Sockets engaging all 12 slim vertical steel posts of fenway_bridge_stairs()!
+        for (p = [[0.9, z_top], [x_hi0, z_top], [(x_hi0 + x_land1)/2, (z_top + z_mid)/2], [x_land1, z_mid], [st_l - 0.9, z_mid]]) {
+            px = p[0]; pz = p[1] + roof_clr;
+            translate([px - 1.05, -0.2, pz - 1.0])          cube([2.1, 2.1, 2.3]);
+            translate([px - 1.05, fl_w - 0.6, pz - 1.0])    cube([2.1, 2.1, 2.3]);
         }
-        hull() {
-            fenway_canopy_arch_x(x_hi0 - 0.4,   -0.4, z_top - 1.0, cov_w, side_h + 1.2, arch_h, wall_t, 1.0);
-            fenway_canopy_arch_x(x_land1 + 1.5, -0.4, z_mid - 1.0, cov_w, side_h + 1.2, arch_h, wall_t, 1.0);
+        for (px = [x_land1, st_l - 0.9]) {
+            translate([px - 1.05, st_tot_w - 1.9, z_rm - 1.0]) cube([2.1, 2.1, 2.3]);
         }
-
-        // B. HOLLOW INTERIOR TUNNEL — LOWER FLIGHT (open exit portal onto trackside arrival landing X=12!)
-        hull() {
-            fenway_canopy_arch_x(x_land1 + 1.5, st_tot_w - fl_w - 0.4, z_mid - 1.0, cov_w, side_h + 1.2, arch_h, wall_t, 1.0);
-            fenway_canopy_arch_x(x_lo1 - 2.5,   st_tot_w - fl_w - 0.4, z_bot - 1.0, cov_w, side_h + 1.2, arch_h, wall_t, 1.0);
-        }
-
-        // C. HOLLOW INTERIOR CAVITY — MID-LEVEL 180° TURNAROUND BOX
-        translate([x_land1 + 1.1, 1.05, z_mid - 1.2])
-            cube([st_l - x_land1 - 2.1, st_tot_w - 2.1, side_h + 1.45]);
-        hull() {
-            fenway_canopy_arch_x(x_land1 + 1.1, -0.4,                  z_mid - 0.15, cov_w, side_h + 0.45, arch_h, wall_t, st_l - x_land1 - 2.1);
-            fenway_canopy_arch_x(x_land1 + 1.1, st_tot_w - fl_w - 0.4, z_mid - 0.15, cov_w, side_h + 0.45, arch_h, wall_t, st_l - x_land1 - 2.1);
-        }
-
-        // D. Trim flat bottom planes cleanly (+0.12mm past base -> zero coplanar grazing faces -> 100% WT? YES!)
-        hull() {
-            translate([-2.0,          -1.8, z_top - 10.0]) cube([x_hi0 + 2.0, fl_w + 3.6, 10.35]);
-            translate([x_land1 + 1.0, -1.8, z_mid - 10.0]) cube([2.0,         fl_w + 3.6, 10.35]);
-        }
-        hull() {
-            translate([x_lo1 - 3.0,   st_tot_w - fl_w - 1.8, z_bot - 10.0]) cube([2.0, fl_w + 3.6, 10.35]);
-            translate([x_land1 + 1.0, st_tot_w - fl_w - 1.8, z_mid - 10.0]) cube([2.0, fl_w + 3.6, 10.35]);
-        }
-        translate([x_land1 - 1.0, -2.2, z_mid - 12.0])
-            cube([st_l - x_land1 + 4.0, st_tot_w + 4.4, 12.35]);
-
-        // E. Clean flat East back plane (X = st_l + 0.35) -> prints 100% FLAT on Z=0 when rotated -90° around Y!
-        translate([st_l + 0.35, -4.0, 0])
-            cube([10.0, st_tot_w + 8.0, z_top + 30.0]);
     }
 }
 
-// Preview-only helper: dark steel ribs matching fenway_stairs_plastic_cover() so renders show
-// crisp charcoal steel frame arches wrapping around the translucent plastic cover!
-module fenway_stairs_canopy_ribs_only() {
-    st_l     = 54.0;
-    st_tot_w = 39.0;
-    fl_w     = 15.0;
-    cov_w    = 15.8;
+// Preview-only helper: renders the weathered translucent yellowish-cream corrugated fiberglass/plastic
+// side parapet wrap panels matching the real Fenway photos!
+module fenway_stairs_plastic_panels_preview() {
+    st_l     = 50.0;
+    st_tot_w = 26.0;
+    fl_w     = 12.5;
     z_bot    = 10.2;
     z_mid    = 35.4;
     z_top    = 60.5;
-    x_hi0    =  5.0;
-    x_lo1    = 12.5;
-    x_land1  = 39.0;
-    side_h   = 11.0;
-    arch_h   =  6.4;
+    x_hi0    =  9.0;
+    x_lo1    = 13.0;
+    x_land1  = 35.5;
+    para_h   =  9.2;
 
-    difference() {
-        union() {
-            for (t = [0.02, 0.24, 0.48, 0.72, 0.94]) {
-                rxh = x_hi0 + t * (x_land1 - x_hi0);
-                rxl = x_lo1 + t * (x_land1 - x_lo1);
-                rzh = z_top * (1 - t) + z_mid * t;
-                rzl = z_bot * (1 - t) + z_mid * t;
-                fenway_canopy_arch_x(rxh - 0.75, -0.95,                  rzh + 0.2, cov_w + 1.1, side_h + 0.35, arch_h + 0.75, 0.0, 1.5);
-                fenway_canopy_arch_x(rxl - 0.75, st_tot_w - fl_w - 0.95, rzl + 0.2, cov_w + 1.1, side_h + 0.35, arch_h + 0.75, 0.0, 1.5);
-            }
-            fenway_canopy_arch_x(-0.25, -1.05, z_top + 0.2, cov_w + 1.3, side_h + 0.45, arch_h + 0.95, 0.0, 1.9);
-            for (rx = [x_land1 + 0.15, x_land1 + 7.45, st_l - 0.85]) {
-                translate([rx, -0.95, z_mid + 0.2]) cube([1.5, st_tot_w + 1.9, side_h + 0.25]);
-                hull() {
-                    fenway_canopy_arch_x(rx, -0.95,                  z_mid + 0.2, cov_w + 1.1, side_h + 0.35, arch_h + 0.75, 0.0, 1.5);
-                    fenway_canopy_arch_x(rx, st_tot_w - fl_w - 0.95, z_mid + 0.2, cov_w + 1.1, side_h + 0.35, arch_h + 0.75, 0.0, 1.5);
-                }
-            }
-        }
-        // Hollow out interior & East window opening so only crisp dark steel arch ribs remain!
-        hull() {
-            fenway_canopy_arch_x(-1.5,        -0.4, z_top - 1.0, cov_w, side_h + 1.1, arch_h, 0.1, 1.0);
-            fenway_canopy_arch_x(x_hi0 - 0.2, -0.4, z_top - 1.0, cov_w, side_h + 1.1, arch_h, 0.1, 1.0);
-        }
-        hull() {
-            fenway_canopy_arch_x(x_hi0 - 0.4,   -0.4, z_top - 1.0, cov_w, side_h + 1.1, arch_h, 0.1, 1.0);
-            fenway_canopy_arch_x(x_land1 + 1.5, -0.4, z_mid - 1.0, cov_w, side_h + 1.1, arch_h, 0.1, 1.0);
-        }
-        hull() {
-            fenway_canopy_arch_x(x_land1 + 1.5, st_tot_w - fl_w - 0.4, z_mid - 1.0, cov_w, side_h + 1.1, arch_h, 0.1, 1.0);
-            fenway_canopy_arch_x(x_lo1 - 2.5,   st_tot_w - fl_w - 0.4, z_bot - 1.0, cov_w, side_h + 1.1, arch_h, 0.1, 1.0);
-        }
-        translate([x_land1 - 0.5, 0.8, z_mid - 1.0])
-            cube([st_l - x_land1 + 3.0, st_tot_w - 1.6, side_h + 1.1]);
-        hull() {
-            fenway_canopy_arch_x(x_land1 - 0.5, -0.4,                  z_mid - 0.2, cov_w, side_h + 0.3, arch_h, 0.6, st_l - x_land1 + 3.0);
-            fenway_canopy_arch_x(x_land1 - 0.5, st_tot_w - fl_w - 0.4, z_mid - 0.2, cov_w, side_h + 0.3, arch_h, 0.6, st_l - x_land1 + 3.0);
-        }
+    // South face (-Y) weathered translucent cream/yellow corrugated plastic wrap!
+    translate([0.2, -0.52, z_top - 0.2]) cube([x_hi0 + 0.2, 0.55, para_h]);
+    hull() {
+        translate([x_hi0 - 0.2, -0.52, z_top - 0.2])  cube([1.0, 0.55, para_h]);
+        translate([x_land1 - 0.2, -0.52, z_mid - 0.2]) cube([1.0, 0.55, para_h]);
+    }
+    translate([x_land1 - 0.2, -0.52, 1.5]) cube([st_l - x_land1 + 0.2, 0.55, z_mid + para_h - 1.7]);
+
+    // East turnaround face (+X) full-height vertical corrugated yellowed plastic wrap!
+    translate([st_l - 0.05, 0.2, 1.5]) cube([0.55, st_tot_w - 0.4, z_mid + para_h - 1.7]);
+
+    // North trackside face (+Y) corrugated plastic wrap!
+    translate([x_land1 - 0.2, st_tot_w - 0.05, 1.5]) cube([st_l - x_land1 + 0.2, 0.55, z_mid + para_h - 1.7]);
+    hull() {
+        translate([x_land1 - 0.2, st_tot_w - 0.05, z_mid - 0.2]) cube([1.0, 0.55, para_h]);
+        translate([x_lo1 - 0.4,   st_tot_w - 0.05, z_bot - 0.2]) cube([1.0, 0.55, para_h]);
     }
 }
 
@@ -916,5 +892,5 @@ if (part == "fenway_shelter_diffuser")      shelter_led_diffuser_white(shel_l=72
 if (part == "fenway_bridge_pier")           fenway_bridge_pier();
 if (part == "fenway_bridge_deck")           fenway_bridge_deck();
 if (part == "fenway_bridge_stairs")         fenway_bridge_stairs();
-if (part == "fenway_stairs_plastic_cover")  rotate([0, -90, 0]) translate([-54.4, 0, 0]) fenway_stairs_plastic_cover();
+if (part == "fenway_stairs_canopy_roof")    rotate([90, 0, 0]) translate([0, 0.8, 0]) fenway_stairs_canopy_roof();
 if (part == "fenway_catenary_gantry")       fenway_bridge_catenary_gantry();
